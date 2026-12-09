@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Webs de Premià · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#ECEAE5; --tinta:#161514; --suave:#5E5A55; --linea:#CFCBC4; --marca:#D8432B; --blanco:#FBFAF8;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--tinta) var(--fondo)}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.5 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100}
+::selection{background:var(--marca);color:#fff}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+
+header{padding:56px 0 30px;border-bottom:2px solid var(--tinta)}
+.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px}
+h1{margin:0;font-weight:900;font-size:clamp(46px,8.4vw,128px);line-height:.86;letter-spacing:-.035em;font-variation-settings:"wdth" 70;text-transform:uppercase}
+h1 span{color:var(--marca)}
+.intro{max-width:36ch;margin:0;color:var(--suave);font-size:17px}
+.intro b{color:var(--tinta)}
+
+.filtros{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 0}
+.filtros button{font:inherit;font-weight:600;font-size:15px;background:none;color:var(--tinta);border:1.5px solid var(--tinta);padding:8px 14px;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.filtros button:hover{background:#fff}
+.filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--fondo)}
+.filtros button small{font-weight:400;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+
+main{padding:44px 0 90px}
+.rejilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:56px 36px}
+.web[hidden]{display:none}
+.web{position:relative}
+.vista{position:relative;display:block;padding:0 30px 34px 0}
+.vista .pc{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#d9d6d0;border:1px solid var(--linea);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.vista .movil{position:absolute;right:0;bottom:0;width:23%;height:auto;aspect-ratio:300/650;object-fit:cover;object-position:top;border:5px solid var(--tinta);border-radius:14px;background:var(--tinta);box-shadow:0 14px 28px -12px rgba(0,0,0,.45);transition:transform .5s var(--ease)}
+.vista:hover .pc{transform:translateY(-4px);box-shadow:0 22px 36px -24px rgba(0,0,0,.5)}
+.vista:hover .movil{transform:translateY(-10px)}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-top:16px;align-items:baseline}
+.num{grid-row:span 2;font-weight:800;font-size:15px;color:var(--marca);font-variant-numeric:tabular-nums;padding-top:4px}
+h2{margin:0;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.015em;font-variation-settings:"wdth" 88}
+h2 a{text-decoration:none}
+h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tipo{margin:0;color:var(--suave);font-size:15px}
+.enlaces{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;font-weight:600}
+.enlaces a{text-underline-offset:3px;text-decoration-color:var(--linea)}
+.enlaces a:hover{text-decoration-color:var(--marca)}
+.enlaces a.abrir{color:var(--marca)}
+
+footer{border-top:2px solid var(--tinta);padding:20px 0 40px;color:var(--suave);font-size:14px}
+
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  header{padding-top:36px}
+  .rejilla{grid-template-columns:1fr;gap:44px}
+  .vista{padding:0 18px 26px 0}
+  .vista .movil{border-width:4px;border-radius:10px}
+  h2{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="cab">
+      <h1>Webs de<br><span>Premià de Mar</span></h1>
+      <p class="intro"><b><span id="total">16</span> propuestas de web</b> para comercios y locales de Premià. Toca una para abrirla tal cual la verá el cliente, en ordenador o en el móvil.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar por tipo de negocio"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <ul class="rejilla" id="rejilla"></ul>
+  </div>
+</main>
+
+<footer><div class="wrap">Maquetas de propuesta, no indexadas en buscadores. Los datos (precios, horarios) están sacados de lo que publica cada local y se confirman con ellos antes de publicar.</div></footer>
+
+<script>
+var WEBS = [
+  {id:'01-canut', n:'Canut', tipo:'Restaurante · menú de la semana', cat:'comer'},
+  {id:'02-ue-ue-gourmet', n:'Ué Ué Gourmet', tipo:'Trattoria italiana', cat:'comer', extra:[['propuesta/index.html','Otra versión']]},
+  {id:'03-porta-di-mare', n:'Porta di Mare', tipo:'Ristorante · terrazza', cat:'comer', extra:[['panel.html','Libro de reservas']]},
+  {id:'06-pasteleria-lametlla', n:'Pastisseria L’Ametlla', tipo:'Pastelería', cat:'horno', extra:[['propuesta/index.html','Otra versión']]},
+  {id:'08-cala-marquesa', n:'Cala Marquesa', tipo:'Vermut y tapas en el puerto', cat:'comer', extra:[['propuesta/index.html','Otra versión']]},
+  {id:'09-la-perle', n:'La Perle', tipo:'Pastelería, panadería y café', cat:'horno', extra:[['carta.html','Carta'],['propuesta/index.html','Otra versión']]},
+  {id:'10-chocoart', n:'ChocoArt', tipo:'Pastelería y bombonería', cat:'horno', extra:[['ca.html','En catalán']]},
+  {id:'11-forn-st-pierre', n:'Forn St Pierre', tipo:'Panadería de fermentación larga', cat:'horno'},
+  {id:'12-forn-maissapan', n:'Maissapan', tipo:'Horno de pan y cafetería', cat:'horno'},
+  {id:'15-la-terrazeta-can-manent', n:'La Terrazeta de Can Manent', tipo:'Terraza en la plaza', cat:'comer'},
+  {id:'16-barber-xema-garcia', n:'Barber Xema García', tipo:'Barbería', cat:'tiendas'},
+  {id:'17-bloom-espai-creatiu', n:'Bloom', tipo:'Tienda, espacio creativo y taller', cat:'tiendas'},
+  {id:'18-premiat-amb-flors', n:'Premia’t amb Flors', tipo:'Floristería', cat:'tiendas'},
+  {id:'19-carlos-roman', n:'Carlos Román', tipo:'Moda hombre', cat:'tiendas'},
+  {id:'20-cotilleria-ester', n:'Cotillería Ester', tipo:'Corsetería', cat:'tiendas'},
+  {id:'21-el-169', n:'El 169', tipo:'Frankfurt y restaurante', cat:'comer', extra:[['ca.html','En catalán'],['aviso-legal.html','Páginas legales']]}
+];
+var CATS = [['todas','Todas'],['comer','Comer y beber'],['horno','Pastelerías y hornos'],['tiendas','Tiendas y servicios']];
+
+var rejilla = document.getElementById('rejilla');
+WEBS.forEach(function (w) {
+  var url = w.id + '/', num = w.id.slice(0, 2);
+  var extras = (w.extra || []).map(function (e) {
+    return '<a href="' + url + e[0] + '" target="_blank" rel="noopener">' + e[1] + '</a>';
+  }).join('');
+  var li = document.createElement('li');
+  li.className = 'web'; li.dataset.cat = w.cat;
+  li.innerHTML =
+    '<a class="vista" href="' + url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' +
+      '<img class="pc" src="panel/capturas/' + w.id + '-pc.jpg" alt="" loading="lazy" width="960" height="600">' +
+      '<img class="movil" src="panel/capturas/' + w.id + '-movil.jpg" alt="" loading="lazy" width="300" height="650">' +
+    '</a>' +
+    '<div class="datos"><span class="num">' + num + '</span>' +
+      '<h2><a href="' + url + '" target="_blank" rel="noopener">' + w.n + '</a></h2>' +
+      '<p class="tipo">' + w.tipo + '</p>' +
+      '<div class="enlaces"><a class="abrir" href="' + url + '" target="_blank" rel="noopener">Abrir la web ↗</a>' + extras + '</div>' +
+    '</div>';
+  rejilla.appendChild(li);
+});
+document.getElementById('total').textContent = WEBS.length;
+
+var filtros = document.querySelector('.filtros');
+CATS.forEach(function (c) {
+  var cuantos = c[0] === 'todas' ? WEBS.length : WEBS.filter(function (w) { return w.cat === c[0]; }).length;
+  var b = document.createElement('button');
+  b.type = 'button'; b.dataset.cat = c[0];
+  b.setAttribute('aria-pressed', c[0] === 'todas');
+  b.innerHTML = c[1] + '<small>' + cuantos + '</small>';
+  b.addEventListener('click', function () {
+    filtros.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('.web').forEach(function (li) { li.hidden = !(c[0] === 'todas' || li.dataset.cat === c[0]); });
+  });
+  filtros.appendChild(b);
+});
+</script>
+</body>
+</html>

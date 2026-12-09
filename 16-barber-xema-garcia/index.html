@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Barber Xema García · Barbería en Premià de Mar</title>
+<meta name="description" content="Barbería en el Carrer d'Enric Granados, 8, Premià de Mar. Cortes, fade, barba y corte infantil. Precios a la vista y reserva online en Booksy.">
+<meta name="theme-color" content="#9E1B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Oswald:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* De la fachada de Enric Granados, 8: rótulo de tablones granate con
+   «Xema García» en caligráfica crema, escudos dorados, pilastras con pizarras
+   escritas a mano y filete crema. Dentro: papel pintado a rayas y el poste de barbero. */
+:root{
+  --granate:#9E1B2E;
+  --granate-hondo:#6E1220;
+  --crema:#F3E7CF;
+  --oro:#C9A15A;
+  --pizarra:#191818;
+  --papel:#F4EEE3;        /* papel pintado de rayas */
+  --raya:#E8DDCB;
+  --tinta:#1D1A18;
+  --tinta-suave:#5D554D;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--granate) var(--papel)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--granate);color:var(--crema)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance}
+h2{font:500 clamp(36px,5vw,62px)/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.script{font-family:"Lobster",cursive;font-weight:400;text-transform:none;letter-spacing:0}
+p{text-wrap:pretty}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:500 18px/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:2px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.oro{background:var(--oro);border-color:var(--oro);color:var(--pizarra)}
+.boton.oro:hover{background:var(--crema);border-color:var(--crema)}
+.boton.granate{background:var(--granate);border-color:var(--granate);color:var(--crema)}
+.boton.granate:hover{background:var(--pizarra);border-color:var(--pizarra)}
+.boton.linea:hover{background:var(--crema);color:var(--granate-hondo);border-color:var(--crema)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--granate-hondo);color:var(--crema);position:sticky;top:0;z-index:20}
+.cap .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.marca{text-decoration:none;font-size:28px;line-height:1;color:var(--crema)}
+.marca small{font:500 13px "Oswald";letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-right:8px;vertical-align:middle}
+.cap nav{margin-left:auto;display:flex;gap:24px;font:500 16px "Oswald";text-transform:uppercase;letter-spacing:.08em}
+.cap nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease)}
+.cap nav a:hover{border-color:var(--oro)}
+.cap .boton{padding:9px 16px;font-size:15px}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--crema);color:var(--crema);padding:8px 14px;font:500 14px "Oswald";letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+@media (max-width:920px){
+  .cap .boton{display:none}.menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--granate-hondo);flex-direction:column;gap:0}
+  .cap nav.abierto{display:flex}.cap nav a{padding:16px 24px;border:0;border-top:1px solid rgba(243,231,207,.2)}
+}
+
+/* ---------- Portada: la fachada ---------- */
+.fachada{background:#D9D2C6;padding:44px 0 0}
+.rotulo{background:var(--granate);color:var(--crema);
+  border-top:10px solid var(--granate-hondo);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:18px 34px}
+.rotulo .barber{font:400 clamp(26px,3vw,40px)/1 "Lobster"}
+.rotulo h1{font:400 clamp(48px,8.4vw,120px)/1.05 "Lobster";text-align:center;padding-bottom:.08em}
+.escudo{width:clamp(56px,6vw,84px);height:auto;flex:none;border:2px solid var(--oro)}
+.frente{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr) minmax(0,.36fr);gap:0;background:var(--granate)}
+.pilastra{background:var(--granate);padding:22px 20px 30px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.pilastra .escudo{width:clamp(70px,7vw,96px)}
+.frente{border-bottom:22px solid var(--granate-hondo)}
+.panel{flex:1;align-self:stretch;background:var(--pizarra);color:var(--crema);border:3px solid var(--oro);outline:10px solid var(--granate);outline-offset:-16px;padding:30px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.panel .g{font:600 clamp(26px,2.6vw,40px)/1 "Oswald";text-transform:uppercase;letter-spacing:.02em}
+.panel .p{font:400 clamp(16px,1.4vw,20px)/1.1 "Oswald";text-transform:uppercase;letter-spacing:.12em}
+.panel .s{font:400 clamp(30px,3vw,46px)/1 "Lobster"}
+.panel .c{display:inline-block;align-self:center;background:var(--crema);color:var(--pizarra);font:600 clamp(15px,1.3vw,19px)/1 "Oswald";text-transform:uppercase;letter-spacing:.06em;padding:6px 10px 5px;margin-top:6px}
+.panel hr{width:46%;border:0;border-top:2px dotted var(--crema);margin:8px auto}
+.puerta{position:relative;background:var(--pizarra);border-left:14px solid var(--granate-hondo);border-right:14px solid var(--granate-hondo)}
+.puerta img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.puerta .rotulo-puerta{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(16,12,10,.86) 45%);color:var(--crema);padding:70px 28px 26px}
+.puerta .rotulo-puerta p{margin:0 0 18px;font-size:20px;max-width:40ch}
+.puerta .rotulo-puerta p.estado{display:flex;margin:0 0 10px;font-size:16px;max-width:none}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){
+  .rotulo{grid-template-columns:1fr;text-align:center;padding:16px 18px;gap:4px}
+  .rotulo .escudo{display:none}
+  .pilastra .escudo{width:64px}
+  .frente{grid-template-columns:1fr 1fr}
+  .puerta{grid-column:1/-1;order:-1;border:0}
+  .puerta img{min-height:0;aspect-ratio:4/5}
+  .pilastra{padding:18px 12px 22px}
+  .panel{padding:22px 10px;outline-width:6px;outline-offset:-10px}
+}
+
+/* ---------- Tarifas ---------- */
+.tarifas{background:var(--papel);background-image:repeating-linear-gradient(90deg,var(--papel) 0 28px,var(--raya) 28px 56px);padding:104px 0}
+.tarifas .hoja{background:var(--papel);border:2px solid var(--tinta);padding:clamp(26px,4vw,56px)}
+.tarifas .cab{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:26px;border-bottom:2px solid var(--tinta)}
+.tarifas .cab p{margin:0;max-width:44ch;color:var(--tinta-suave)}
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.bloque h3{font:500 24px/1 "Oswald";text-transform:uppercase;letter-spacing:.06em;color:var(--granate);margin-bottom:8px}
+.bloque ul{list-style:none;margin:0;padding:0}
+.bloque li{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:12px 0;border-bottom:1px dotted #B9AE9E}
+.bloque li span{font-weight:600}
+.bloque li small{grid-column:1;color:var(--tinta-suave);font-size:15px}
+.bloque li b{white-space:nowrap;grid-row:1/3;grid-column:2;align-self:center;font:500 26px/1 "Oswald";font-variant-numeric:tabular-nums}
+.bloque li.destacado span::after{content:"Popular en Booksy";display:inline-block;white-space:nowrap;margin-left:10px;font:500 12px "Oswald";letter-spacing:.12em;text-transform:uppercase;background:var(--granate);color:var(--crema);padding:3px 6px;vertical-align:middle}
+.bloque ul.dos{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+@media (max-width:820px){.bloque ul.dos{grid-template-columns:1fr}}
+.tarifas .pie{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px;padding-top:26px;border-top:2px solid var(--tinta)}
+.tarifas .pie p{margin:0;color:var(--tinta-suave);font-size:16px;max-width:52ch}
+@media (max-width:820px){.columnas{grid-template-columns:1fr}}
+
+/* ---------- Equipo ---------- */
+.equipo{background:var(--pizarra);color:var(--crema);padding:104px 0}
+.equipo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.equipo .lead{font-size:20px;color:#D9CDB6;max-width:44ch}
+.sillones{list-style:none;margin:30px 0 0;padding:0}
+.sillones li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:baseline;padding:20px 0;border-top:1px solid rgba(243,231,207,.2)}
+.sillones .n{font:500 30px/1 "Oswald";color:var(--oro)}
+.sillones h3{font:400 34px/1 "Lobster";margin-bottom:6px}
+.sillones p{margin:0;color:#D9CDB6;font-size:17px}
+.equipo .fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.equipo .fotos img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.equipo .fotos img:first-child{grid-row:span 2;aspect-ratio:auto;object-position:50% 15%}
+.equipo .fotos img.ancha{grid-column:1/-1;aspect-ratio:16/10;object-position:50% 40%}
+.precio-peques{color:var(--oro);font:500 22px "Oswald";white-space:nowrap}
+.equipo{padding:120px 0 112px}
+.opiniones{padding:80px 0 72px}
+@media (max-width:860px){.equipo .wrap{grid-template-columns:1fr;gap:44px}}
+
+/* ---------- Peques ---------- */
+.peques{padding:104px 0}
+.peques .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.peques img{width:100%;aspect-ratio:4/5;object-fit:cover;border:12px solid var(--granate)}
+.peques .precio{display:flex;align-items:baseline;gap:14px;margin:22px 0 26px}
+.peques .precio b{font:500 64px/1 "Oswald";color:var(--granate)}
+.peques .precio span{color:var(--tinta-suave)}
+.peques .lead{font-size:20px;max-width:44ch}
+@media (max-width:860px){.peques .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{background:var(--granate);color:var(--crema);padding:96px 0}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.opiniones .notas{grid-column:1/-1;margin:12px 0 0;font:500 clamp(22px,2.4vw,30px)/1.2 "Oswald";color:var(--crema)}
+.vis-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.opiniones blockquote{margin:0}
+.opiniones .grande{font:400 clamp(30px,3.4vw,46px)/1.2 "Lobster"}
+.opiniones .otra{font-size:21px;line-height:1.45;padding:18px 0;border-top:1px solid rgba(243,231,207,.3)}
+.opiniones cite{display:block;margin-top:10px;font:500 14px "Oswald";font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#E2CFA9}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Visita ---------- */
+.visita{padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.horari{width:100%;border-collapse:collapse;margin:24px 0;font-size:19px;font-variant-numeric:tabular-nums}
+.horari td{padding:13px 0;border-bottom:1px solid #D6CBB9}
+.horari td+td{text-align:right}
+.horari tr.hoy td{color:var(--granate);font-weight:700}
+.especial{background:var(--pizarra);color:var(--crema);padding:16px 20px;margin:0 0 24px;font-size:17px}
+.especial b{color:var(--oro);font-weight:600}
+.visita .estado{display:flex;margin:0 0 14px}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:26px}
+.visita .boton.linea{color:var(--tinta)}
+.visita .boton.linea:hover{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.mapa{width:100%;height:100%;min-height:380px;aspect-ratio:auto;background:#DDD4C6;filter:saturate(.7) sepia(.1)}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
+
+footer{background:var(--granate-hondo);color:#E2CFA9;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer .script{font-size:24px;color:var(--crema)}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+[data-abierto]::before{border-radius:0}
+[data-abierto].esta-abierto::before{box-shadow:none}
+</style>
+</head>
+<body data-horario='{"1":[["9:00","20:00"]],"2":[["9:00","20:00"]],"3":[["9:00","20:00"]],"4":[["9:00","20:00"]],"5":[["9:00","20:00"]],"6":[["8:00","14:00"]]}'>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="escudo" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M50 6l14 9h18l-4 16 8 14-12 8 2 18-18 4-8 15-8-15-18-4 2-18-12-8 8-14-4-16h18z"/><circle cx="50" cy="50" r="22"/><path d="M36 82l28-20M64 82L36 62" stroke-linecap="round"/></g><text x="50" y="47" text-anchor="middle" font-family="Lobster" font-size="13" fill="currentColor">Xema</text><text x="50" y="60" text-anchor="middle" font-family="Lobster" font-size="12" fill="currentColor">García</text></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 8h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca script" href="#"><small>Barber</small>Xema García</a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#tarifas">Tarifas</a><a href="#equipo">Equipo</a><a href="#visita">Horario</a>
+    </nav>
+    <a class="boton oro" href="https://booksy.com/es-es/89615_barber-xema-garcia-premia-mar_barberia_49123_premia-de-mar"><svg><use href="#cal"/></svg>Reservar</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="fachada" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="rotulo">
+      <span class="barber" aria-hidden="true">Barber</span>
+      <h1 id="titulo">Xema García</h1>
+      <img class="escudo" src="img/escudo.jpg" alt="" width="185" height="220">
+    </div>
+    <div class="frente">
+      <div class="pilastra" role="img" aria-label="Pizarra de la fachada: El cabello, antes de ser cortado, debe de ser comprendido">
+        <img class="escudo" src="img/escudo.jpg" alt="" width="185" height="220">
+        <div class="panel" aria-hidden="true">
+          <span class="g">El</span><span class="s">cabello</span><span class="p">antes de ser</span>
+          <span class="c">cortado</span><span class="p">debe de</span><span class="s">ser</span><span class="c">comprendido</span>
+        </div>
+      </div>
+      <div class="puerta">
+        <img src="img/2.jpg" alt="Interior de la barbería: sillones clásicos, espejos, cuadros, una guitarra y lámparas de bombín sobre el papel de rayas" fetchpriority="high">
+        <div class="rotulo-puerta">
+          <p class="estado" data-abierto>Carrer d'Enric Granados, 8</p>
+          <p>Cortes, fade y barba en Premià de Mar. La agenda se llena: reserva tu hora en un minuto, sin llamar.</p>
+          <div class="acciones">
+            <a class="boton oro" href="https://booksy.com/es-es/89615_barber-xema-garcia-premia-mar_barberia_49123_premia-de-mar"><svg><use href="#cal"/></svg>Reservar en Booksy</a>
+            <a class="boton linea" href="#tarifas">Ver tarifas</a>
+          </div>
+        </div>
+      </div>
+      <div class="pilastra" role="img" aria-label="Pizarra de la fachada: No es un corte de pelo, es tu identidad">
+        <img class="escudo" src="img/escudo.jpg" alt="" width="185" height="220">
+        <div class="panel" aria-hidden="true">
+          <span class="g">No</span><span class="p">es un</span><span class="g">corte</span><span class="p">de</span><span class="g">pelo,</span>
+          <hr><span class="p">es</span><span class="s">tu</span><span class="c">identidad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tarifas" id="tarifas" aria-labelledby="t-tarifas">
+  <div class="wrap">
+    <div class="hoja">
+      <div class="cab">
+        <h2 id="t-tarifas">Tarifas</h2>
+        <p>Los precios y tiempos que tenemos publicados en Booksy. Todo a la vista antes de reservar. «Popular en Booksy» son los servicios que Booksy destaca como más reservados.</p>
+      </div>
+      <div class="columnas">
+        <div class="bloque">
+          <h3>Cortes</h3>
+          <ul>
+            <li class="destacado"><span>Corte fade</span><small>30 min</small><b>16 €</b></li>
+            <li class="destacado"><span>Corte básico</span><small>30 min</small><b>13 €</b></li>
+            <li><span>Corte peine y tijera</span><small>30 min</small><b>14 €</b></li>
+            <li><span>Repaso degradado</span><small>20 min · para repasar el degradado cada semana</small><b>12 €</b></li>
+            <li><span>Corte con diseño</span><small>desde 40 min</small><b>17 €</b></li>
+            <li><span>Niños (hasta 10 años) o jubilados</span><small>30 min</small><b>11 €</b></li>
+          </ul>
+        </div>
+        <div class="bloque">
+          <h3>Corte y barba</h3>
+          <ul>
+            <li class="destacado"><span>Corte y perfilado de barba</span><small>45 min</small><b>20 €</b></li>
+            <li><span>Corte y arreglo de barba o afeitado</span><small>1 h</small><b>22 €</b></li>
+          </ul>
+          <h3 style="margin-top:34px">Barba</h3>
+          <ul>
+            <li><span>Barba: limpiar y perfilar</span><small>20 min</small><b>9 €</b></li>
+            <li><span>Barba completa o afeitado</span><small>30 min</small><b>11 €</b></li>
+          </ul>
+        </div>
+        <div class="bloque" style="grid-column:1/-1">
+          <h3>Color y cuidados</h3>
+          <ul class="dos">
+            <li><span>Mechas</span><small>desde 30 min</small><b>16 €</b></li>
+            <li><span>Tinte</span><small>desde 1 h</small><b>32 €</b></li>
+            <li><span>Limpieza facial</span><small>10 min · puntos negros y piel grasa</small><b>6 €</b></li>
+            <li><span>Limpieza de cejas</span><small>5 min</small><b>4 €</b></li>
+            <li><span>Ritual de lavado</span><small>tratamiento · desde 10 min</small><b>3 €</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie">
+        <p>Mientras cortamos no podemos coger el teléfono: reserva en Booksy y eliges barbero, día y hora. También puedes escribirnos por WhatsApp.</p>
+        <div class="acciones">
+          <a class="boton granate" href="https://booksy.com/es-es/89615_barber-xema-garcia-premia-mar_barberia_49123_premia-de-mar"><svg><use href="#cal"/></svg>Reservar en Booksy</a>
+          <a class="boton linea" style="color:var(--tinta)" href="https://wa.me/34661354929"><svg><use href="#wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="equipo" id="equipo" aria-labelledby="t-equipo">
+  <div class="wrap">
+    <div>
+      <h2 id="t-equipo">Los sillones</h2>
+      <p class="lead">Seis años cortando en Premià. En Booksy puedes elegir con quién te sientas.</p>
+      <ul class="sillones">
+        <li><span class="n">1</span><div><h3>Xema</h3><p>El que da nombre a la barbería. «Siempre hago corte y perfilado de barba y Xema lo hace como nadie», escribe un cliente.</p></div></li>
+        <li><span class="n">2</span><div><h3>Kitocutzz</h3><p>Esteban, con una evolución brutal según la propia barbería.</p></div></li>
+        <li><span class="n">3</span><div><h3>Cuts by Ragnar</h3><p>Ragnar, un profesional en ascenso. «Ragnar 10/10», resume otro cliente.</p></div></li>
+        <li id="peques"><span class="n">4</span><div><h3>El coche rojo</h3><p>Para los peques: se cortan sentados en el coche de juguete que se ve desde la calle. Niños hasta 10 años y jubilados, <b class="precio-peques">11&nbsp;€</b>.</p></div></li>
+      </ul>
+    </div>
+    <div class="fotos" data-galeria>
+      <img src="img/g4.jpg" alt="Barbero de espaldas con la camiseta de Barber Xema García, cortando el pelo a un cliente" loading="lazy">
+      <img src="img/3.jpg" alt="Arreglo de barba con máquina" loading="lazy">
+      <img src="img/4.jpg" alt="Corte degradado con flequillo texturizado, visto de perfil" loading="lazy">
+      <img class="ancha" src="img/5.jpg" alt="Niño pequeño cortándose el pelo sentado en el coche rojo de juguete, con capa de dibujos" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <h2 class="vis-oculto" id="t-opiniones">Opiniones</h2>
+    <blockquote class="grande">«Excelente servicio, ambiente muy agradable. Un 10!»<cite>Daniel, en Booksy</cite></blockquote>
+    <div>
+      <blockquote class="otra">«GRANDES profesionales y GRANDES personas al frente, así da gusto ir.»<cite>Cliente en Booksy</cite></blockquote>
+      <blockquote class="otra">«Ragnar 10/10»<cite>Ernest, en Booksy</cite></blockquote>
+    </div>
+    <p class="notas">5,0 en Booksy con 605 reseñas · 4,8 en Google con 158 reseñas</p>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+    <div>
+      <h2 id="t-visita">Horario</h2>
+      <table class="horari">
+        <tr data-dia="1,2,3,4,5"><td>Lunes a viernes</td><td>9:00 – 20:00</td></tr>
+        <tr data-dia="6"><td>Sábado</td><td>8:00 – 14:00</td></tr>
+        <tr data-dia="0"><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <p class="especial"><b>24 y 31 de diciembre:</b> de 9:00 a 16:00.</p>
+      <p class="estado" data-abierto></p>
+      <address>Carrer d'Enric Granados, 8 · 08330 Premià de Mar<br>Tel. <a href="tel:+34661354929">661 35 49 29</a> · <a href="https://www.instagram.com/barberxemagarcia/">@barberxemagarcia</a></address>
+      <div class="acciones">
+        <a class="boton granate" href="https://booksy.com/es-es/89615_barber-xema-garcia-premia-mar_barberia_49123_premia-de-mar"><svg><use href="#cal"/></svg>Reservar</a>
+        <a class="boton linea" href="https://www.google.com/maps/search/?api=1&query=Barber+Xema+Garc%C3%ADa+Enric+Granados+8+Premi%C3%A0+de+Mar">Cómo llegar</a>
+      </div>
+    </div>
+    <iframe class="mapa" title="Mapa: Barber Xema García en Carrer d'Enric Granados 8, Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Barber+Xema+Garc%C3%ADa+Enric+Granados+8+Premi%C3%A0+de+Mar&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="script">Xema García</span>
+    <span>Barber · Carrer d'Enric Granados, 8 · Premià de Mar</span>
+    <span>Propuesta de web: tarifas tomadas de Booksy, pendientes de confirmar.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

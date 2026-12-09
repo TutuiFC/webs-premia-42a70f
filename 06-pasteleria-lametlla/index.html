@@ -1,0 +1,202 @@
+﻿<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pastisseria L’Ametlla · Premià de Mar</title>
+<meta name="description" content="Pastisseria L'Ametlla, al carrer de la Plaça de Premià de Mar. Pastissos, brioixeria, tortell i panettone, i encàrrecs amb data de recollida confirmada per telèfon.">
+<meta name="theme-color" content="#3a2016">
+<link rel="preload" href="fonts/Archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=6">
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="ametlla.css?v=6">
+</head>
+<body>
+<a class="salta" href="#encarrec" data-t="salta">Saltar a l’encàrrec</a>
+
+<header class="rotul">
+  <div class="rotul-in">
+    <a class="rotul-logo" href="#inici"><img src="img/logo-blanc.webp" alt="Pastisseria L'Ametlla" width="1500" height="411"></a>
+    <nav class="rotul-nav" aria-label="Seccions">
+      <a href="#aparador" data-t="nav.aparador">L’aparador</a>
+      <a href="#encarrec" data-t="nav.encarrec">Encàrrecs</a>
+      <a href="#temporada" data-t="nav.temporada">Nadal i Reis</a>
+      <a href="#botiga" data-t="nav.botiga">La botiga</a>
+    </nav>
+    <div class="idiomes" role="group" aria-label="Idioma">
+      <button type="button" data-lang="ca" aria-pressed="true" lang="ca" aria-label="Català">CA</button>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Castellano">ES</button>
+    </div>
+    <a class="rotul-tel" href="tel:+34937523662">937 52 36 62</a>
+  </div>
+</header>
+
+<main>
+  <!-- El paquet: el paper de seda amb el logo daurat i el cordill -->
+  <section class="obertura" id="inici" aria-labelledby="titol">
+    <div class="obertura-in">
+      <div class="obertura-text">
+        <h1 id="titol"><span class="sr">Pastisseria L’Ametlla</span><img class="logo-or" src="img/logo-oro.webp" alt="" width="1500" height="411"></h1>
+        <p class="linea" data-t="hero.linea">Pastissos, brioixeria i tortells al carrer de la Plaça. Els encàrrecs, amb data de recollida confirmada per telèfon.</p>
+        <div class="accions">
+          <a class="boto" href="#encarrec" data-t="hero.boto">Fer un encàrrec</a>
+          <p class="estat" data-estado aria-live="polite"></p>
+        </div>
+      </div>
+      <figure class="lamina lamina-portada" data-n="1">
+        <div class="tir" tabindex="0" data-t-attr="aria-label:l.veure" aria-label="Veure la foto">
+          <img class="grav" src="img/lamina/029.webp" alt="" width="1100" height="1100" fetchpriority="high">
+          <img class="foto" src="img/lamina/foto-029.webp" alt="Pastís de crema cremada amb fruita i un missatge escrit amb xocolata" width="1100" height="1100">
+        </div>
+        <figcaption><span class="num">Nº 1</span> <span class="nom" data-t="p.029">Pastís de crema cremada</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 1 · Pastís de crema cremada" data-t="l.encarrega">Encarregar</a></figcaption>
+      </figure>
+      <div class="cordill" aria-hidden="true">
+        <span class="cordill-v"></span><span class="cordill-h"></span>
+        <svg class="llac" viewBox="0 0 120 70" width="120" height="70"><path d="M60 35C46 20 22 10 14 18s6 26 46 17M60 35c14-15 38-25 46-17s-6 26-46 17M60 35c-8 12-18 24-30 33M60 35c6 12 14 23 26 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="55" y="30" width="10" height="10" fill="currentColor"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'aparador: làmines gravades a partir de les fotos dels clients -->
+  <section class="cataleg" id="aparador" aria-labelledby="ap-titol">
+    <div class="cataleg-in">
+      <div class="cat-cap">
+        <h2 id="ap-titol" class="titol" data-t="ap.titulo">L’aparador</h2>
+        <p class="cat-intro" data-t="ap.intro">Cada làmina és una foto d’un client, gravada en la tinta del paper d’embolicar. Passa-hi per sobre i apareix la foto.</p>
+        <div class="filtre" role="group" aria-label="Categories" data-t-attr="aria-label:cat.grup">
+          <button type="button" data-cat="tot" aria-pressed="true" data-t="cat.tot">Tot</button>
+          <button type="button" data-cat="tartes" aria-pressed="false" data-t="cat.tartes">Pastissos</button>
+          <button type="button" data-cat="brioix" aria-pressed="false" data-t="cat.brioix">Brioixeria i dolços</button>
+          <button type="button" data-cat="temp" aria-pressed="false" data-t="cat.temp">Nadal i Reis</button>
+        </div>
+      </div>
+      <ol class="laminari">
+        <li class="lamina l-gran" data-c="tartes"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/027.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-027.webp" alt="Pastís de xocolata amb figues i «Feliç aniversari Albert» escrit amb xocolata blanca" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 2</span> <span class="nom" data-t="p.027">Pastís de xocolata d’aniversari</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 2 · Pastís de xocolata d’aniversari" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-mitja" data-c="brioix"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/015.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-015.webp" alt="Ensaïmada farcida de crema cremada" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 3</span> <span class="nom" data-t="p.015">Ensaïmada amb crema</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 3 · Ensaïmada amb crema" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-petita" data-c="brioix"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/022.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-022.webp" alt="Rodanxes de taronja amb xocolata i una pissarreta de guix" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 4</span> <span class="nom" data-t="p.022">Taronja i xocolata</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 4 · Taronja i xocolata" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-petita" data-c="tartes"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/009.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-009.webp" alt="Dues sacher sobre cartrons de color xocolata" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 5</span> <span class="nom" data-t="p.009">Sacher</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 5 · Sacher" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-mitja" data-c="temp"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/024.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-024.webp" alt="Tortell de Reis amb fruita confitada i sucre" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 6</span> <span class="nom" data-t="p.024">Tortell de Reis</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 6 · Tortell de Reis" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-gran" data-c="tartes"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/020.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-020.webp" alt="Pastís en forma de cor amb gelatina de maduixa" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 7</span> <span class="nom" data-t="p.020">Cor de maduixa</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 7 · Cor de maduixa" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-mitja" data-c="brioix"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/013.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-013.webp" alt="Dues pastes amb les barres de la senyera" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 8</span> <span class="nom" data-t="p.013">Pastes de la senyera</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 8 · Pastes de la senyera" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-petita" data-c="brioix"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/012.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-012.webp" alt="Coca de crema cremada sobre una blonda de paper" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 9</span> <span class="nom" data-t="p.012">Coca de crema</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 9 · Coca de crema" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-gran" data-c="tartes"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/010.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-010.webp" alt="Pastís de xocolata tallat, amb fulles de xocolata a sobre" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 10</span> <span class="nom" data-t="p.010">Pastís de xocolata</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 10 · Pastís de xocolata" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-petita" data-c="brioix"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/014.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-014.webp" alt="Brioix llarg ensucrat sobre el paper de la pastisseria" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 11</span> <span class="nom" data-t="p.014">Brioix ensucrat</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 11 · Brioix ensucrat" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-gran" data-c="temp"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/031.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-031.webp" alt="Panettone tallat, amb trossos de xocolata" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 12</span> <span class="nom" data-t="p.031">Panettone</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 12 · Panettone" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina l-mitja" data-c="tartes"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/003.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-003.webp" alt="Pastís de crema cremada amb espelmes i un missatge d’aniversari" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 13</span> <span class="nom" data-t="p.003">Pastís amb missatge</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 13 · Pastís amb missatge" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- L'encàrrec: el cartró de pastís de color xocolata, amb el segell daurat -->
+  <section class="encarrec" id="encarrec" aria-labelledby="enc-titol">
+    <div class="encarrec-in">
+      <form class="full fulla" data-tel="+34937523662" data-msg="Còpia de l’encàrrec. Truca’ns i llegeix-nos-la:" data-msg-boton="Trucar al 937 52 36 62" data-t-attr="data-msg:f.msg;data-msg-boton:f.trucar">
+        <h2 id="enc-titol" class="titol" data-t="enc.titulo">Encàrrec</h2>
+        <p class="full-intro" data-t="enc.texto">Omple-ho i et donem una còpia per llegir-nos per telèfon. La data de recollida queda confirmada quan parlem.</p>
+        <fieldset class="pas">
+          <legend><span class="pas-n">1</span> <span data-t="pas.1">Què</span></legend>
+          <label class="camp ample"><span data-t="f.que">Què vols encarregar</span><input name="que" required data-etiqueta="Encàrrec" placeholder="Ex.: pastís de crema per a 10 persones" data-t-attr="data-etiqueta:f.que;placeholder:f.que.ph"></label>
+          <label class="camp"><span data-t="f.persones">Persones</span><input name="p" type="number" min="1" max="200" inputmode="numeric" data-etiqueta="Persones" data-t-attr="data-etiqueta:f.persones"></label>
+          <label class="camp"><span data-t="f.missatge">Missatge al pastís</span><input name="m" maxlength="40" data-etiqueta="Missatge" data-t-attr="data-etiqueta:f.missatge"></label>
+        </fieldset>
+        <fieldset class="pas">
+          <legend><span class="pas-n">2</span> <span data-t="pas.2">Quan</span></legend>
+          <label class="camp"><span data-t="f.data">Data de recollida</span><input name="d" type="date" required data-etiqueta="Recollida" data-t-attr="data-etiqueta:f.data"></label>
+          <label class="camp"><span data-t="f.hora">Hora</span><input name="h" type="time" data-etiqueta="Hora" data-t-attr="data-etiqueta:f.hora"></label>
+        </fieldset>
+        <fieldset class="pas">
+          <legend><span class="pas-n">3</span> <span data-t="pas.3">Qui</span></legend>
+          <label class="camp"><span data-t="f.nom">Nom</span><input name="n" required autocomplete="name" data-etiqueta="Nom" data-t-attr="data-etiqueta:f.nom"></label>
+          <label class="camp"><span data-t="f.tel">Telèfon de contacte</span><input name="t" type="tel" required autocomplete="tel" data-etiqueta="Telèfon" data-t-attr="data-etiqueta:f.tel"></label>
+          <label class="camp ample"><span data-t="f.notes">Al·lèrgies o comentaris</span><input name="x" data-etiqueta="Comentaris" data-t-attr="data-etiqueta:f.notes"></label>
+        </fieldset>
+        <button class="boto" type="submit" data-t="f.enviar">Preparar l’encàrrec</button>
+      </form>
+
+      <div class="previa" aria-hidden="true">
+        <div class="previa-pastis">
+          <img src="img/lamina/pastis-missatge.webp" alt="" width="800" height="800" loading="lazy">
+          <p class="pipa" data-pipa data-buit="true" data-t="previa.ph">El teu missatge</p>
+          <p class="segell-estat" data-t="segell.estat">Pendent de confirmar per telèfon</p>
+        </div>
+        <p class="previa-peu" data-t="previa.peu">El missatge que escriguis, a sobre del pastís.</p>
+        <div class="segell">
+          <svg viewBox="0 0 200 200" width="200" height="200">
+            <defs><path id="segell-cercle" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+            <circle cx="100" cy="100" r="96" fill="#c9a24f"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#2a1912" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="#2a1912" stroke-width="1.2"/>
+            <text font-size="12.5" letter-spacing="2.2" fill="#2a1912"><textPath href="#segell-cercle">PASTISSERIA L’AMETLLA · PLAÇA, 78 · PREMIÀ DE MAR · 937 52 36 62 ·</textPath></text>
+            <image href="img/logo-xoc.webp" x="54" y="86" width="92" height="25"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nadal i Reis: el paper d'embolicar amb els gravats repetits -->
+  <section class="temporada" id="temporada" aria-labelledby="temp-titol">
+    <div class="temporada-in">
+      <div class="temp-cap">
+        <h2 id="temp-titol" class="titol" data-t="temp.titulo">Nadal i&nbsp;Reis</h2>
+        <p data-t="temp.texto">Tortell i panettone, per encàrrec. Les dates de cada temporada es confirmen amb la botiga.</p>
+      </div>
+      <ol class="temp-llista">
+        <li class="lamina t-1"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/002.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-002.webp" alt="Tortell de Reis farcit de nata, amb fruita confitada" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 14</span> <span class="nom" data-t="t.002">Tortell farcit de nata</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 14 · Tortell farcit de nata" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina t-2"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/017.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-017.webp" alt="Detall d’un tortell amb pinyons, sucre i fruita confitada" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 15</span> <span class="nom" data-t="t.017">Tortell amb pinyons i fruita confitada</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 15 · Tortell amb pinyons i fruita confitada" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina t-3"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/016.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-016.webp" alt="Llesca de panettone amb xocolata" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 16</span> <span class="nom" data-t="t.016">Panettone de xocolata</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 16 · Panettone de xocolata" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+        <li class="lamina t-4"><figure><div class="tir" tabindex="0"><img class="grav" src="img/lamina/032.webp" alt="" loading="lazy" width="800" height="800"><img class="foto" src="img/lamina/foto-032.webp" alt="Panettone embolicat en cel·lofana amb un llaç" loading="lazy" width="800" height="800"></div><figcaption><span class="num">Nº 17</span> <span class="nom" data-t="t.032">Panettone per regalar</span> <a class="encarrega" href="#encarrec" data-encarrega="Nº 17 · Panettone per regalar" data-t="l.encarrega">Encarregar</a></figcaption></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- La botiga: de nit, amb el cartell de la porta -->
+  <section class="botiga" id="botiga" aria-labelledby="bot-titol">
+    <div class="botiga-in">
+      <div class="bot-cap">
+        <h2 id="bot-titol" class="titol" data-t="bot.titulo">La botiga</h2>
+        <p data-t="bot.texto">Al carrer de la Plaça, amb el rètol il·luminat i el taulell ple.</p>
+        <p class="adreca">Carrer de la Plaça, 78<br>08330 Premià de Mar<br><a href="tel:+34937523662">937 52 36 62</a></p>
+        <p class="estat" data-estado></p>
+        <a class="boto boto-clar" href="https://www.google.com/maps/search/?api=1&amp;query=Pastisseria+L%27Ametlla+Carrer+de+la+Pla%C3%A7a+78+Premi%C3%A0+de+Mar" target="_blank" rel="noopener" data-t="bot.com">Com arribar</a>
+      </div>
+      <figure class="facana"><img src="img/p/facana-nit.jpg" alt="La façana de L'Ametlla de nit, amb el rètol il·luminat i l’aparador encès" loading="lazy" width="800" height="1344"></figure>
+      <div class="cartell">
+        <img class="cartell-logo" src="img/logo-xoc.webp" alt="" width="1500" height="411" loading="lazy">
+        <h3 class="cartell-titol" data-t="bot.horari">Horari</h3>
+        <div class="fila" data-dia="2,3,4,5">
+          <p class="cartell-dies" data-t="c.dmdv">de Dimarts a Divendres</p>
+          <dl><div><dt data-t="c.matins">matins</dt><dd>de 8:30 a 14:00 h.</dd></div><div><dt data-t="c.tardes">tardes</dt><dd>de 17:00 a 20:30 h.</dd></div></dl>
+        </div>
+        <div class="fila" data-dia="6">
+          <p class="cartell-dies" data-t="d.6">Dissabte</p>
+          <dl><div><dt data-t="c.matins">matins</dt><dd>de 8:30 a 14:30 h.</dd></div><div><dt data-t="c.tardes">tardes</dt><dd>de 17:00 a 20:30 h.</dd></div></dl>
+        </div>
+        <div class="fila" data-dia="0">
+          <p class="cartell-dies"><span data-t="d.0">Diumenge</span> <span class="cartell-hora">de 8:30 a 15:00 h.</span></p>
+        </div>
+        <p class="cartell-tancat fila" data-dia="1" data-t="c.dilluns">Dilluns tancat</p>
+        <p class="cartell-nota" data-t="bot.nota">Copiat del cartell de la porta.</p>
+      </div>
+      <iframe class="mapa" title="Mapa: Pastisseria L'Ametlla a Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Pastisseria+L%27Ametlla+Carrer+de+la+Pla%C3%A7a+78+Premi%C3%A0+de+Mar&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="peu">
+  <div class="peu-in">
+    <img class="peu-logo" src="img/logo-oro.webp" alt="Pastisseria L'Ametlla" width="1500" height="411" loading="lazy">
+    <p class="peu-nota" data-t="pie.nota">Proposta de web feta amb fotos de clients publicades a Google Maps. Textos, horaris i temporades pendents de confirmar amb la botiga.</p>
+  </div>
+</footer>
+
+<nav class="barra-mobil" aria-label="Contacte ràpid" data-t-attr="aria-label:mob.grup">
+  <a href="tel:+34937523662" data-t="mob.trucar">Trucar</a>
+  <a class="enc" href="#encarrec" data-t="nav.encarrec">Encàrrecs</a>
+</nav>
+
+<script src="ametlla.js?v=6"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

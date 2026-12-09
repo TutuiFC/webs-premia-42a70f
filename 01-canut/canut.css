@@ -1,0 +1,243 @@
+﻿/* Canut · el tablero de precios del forn, dibujado plano.
+   Fieltro negro con ranuras, letras blancas encajadas, azulejo blanco frío y bolsa de papel a una tinta.
+   Nada imita relieve: ni sombras, ni biseles, ni brillos. Solo superficies planas y líneas. */
+:root{
+  --feltre:#17181a;
+  --ranura:#050506;
+  --lletra:#f4f4f0;
+  --lletra-baixa:#b4b6b0;
+  --vermell:#f2513f;          /* letras rojas: solo precios y «ahora» */
+  --tinta:#b5241b;            /* tinta de la bolsa del pan */
+  --porta:#1e4a37;            /* la puerta y la persiana */
+  --rajola:#eef0ed;           /* azulejo blanco frío: el crema está vetado */
+  --junta:#cfd3cf;
+  --alumini:#b7bbbe;
+  --negre:#17181a;
+  --gris:#43474a;
+  --p:10px;                   /* paso de las ranuras */
+  --rajola-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='96'%3E%3Cpath d='M0 47.5H192M0 95.5H192M96.5 0V48M48.5 48V96M144.5 48V96M0.5 0V48' stroke='%23cfd3cf' stroke-width='3' fill='none'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:var(--feltre) var(--rajola)}
+body{margin:0;color:var(--negre);background:var(--rajola) var(--rajola-svg) 0 64px/192px 96px;font:400 17px/1.55 "Sofia Sans",system-ui,sans-serif;caret-color:var(--vermell)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--vermell);color:#fff}
+:focus-visible{outline:3px solid var(--vermell);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.paret-in{width:min(1240px,100%);margin:0 auto;padding:0 28px}
+.paret{padding:48px 0}
+h1,h2,p,ul,dl,dd,figure,blockquote{margin:0}
+.tel{white-space:nowrap}
+
+/* ——— El fieltro y las letras ——— */
+.feltre{
+  background-color:var(--feltre);
+  background-image:linear-gradient(var(--ranura) 0 1px,transparent 1px);
+  background-size:100% var(--p);
+  color:var(--lletra);
+}
+.ll{font-family:"Sofia Sans Condensed","Sofia Sans",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ll .w{white-space:nowrap}
+.ll .l{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0))}
+.vermell,.vermell .l,.ll .supl,.ll .ara{color:var(--vermell)}
+.marc{background:var(--alumini);padding:8px}
+
+/* El gesto: al cambiar de idioma, cada letra cae en su ranura */
+body.relletra .ll .l{animation:encaixa .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 9ms)}
+@keyframes encaixa{
+  from{transform:translateY(-.8em) rotate(calc(var(--r,0deg) * 4 + 7deg));opacity:0}
+  to{transform:translateY(var(--y,0)) rotate(var(--r,0));opacity:1}
+}
+
+/* ——— Regleta de arriba ——— */
+.regleta{position:sticky;top:0;z-index:20;background:var(--feltre);border-bottom:4px solid var(--alumini)}
+.regleta-in{display:flex;align-items:center;gap:28px;height:60px}
+.regleta-logo img{height:46px;width:auto}
+.regleta-nav{display:flex;gap:24px;font-size:15px;margin-left:auto}
+.regleta-nav a{color:var(--lletra);text-decoration:none;padding:6px 0}
+.regleta-nav a:hover .l{color:var(--vermell)}
+.idiomes{display:flex;gap:2px}
+.idiomes button{font:inherit;font-size:15px;color:var(--lletra-baixa);background:none;border:0;padding:8px 8px;cursor:pointer;letter-spacing:.06em}
+.idiomes button[aria-pressed="true"]{color:var(--feltre);background:var(--lletra)}
+.idiomes button:hover:not([aria-pressed="true"]){color:var(--lletra)}
+.regleta-tel{font:600 17px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.06em;color:var(--lletra);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.regleta-tel:hover{color:var(--vermell)}
+
+/* ——— El tablero del menú ——— */
+.paret-menu{padding:48px 0 96px}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 215px;align-items:end}
+.escena>.marc{grid-column:1 / 2;grid-row:1}
+.tauler-menu{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 calc(var(--p)*6);padding:calc(var(--p)*4) calc(var(--p)*5) 0}
+.tm-logo{width:190px;margin:0 0 calc(var(--p)*2) -6px}
+.tm-titol{font-size:46px;line-height:calc(var(--p)*5);font-weight:700;letter-spacing:.03em}
+.tm-dates{font-size:19px;line-height:calc(var(--p)*3);margin-top:var(--p);color:var(--lletra-baixa)}
+.tm-preu{font-size:94px;line-height:calc(var(--p)*10);font-weight:700;letter-spacing:.02em;margin-top:calc(var(--p)*2)}
+.tm-inclou{font-size:18px;line-height:calc(var(--p)*3)}
+.curs{font-size:17px;line-height:calc(var(--p)*4);letter-spacing:.26em;color:var(--lletra-baixa);font-weight:600;padding-top:var(--p)}
+.curs:first-child{padding-top:0}
+.plats{list-style:none;padding:0}
+.plats li{font-size:21px;line-height:calc(var(--p)*3);padding-bottom:var(--p)}
+.tm-peu{font-size:14px;line-height:calc(var(--p)*3);color:var(--lletra-baixa);letter-spacing:.08em}
+.tm-peu:first-of-type{margin-top:var(--p)}
+/* La última ranura del tablero: el estado de ahora */
+.tm-estat{grid-column:1 / -1;margin-top:calc(var(--p)*3);padding:calc(var(--p)*2) 0 calc(var(--p)*3);border-top:2px solid var(--ranura);font-size:20px;line-height:calc(var(--p)*3);padding-right:220px}
+.tm-estat .tancat .l{color:var(--lletra-baixa)}
+
+/* La etiqueta de papel, colgada del marco abajo a la derecha */
+.etiqueta{grid-column:1 / 3;grid-row:1;justify-self:end;align-self:end;width:250px;margin-bottom:-56px;position:relative;z-index:2;transform:rotate(2.2deg)}
+.etiqueta::before{content:"";position:absolute;left:50%;top:-46px;width:2px;height:54px;background:#8f7650}
+.etiqueta::after{content:"";position:absolute;left:calc(50% - 5px);top:-52px;width:12px;height:12px;border-radius:50%;background:var(--alumini)}
+
+/* ——— La bolsa del pan: papel blanco impreso a una tinta ——— */
+.bossa{
+  --z:7px;
+  position:relative;color:var(--tinta);background:#fdfdfb;
+  padding:calc(44px + var(--z)) 26px 26px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) var(--z) repeat-x,linear-gradient(#000 0 0) 0 var(--z)/100% 100% no-repeat;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) var(--z) repeat-x,linear-gradient(#000 0 0) 0 var(--z)/100% 100% no-repeat;
+}
+/* La franja impresa de la bolsa: el nombre repetido a una tinta */
+.bossa::before{content:"Canut · el millor menú · Premià de Mar · Canut · el millor menú · Premià de Mar · Canut · el millor menú · Premià de Mar · Canut · el millor menú · Premià de Mar";position:absolute;left:0;right:0;top:calc(var(--z) + 10px);padding:3px 0;border-block:2px solid var(--tinta);white-space:nowrap;overflow:hidden;font:700 11px/1.3 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;text-indent:-14px}
+.bossa-logo{width:128px;aspect-ratio:1040/900;background:var(--tinta);-webkit-mask:url(img/logo-canut.png) center/contain no-repeat;mask:url(img/logo-canut.png) center/contain no-repeat;margin-bottom:12px}
+.bossa h2{font:800 32px/1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin-bottom:12px;text-wrap:balance}
+.bossa p{font-size:16px;line-height:1.45;max-width:58ch}
+.bossa p+p{margin-top:10px}
+.bossa-tel{margin-top:14px!important;font-size:15px!important}
+.bossa-tel a{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Botón: la puerta verde. Pulsar invierte. */
+.porta{display:block;margin-top:18px;padding:14px 18px;border:2px solid var(--porta);background:var(--porta);color:#fff;font:700 18px/1.1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.porta:hover,.porta:active{background:transparent;color:var(--porta)}
+.porta-buida{background:transparent;color:var(--porta)}
+.porta-buida:hover,.porta-buida:active{background:var(--porta);color:#fff}
+
+/* ——— Rótulos de sección: tiras de fieltro ——— */
+.regle{display:inline-block;padding:calc(var(--p)*1.5) calc(var(--p)*3)}
+.regle h2{font-size:26px;line-height:calc(var(--p)*4);font-weight:700}
+.nota-paret{margin-top:14px;font-size:16px;color:var(--gris);max-width:60ch}
+
+/* El aparador: platos con su rotulito */
+.aparador{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--junta);border:3px solid var(--junta)}
+.aparador li{position:relative}
+.aparador img{width:100%;aspect-ratio:1;object-fit:cover}
+.rotul{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:4px 10px;font-size:14px;line-height:calc(var(--p)*2.4);--p:9px}
+
+/* La casa */
+.casa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 48px;align-items:start}
+.foto-penjada{border:9px solid #1d1e20;background:#1d1e20}
+.foto-penjada img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.casa-foto img{aspect-ratio:4/5}
+.casa-foto{grid-row:1 / span 2;transform:rotate(-.8deg)}
+.casa-text h2{font-size:38px}
+.casa-text p{font-size:18px}
+/* Fotos de la casa: ocupan su azulejo, con la junta de la pared */
+.casa .rajoles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bossa.verda{--tinta:#1e4a37}
+.bossa.negra{--tinta:#17181a}
+.rajoles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:var(--junta);border:3px solid var(--junta)}
+.rajoles img{width:100%;aspect-ratio:1;object-fit:cover}
+.rajoles img:hover{filter:contrast(1.08) saturate(1.1)}
+
+/* Opiniones */
+.opinions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 calc(var(--p)*6);padding:calc(var(--p)*4) calc(var(--p)*5)}
+.opinions h2,.op-font{grid-column:1 / -1}
+.opinions h2{font-size:24px;line-height:calc(var(--p)*4);font-weight:700;color:var(--lletra-baixa)}
+.opinions .op{margin-top:calc(var(--p)*3);font-size:28px;line-height:calc(var(--p)*4.5);font-weight:600}
+.op-font{margin-top:calc(var(--p)*2);font-size:14px;line-height:calc(var(--p)*3);color:var(--lletra-baixa)}
+
+/* Reserva */
+.reserva{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center}
+.reserva .bossa{padding:calc(50px + var(--z)) 36px 32px}
+.reserva .bossa h2{font-size:40px}
+.camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:22px}
+.camp{display:flex;flex-direction:column;gap:4px}
+.camp.ample{grid-column:1 / -1}
+.camp>span{font:700 14px/1.2 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.09em}
+.camp input,.camp select,.camp textarea{font:400 17px/1.4 "Sofia Sans",sans-serif;color:var(--negre);background:transparent;border:0;border-bottom:2px solid var(--tinta);border-radius:0;padding:8px 2px;min-height:44px;width:100%}
+.camp select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231e4a37' stroke-width='2'/%3E%3C/svg%3E") right 4px center no-repeat}
+.camp input::-webkit-datetime-edit{color:var(--negre)}
+.camp input:not(:focus):invalid::-webkit-datetime-edit{color:#6a6f6c}
+.camp input::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(22%) sepia(30%) saturate(900%) hue-rotate(105deg) brightness(70%)}
+.camp input:focus,.camp select:focus,.camp textarea:focus{outline:none;background-color:color-mix(in srgb,var(--tinta) 8%,transparent)}
+.camp input:focus-visible,.camp select:focus-visible,.camp textarea:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.camp input:user-invalid,.camp select:user-invalid{border-bottom-style:dashed;background-color:color-mix(in srgb,var(--tinta) 8%,transparent)}
+.reserva form .porta{max-width:340px}
+.reserva-foto{transform:rotate(1deg)}
+.reserva-foto img{aspect-ratio:900/1028}
+
+/* Horario y dónde */
+.info{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}
+.horari{padding:calc(var(--p)*4) calc(var(--p)*5)}
+.horari h2{font-size:30px;line-height:calc(var(--p)*5);font-weight:700}
+.horari dl{margin-top:calc(var(--p)*2)}
+.horari dl>div{display:flex;justify-content:space-between;gap:16px;font-size:20px;line-height:calc(var(--p)*4)}
+.horari dd{text-align:right}
+.horari .tancat .l{color:var(--lletra-baixa)}
+.horari .avui .l{color:var(--vermell)}
+.horari-estat{margin-top:calc(var(--p)*3);font-size:18px;line-height:calc(var(--p)*3)}
+.horari-estat .tancat .l{color:var(--lletra-baixa)}
+.on h2{font:800 34px/1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase}
+.adreca{margin-top:14px;font-size:21px;line-height:1.35}
+.accions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.accions .porta{flex:1 1 auto}
+.on .mapa{margin-top:22px;border:9px solid #1d1e20;background:#1d1e20}
+
+/* Pie */
+.peu{padding-top:24px}
+.peu-tira{padding:calc(var(--p)*2.5) 24px;text-align:center;font-size:16px;line-height:calc(var(--p)*3)}
+.peu-nota{padding-top:18px;padding-bottom:28px;font-size:13px;color:var(--gris)}
+
+.barra-mobil{display:none}
+.visor button{border-radius:0}
+
+@media (max-width:1000px){
+  .regleta-nav{display:none}
+  .idiomes{margin-left:auto}
+  .escena{grid-template-columns:1fr}
+  .etiqueta{grid-column:1;grid-row:2;justify-self:center;width:min(360px,92%);margin:70px 0 0;transform:rotate(1.6deg)}
+  .tm-estat{padding-right:0}
+  .casa{grid-template-columns:1fr 1fr}
+  .reserva,.info{grid-template-columns:1fr}
+  .reserva-foto{max-width:420px}
+}
+@media (max-width:760px){
+  :root{--p:8px}
+  body{background-size:128px 64px;padding-bottom:60px}
+  .paret-in{padding:0 16px}
+  .paret{padding:32px 0}
+  body{background-position:0 60px}
+  .regleta-in{gap:12px;height:56px}
+  .regleta-logo img{height:40px}
+  .regleta-tel{display:none}
+  .paret-menu{padding:20px 0 48px}
+  .marc{padding:6px}
+  .tauler-menu{grid-template-columns:1fr;padding:calc(var(--p)*3) calc(var(--p)*2.5) 0}
+  .tm-logo{width:120px}
+  .tm-titol{font-size:31px;line-height:calc(var(--p)*5)}
+  .tm-dates{font-size:16px}
+  .tm-preu{font-size:62px;line-height:calc(var(--p)*9);margin-top:var(--p)}
+  .tm-inclou{font-size:16px}
+  .tm-plats{margin-top:calc(var(--p)*3)}
+  .tm-estat{font-size:16px}
+  .curs{font-size:15px}
+  .plats li{font-size:17px;line-height:calc(var(--p)*3.5)}
+  .aparador{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory}
+  .aparador li{scroll-snap-align:start}
+  .casa{grid-template-columns:1fr}
+  .casa-foto,.reserva-foto{grid-row:auto;max-width:440px;transform:none}
+  .casa-text h2,.reserva .bossa h2{font-size:30px}
+  .reserva .bossa{padding:calc(44px + var(--z)) 20px 24px}
+  .camps{grid-template-columns:1fr}
+  .opinions,.horari{padding:calc(var(--p)*3) calc(var(--p)*2.5)}
+  .opinions{grid-template-columns:1fr}
+  .opinions h2{font-size:19px}
+  .opinions .op{font-size:21px;line-height:calc(var(--p)*4)}
+  .horari dl>div{font-size:16px;flex-wrap:wrap;gap:0 12px}
+  .rajoles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .barra-mobil{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:3px solid var(--alumini)}
+  .barra-mobil a{display:block;padding:17px 10px;text-align:center;text-decoration:none;font:700 17px/1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;background:var(--feltre);color:var(--lletra)}
+  .barra-mobil a.wa{background:var(--porta);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

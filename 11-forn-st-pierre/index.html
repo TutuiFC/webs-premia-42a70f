@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Forn St Pierre · Pan de fermentación larga en Premià de Mar</title>
+<meta name="description" content="Panadería en la Riera de Premià, 31. Más de veinte panes con su precio por kilo a la vista, se venden al corte. Empanadas por encargo y bollería. Abierto todos los días.">
+<meta name="theme-color" content="#25366B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Colores del propio forn: el azul del mostrador, la pared azul noche de la
+   estantería de madera, el ladrillo visto, la estantería blanca, el pino de las
+   baldas y las pizarras negras con el precio escrito a mano. */
+:root{
+  --blanco:#F6F5F1;      /* estantería pintada de blanco */
+  --pino:#D8B98A;        /* canto de las baldas */
+  --pino-oscuro:#8A6239;
+  --ladrillo:#9A4936;
+  --mostrador:#25366B;   /* azul del mostrador */
+  --noche:#1B2440;       /* pared azul de la estantería de madera */
+  --pizarra:#1D1D1C;
+  --tiza:#F2EFE6;
+  --tinta:#23211E;
+  --tinta-suave:#5E5850;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--pino-oscuro) var(--blanco)}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:400 18px/1.6 "Figtree",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--mostrador);color:#fff}
+:focus-visible{outline:3px solid var(--ladrillo);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Roboto Slab",serif;font-weight:800;margin:0;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,64px)}
+p{text-wrap:pretty}
+.lead{font-size:20px;max-width:50ch}
+.tiza{font-family:"Patrick Hand SC",cursive;letter-spacing:.04em}
+
+/* Botones: rectos, como los cantos de las baldas */
+.boton{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:700 16px/1 "Roboto Slab",serif;text-decoration:none;border:2px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.azul{background:var(--mostrador);border-color:var(--mostrador);color:#fff}
+.boton.azul:hover{background:var(--ladrillo);border-color:var(--ladrillo)}
+.boton.claro{background:var(--tiza);border-color:var(--tiza);color:var(--mostrador)}
+.boton.claro:hover{background:var(--pino);border-color:var(--pino);color:var(--tinta)}
+.boton.linea:hover{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--blanco);position:sticky;top:0;z-index:20;border-bottom:4px solid var(--pino)}
+.cap .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.marca{font:800 22px/1 "Roboto Slab",serif;text-decoration:none;color:var(--mostrador);letter-spacing:.02em}
+.cap nav{margin-left:auto;display:flex;gap:24px;font-weight:600;font-size:16px}
+.cap nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease)}
+.cap nav a:hover{border-color:var(--ladrillo)}
+.cap .boton{padding:10px 16px;font-size:14px}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--tinta);padding:8px 14px;font:700 14px "Roboto Slab",serif;cursor:pointer;color:var(--tinta)}
+@media (max-width:900px){
+  .cap .boton{display:none}.menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--blanco);flex-direction:column;gap:0;border-bottom:4px solid var(--pino)}
+  .cap nav.abierto{display:flex}.cap nav a{padding:16px 24px;border:0;border-top:1px solid #e3ddd2}
+}
+
+/* ---------- Portada: el mostrador ---------- */
+.portada{background:var(--mostrador);color:#fff;overflow:hidden}
+.portada .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;min-height:min(86svh,820px)}
+.portada .texto{padding:72px 56px 72px 0;display:flex;flex-direction:column;justify-content:center}
+.portada .texto>p.estado{display:flex;margin:0 0 22px;font-size:16px;max-width:none}
+.portada h1{font-size:clamp(42px,5.2vw,78px);color:#fff}
+.portada h1 em{font-style:normal;color:var(--pino);display:block}
+.portada .texto>p{font-size:21px;line-height:1.5;max-width:34ch;margin:26px 0 34px;color:#fff}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.portada .foto{position:relative;margin-right:calc(50% - 50vw)}
+.portada .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* el cartel impreso del Pa Boquère, tal como está sobre el mostrador */
+.cartel-impreso{position:absolute;left:-40px;bottom:56px;z-index:2;background:#fff;color:var(--tinta);border:8px solid #E9E9E6;padding:16px 22px 14px;text-align:center;font-family:"Roboto Slab",serif}
+.cartel-impreso b{display:block;font-weight:800;font-size:22px;letter-spacing:.02em}
+.cartel-impreso span{display:block;font-weight:700;font-size:17px}
+.cartel-impreso i{display:block;font-style:normal;font-weight:500;font-size:20px;margin-top:4px}
+@media (max-width:860px){
+  .portada .wrap{grid-template-columns:1fr;min-height:0}
+  .portada .texto{padding:56px 0 48px}
+  .portada .foto{order:-1;margin:0 -24px;aspect-ratio:3/2}
+  .portada .foto img{object-position:70% 30%}
+  .portada .texto{padding-top:64px}
+  .cartel-impreso{left:24px;bottom:-34px;padding:10px 14px 8px;border-width:6px}
+  .cartel-impreso b{font-size:17px}.cartel-impreso span{font-size:14px}.cartel-impreso i{font-size:16px}
+}
+
+/* ---------- La pizarra: carta de panes ---------- */
+.pizarra{background:var(--noche);color:var(--tiza);padding:104px 0 96px}
+.pizarra .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:24px}
+.pizarra h2{color:#fff}
+.pizarra .intro p{margin:0;color:#CBD2E4;max-width:46ch}
+.balda{margin-top:64px}
+.balda h3{font-size:16px;font-family:"Figtree",sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pino);margin-bottom:16px}
+.balda ul{list-style:none;margin:0;padding:0 0 0;align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 12px;border-top:14px solid var(--pino);padding-top:0}
+.etiqueta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.etiqueta .slate{display:block;background:var(--pizarra);color:var(--tiza);padding:10px 16px 8px;text-align:center;border:1px solid #3a3a38;margin-top:-7px;cursor:pointer;font:inherit;transition:rotate .5s var(--ease),background-color .3s var(--ease)}
+.etiqueta .slate.sin{cursor:default}
+.etiqueta .slate.dia{border-color:var(--tiza)}
+.etiqueta:nth-child(3n+1) .slate{rotate:-1.2deg}
+.etiqueta:nth-child(3n+2) .slate{rotate:.8deg}
+button.slate:hover{rotate:0deg}
+.etiqueta .slate[aria-pressed="true"]{background:var(--ladrillo);border-color:var(--ladrillo)}
+.etiqueta .nombre{display:block;font-family:"Patrick Hand SC",cursive;font-size:23px;line-height:1.05;letter-spacing:.03em}
+.etiqueta .precio{display:block;font-family:"Patrick Hand SC",cursive;font-size:20px;margin-top:6px;font-variant-numeric:tabular-nums}
+.etiqueta p{margin:10px 6px 0;font-size:15px;line-height:1.4;color:#C2C9DB}
+.pizarra .nota{margin-top:56px;font-size:15px;color:#AEB6CB;max-width:70ch}
+
+/* ---------- Al corte: calculadora dentro de la pared ---------- */
+.pared{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:start}
+.bascula{position:sticky;top:96px;margin-top:64px;background:var(--blanco);color:var(--tinta);border-top:14px solid var(--pino);padding:26px 24px}
+.bascula label{display:block;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:var(--tinta-suave)}
+.bascula select{width:100%;font:500 19px "Figtree";padding:12px 14px;border:2px solid var(--tinta);background:var(--blanco);color:var(--tinta);border-radius:0;margin-bottom:26px}
+.pesos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:24px}
+.pesos button{font:700 15px "Roboto Slab",serif;padding:12px 4px;border:2px solid var(--tinta);background:var(--blanco);color:var(--tinta);cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.pesos button:hover{background:#ECE6DA}
+.pesos button[aria-pressed="true"]{background:var(--tinta);color:var(--blanco)}
+.resultado{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px dashed #CFC6B5;padding-top:20px}
+.resultado span{font-size:16px;color:var(--tinta-suave)}
+.resultado output{font:800 44px/1 "Roboto Slab",serif;color:var(--mostrador);font-variant-numeric:tabular-nums}
+.resultado output.nuevo{animation:revela .6s var(--ease)}
+@keyframes revela{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.bascula small{display:block;margin-top:14px;color:var(--tinta-suave);font-size:14px}
+@media (max-width:960px){
+  .pizarra .intro{grid-template-columns:1fr;gap:20px}
+  .pared{grid-template-columns:1fr;gap:0}
+  .bascula{position:sticky;top:auto;bottom:0;z-index:5;margin:40px -24px 0;padding:14px 20px 16px;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;border-top-width:8px}
+  .bascula>label,.bascula small{display:none}
+  .bascula select{grid-column:1/-1;margin:0;font-size:16px;padding:9px 10px}
+  .bascula .pesos{margin:0}
+  .bascula .resultado{border:0;padding:0}
+  .bascula .resultado span{display:none}
+  .bascula .resultado output{font-size:30px}
+}
+
+/* ---------- Mostrador: bollería ---------- */
+.bolleria{padding:0 0 104px}
+.bolleria .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.bolleria .cab{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:22px}
+.bolleria .cab p{margin:0;max-width:44ch;color:var(--tinta-suave)}
+.bolleria figure{margin:0;position:relative}
+.bolleria img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.bolleria .grande{grid-row:span 1}
+.bolleria figcaption{position:absolute;left:12px;bottom:12px;background:var(--pizarra);color:var(--tiza);font-family:"Patrick Hand SC",cursive;font-size:21px;padding:6px 12px 4px;line-height:1}
+@media (max-width:760px){.bolleria .wrap{grid-template-columns:1fr 1fr}.bolleria .grande{grid-column:1/-1}}
+
+/* ---------- Empanadas y encargos ---------- */
+.empanadas{background:var(--ladrillo);color:#fff;padding:104px 0}
+.empanadas .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:start}
+.empanadas h2{color:#fff}
+.empanadas .lead{color:#F6E3DC}
+.sabores{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px;padding:0;list-style:none}
+.sabores li{background:var(--pizarra);font-family:"Patrick Hand SC",cursive;font-size:22px;padding:8px 14px 6px;line-height:1}
+.navidad{border-top:1px solid rgba(255,255,255,.35);padding-top:22px;margin-top:8px;color:#F6E3DC}
+.navidad b{color:#fff}
+form.pedido{background:var(--blanco);color:var(--tinta);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;border-top:14px solid var(--pino)}
+.pedido label{display:grid;gap:8px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
+.pedido .ancho{grid-column:1/-1}
+.pedido input,.pedido select,.pedido textarea{font:400 18px "Figtree";color:var(--tinta);background:#fff;border:2px solid #CFC6B5;border-radius:0;padding:11px 12px;width:100%;caret-color:var(--ladrillo);transition:border-color .25s var(--ease)}
+.pedido input:focus,.pedido select:focus,.pedido textarea:focus{outline:none;border-color:var(--mostrador)}
+.pedido input:user-invalid,.pedido select:user-invalid{border-color:var(--ladrillo)}
+.pedido textarea{min-height:90px;resize:vertical}
+.pedido ::placeholder{color:#7A7266}
+.pedido .boton{justify-self:start}
+.pedido .nota{grid-column:1/-1;margin:0;font-size:15px;color:var(--tinta-suave)}
+@media (max-width:860px){.empanadas .wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:520px){form.pedido{grid-template-columns:1fr}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{padding:104px 0}
+.opiniones .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 24px}
+.opiniones h2{grid-column:1/-1}
+.opiniones blockquote{margin:0;font-size:21px;line-height:1.45;padding-top:18px;border-top:4px solid var(--pino)}
+.opiniones blockquote:nth-of-type(1){grid-column:1/7;font:700 clamp(28px,3.2vw,42px)/1.2 "Roboto Slab",serif}
+.opiniones blockquote:nth-of-type(2){grid-column:1/7;font:700 clamp(22px,2.4vw,30px)/1.25 "Roboto Slab",serif}
+.temas{grid-column:8/13;grid-row:2/4;background:var(--pizarra);color:var(--tiza);padding:28px}
+.temas h3{font-family:"Figtree";font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pino);margin-bottom:12px}
+.temas ul{list-style:none;margin:0;padding:0;font-family:"Patrick Hand SC",cursive;font-size:24px;line-height:1.25}
+.temas li{padding:10px 0;border-bottom:1px solid #3a3a38}.temas li:last-child{border:0}
+.opiniones cite{display:block;margin-top:10px;font:500 14px "Figtree";font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+.opiniones .nota-google{grid-column:1/-1;margin:0;color:var(--tinta-suave)}
+@media (max-width:860px){.opiniones blockquote:nth-of-type(n),.temas{grid-column:1/-1;grid-row:auto}}
+
+/* ---------- Visita ---------- */
+.visita{background:var(--mostrador);color:#fff;padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.visita h2{color:#fff}
+.horari{width:100%;border-collapse:collapse;margin:26px 0;font-size:19px;font-variant-numeric:tabular-nums}
+.horari td{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.horari td+td{text-align:right}
+.turno{white-space:nowrap;display:inline-block;margin-left:12px}
+@media (max-width:520px){.horari td+td .turno{display:block}}
+.horari tr.hoy td{color:var(--pino);font-weight:600}
+.visita .estado{display:flex;margin:0 0 6px}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:26px}
+.visita .boton.linea:hover{background:#fff;color:var(--mostrador);border-color:#fff}
+.mapa{width:100%;height:100%;min-height:380px;aspect-ratio:auto;background:var(--noche);filter:saturate(.6)}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
+
+footer{background:var(--noche);color:#B9C1D6;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer b{font-family:"Roboto Slab",serif;color:#fff}
+
+.resumen-pedido{border-radius:0}.llamar-pedido{border-radius:0;background:var(--mostrador)}
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+[data-abierto].esta-abierto::before{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.resultado output.nuevo{animation:none}}
+</style>
+</head>
+<body data-horario='{"0":[["8:00","14:00"]],"1":[["8:00","14:00"],["16:30","20:30"]],"2":[["8:00","14:00"],["16:30","20:30"]],"3":[["8:00","14:00"],["16:30","20:30"]],"4":[["8:00","14:00"],["16:30","20:30"]],"5":[["8:00","14:00"],["16:30","20:30"]],"6":[["8:00","14:00"]]}'>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#">Forn St Pierre</a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#pizarra">Los panes</a><a href="#corte">Calcula el precio</a><a href="#empanadas">Empanadas</a><a href="#visita">Horario</a>
+    </nav>
+    <a class="boton azul" href="https://wa.me/34638745749"><svg><use href="#wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="portada" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="texto">
+      <p class="estado" data-abierto>Riera de Premià, 31</p>
+      <h1 id="titulo">Pan de verdad, <em>con el precio a la vista</em></h1>
+      <p>Más de veinte panes en la estantería, cada uno con su pizarra y su precio por kilo. Te cortamos la cantidad que necesites. Y las empanadas que la gente viene a buscar.</p>
+      <div class="acciones">
+        <a class="boton claro" href="#pizarra">Ver los panes y precios</a>
+        <a class="boton linea" href="#empanadas">Encargar empanada</a>
+      </div>
+    </div>
+    <div class="foto">
+      <img src="img/1.jpg" alt="Estantería blanca con hileras de panes y sus pizarras de precio, sobre la pared de ladrillo" fetchpriority="high">
+      <div class="cartel-impreso" aria-label="Cartel del mostrador: Pa Boquère, fermentación larga de 24 horas, 5,10 euros el kilo"><b>PA BOQUÈRE</b><span>Fermentació llarga 24h</span><i>5,10 €/Kg</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="pizarra" id="pizarra" aria-labelledby="t-pizarra">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="t-pizarra">La pared de pizarras</h2>
+      <p>Así está en la tienda: cada pan con su pizarra y su precio por kilo. Las piezas son grandes, así que se venden <b>al corte</b>: dices cuánto quieres, lo cortamos y lo pesamos delante de ti. Toca una pizarra para calcularlo.</p>
+    </div>
+    <div class="pared">
+    <div class="baldas">
+
+    <div class="balda">
+      <h3>De cada día</h3>
+      <ul>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Rústic" data-precio="5.10" aria-pressed="false"><span class="nombre">Rústic</span><span class="precio">5,10 €/kg</span></button><p>Corteza gruesa y miga abierta.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Alemany" data-precio="6.95" aria-pressed="false"><span class="nombre">Alemany</span><span class="precio">6,95 €/kg*</span></button><p>Oscuro, con semillas.</p></li>
+        <li class="etiqueta"><span class="slate sin"><span class="nombre">Rodó de pagès</span><span class="precio">precio en tienda</span></span><p>Pieza redonda de payés.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Pa Boquère" data-precio="5.10" aria-pressed="false"><span class="nombre">Pa Boquère</span><span class="precio">5,10 €/kg</span></button><p>Fermentación larga, 24 horas.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Barres integrals" data-precio="6.95" aria-pressed="false"><span class="nombre">Barres integrals</span><span class="precio">6,95 €/kg</span></button><p>Barras de harina integral.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Pa de vidre" data-precio="10" aria-pressed="false"><span class="nombre">Pa de vidre</span><span class="precio">10 €/kg</span></button><p>Pan de cristal: muy hidratado, corteza fina.</p></li>
+      </ul>
+    </div>
+
+    <div class="balda">
+      <h3>Otros cereales</h3>
+      <ul>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Espelta" data-precio="6.95" aria-pressed="false"><span class="nombre">Espelta</span><span class="precio">6,95 €/kg</span></button><p>También en rodó y en barra.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Sègol" data-precio="6.95" aria-pressed="false"><span class="nombre">Sègol</span><span class="precio">6,95 €/kg</span></button><p>Centeno.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Civada" data-precio="6.95" aria-pressed="false"><span class="nombre">Civada</span><span class="precio">6,95 €/kg</span></button><p>Avena.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Blat de moro" data-precio="6.45" aria-pressed="false"><span class="nombre">Blat de moro</span><span class="precio">6,45 €/kg</span></button><p>Maíz.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Blat sarraí" data-precio="7.95" aria-pressed="false"><span class="nombre">Blat sarraí</span><span class="precio">7,95 €/kg</span></button><p>Trigo sarraceno (fajol).</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Kamut" data-precio="9.45" aria-pressed="false"><span class="nombre">Kamut</span><span class="precio">9,45 €/kg*</span></button><p>Trigo khorasan.</p></li>
+      </ul>
+    </div>
+
+    <div class="balda">
+      <h3>Con algo dentro</h3>
+      <ul>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Nous" data-precio="7.35" aria-pressed="false"><span class="nombre">Nous</span><span class="precio">7,35 €/kg</span></button><p>Nueces. Hay quien siempre se lleva este.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Olives" data-precio="6.45" aria-pressed="false"><span class="nombre">Olives</span><span class="precio">6,45 €/kg</span></button><p>Aceitunas.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Ceba" data-precio="6.45" aria-pressed="false"><span class="nombre">Ceba</span><span class="precio">6,45 €/kg</span></button><p>Cebolla.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Orenga" data-precio="6.45" aria-pressed="false"><span class="nombre">Orenga</span><span class="precio">6,45 €/kg</span></button><p>Orégano.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Tomàquet i farigola" data-precio="6.95" aria-pressed="false"><span class="nombre">Tomàquet i farigola</span><span class="precio">6,95 €/kg</span></button><p>Tomate y tomillo.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Pa d'ametlla" data-precio="9.45" aria-pressed="false"><span class="nombre">Pa d’ametlla</span><span class="precio">9,45 €/kg</span></button><p>Almendra.</p></li>
+      </ul>
+    </div>
+
+    <div class="balda">
+      <h3>Para merendar</h3>
+      <ul>
+        <li class="etiqueta"><span class="slate sin dia"><span class="nombre">Pa del dia</span><span class="precio">pregunta</span></span><p>Fuera de carta, cambia cada día.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Xocolata" data-precio="6.95" aria-pressed="false"><span class="nombre">Xocolata</span><span class="precio">6,95 €/kg</span></button><p>Chocolate.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Xocolata i taronja" data-precio="6.95" aria-pressed="false"><span class="nombre">Xocolata i taronja</span><span class="precio">6,95 €/kg</span></button><p>Chocolate y naranja.</p></li>
+        <li class="etiqueta"><button class="slate" type="button" data-pan="Xocolata i nous" data-precio="7.35" aria-pressed="false"><span class="nombre">Xocolata i nous</span><span class="precio">7,35 €/kg</span></button><p>Chocolate y nueces.</p></li>
+      </ul>
+    </div>
+
+    </div>
+    <aside class="bascula" id="corte" aria-labelledby="t-bascula">
+      <label for="pan" id="t-bascula">Calcula lo que cuesta</label>
+      <select id="pan"></select>
+      <label id="t-peso">Cuánto</label>
+      <div class="pesos" role="group" aria-labelledby="t-peso">
+        <button type="button" data-g="250" aria-pressed="false">250 g</button>
+        <button type="button" data-g="500" aria-pressed="true">500 g</button>
+        <button type="button" data-g="750" aria-pressed="false">750 g</button>
+        <button type="button" data-g="1000" aria-pressed="false">1 kg</button>
+      </div>
+      <div class="resultado"><span id="t-res">Te costará unos</span><output for="pan" aria-labelledby="t-res" aria-live="polite">2,55 €</output></div>
+      <small>Cálculo orientativo con el precio de la pizarra.</small>
+    </aside>
+    </div>
+    <p class="nota">Precios copiados de las pizarras de la tienda; pueden cambiar. * Cifra escrita a mano difícil de leer en la foto: pendiente de confirmar. El pan de nueces también aparece en un cartel impreso a 6,45 €/kg.</p>
+  </div>
+</section>
+
+<section class="bolleria" aria-labelledby="t-bolleria">
+  <div class="wrap" data-galeria>
+    <div class="cab">
+      <h2 id="t-bolleria">Y en el mostrador</h2>
+      <p>Bollería para el desayuno: croissants, ensaimadas y magdalenas. Pulsa una foto para verla grande.</p>
+    </div>
+    <figure class="grande"><img src="img/3.jpg" alt="Bandeja de croissants de mantequilla detrás del cristal del mostrador azul" loading="lazy"><figcaption>Croissants</figcaption></figure>
+    <figure><img src="img/6.jpg" alt="Bollería rellena espolvoreada con azúcar en bandeja" loading="lazy"><figcaption>Bollería del día</figcaption></figure>
+    <figure><img src="img/9.jpg" alt="Magdalenas grandes en cápsulas de papel y un cesto de bollos" loading="lazy"><figcaption>Magdalenas</figcaption></figure>
+  </div>
+</section>
+
+<section class="empanadas" id="empanadas" aria-labelledby="t-empanadas">
+  <div class="wrap">
+    <div>
+      <h2 id="t-empanadas">Las empanadas</h2>
+      <p class="lead">Las que más se comentan en las reseñas de Google. Grandes, para compartir.</p>
+      <ul class="sabores">
+        <li>Gallega</li><li>Rabo de toro</li>
+      </ul>
+      <p>Hay algunas en el mostrador. Si quieres asegurarte la tuya, encárgala por WhatsApp y te la confirmamos.</p>
+      <p class="navidad"><b>Para Navidad,</b> encarga con más días de margen.</p>
+    </div>
+    <form class="pedido" data-wa="34638745749" data-intro="Hola Forn St Pierre, quería encargar:">
+      <label>Qué quieres
+        <select name="que" data-etiqueta="Encargo" required>
+          <option value="">Elige…</option>
+          <option>Empanada gallega</option>
+          <option>Empanada de rabo de toro</option>
+          <option>Pan entero reservado</option>
+          <option>Otra cosa</option>
+        </select>
+      </label>
+      <label>Día de recogida
+        <input type="date" name="dia" data-etiqueta="Recogida" required>
+      </label>
+      <label>Hora aproximada
+        <input type="time" name="hora" data-etiqueta="Hora" min="08:00" max="20:30">
+      </label>
+      <label>Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="given-name" required placeholder="Para apuntarlo">
+      </label>
+      <label class="ancho">Detalles
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Cuántas, qué pan, si lo quieres cortado…"></textarea>
+      </label>
+      <button class="boton azul" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p class="nota">Se abrirá WhatsApp con el mensaje escrito. Te confirmamos el encargo por allí.</p>
+    </form>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <h2 id="t-opiniones">Lo que dicen</h2>
+    <blockquote lang="ca">«Increïble pa. Comprem sempre el de nous.»<cite>Opinió a Google</cite></blockquote>
+    <blockquote>«Todo de una excelencia remarcable.»<cite>Opinión en Google</cite></blockquote>
+    <div class="temas"><h3>Lo que más se repite en las reseñas</h3><ul><li>Las empanadas, sobre todo la gallega y la de rabo de toro</li><li>Panes de masa madre que se venden al corte</li><li>La variedad: hay pan de todo tipo</li><li>Las ensaimadas</li></ul></div>
+    <p class="nota-google">4,7 sobre 5 en Google, con 52 reseñas.</p>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-horario">
+  <div class="wrap">
+    <div>
+      <h2 id="t-horario">Abrimos todos los días</h2>
+      <table class="horari">
+        <tr data-dia="1,2,3,4,5"><td>Lunes a viernes</td><td><span class="turno">8:00 – 14:00</span> <span class="turno">16:30 – 20:30</span></td></tr>
+        <tr data-dia="6,0"><td>Sábado y domingo</td><td>8:00 – 14:00</td></tr>
+      </table>
+      <p class="estado" data-abierto></p>
+      <address>Riera de Premià, 31 · 08330 Premià de Mar<br>Tel. y WhatsApp <a href="tel:+34638745749">638 74 57 49</a></address>
+      <div class="acciones">
+        <a class="boton claro" href="https://www.google.com/maps/search/?api=1&query=Forn+St+Pierre+Riera+de+Premi%C3%A0+31+Premi%C3%A0+de+Mar">Cómo llegar</a>
+        <a class="boton linea" href="tel:+34638745749">Llamar</a>
+      </div>
+    </div>
+    <iframe class="mapa" title="Mapa: Forn St Pierre en Riera de Premià 31, Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Forn+St+Pierre+Riera+de+Premi%C3%A0+31+Premi%C3%A0+de+Mar&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Forn St Pierre</b>
+    <span>Riera de Premià, 31 · Premià de Mar</span>
+    <span>Propuesta de web: precios y horario pendientes de confirmar con la panadería.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  /* Calculadora al corte: lee los panes de las pizarras */
+  var slates=[].slice.call(document.querySelectorAll('button.slate')),sel=document.getElementById('pan'),
+      out=document.querySelector('.resultado output'),pesos=[].slice.call(document.querySelectorAll('.pesos button')),g=500;
+  slates.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.dataset.pan+' · '+s.querySelector('.precio').textContent;sel.appendChild(o);});
+  function eur(n){return n.toFixed(2).replace('.',',')+' €';}
+  function calc(){var s=slates[sel.value];out.textContent=eur(parseFloat(s.dataset.precio)*g/1000);
+    out.classList.remove('nuevo');void out.offsetWidth;out.classList.add('nuevo');
+    slates.forEach(function(x,i){x.setAttribute('aria-pressed',String(i==sel.value));});}
+  sel.addEventListener('change',calc);
+  pesos.forEach(function(b){b.addEventListener('click',function(){g=+b.dataset.g;pesos.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});calc();});});
+  slates.forEach(function(s,i){s.addEventListener('click',function(){sel.value=i;calc();});});
+  calc();
+  /* Fecha mínima del encargo: hoy */
+  var d=document.querySelector('input[name="dia"]'),h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);
+  /* Visor: iconos dibujados */
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

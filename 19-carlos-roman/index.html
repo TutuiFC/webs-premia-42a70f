@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Carlos Román · Moda hombre en la Gran Via de Premià de Mar</title>
+<meta name="description" content="Tienda multimarca de moda masculina en la Gran Via de Lluís Companys, 130, Premià de Mar: Levi's, Replay, Antony Morato, Calvin Klein, Saxx, Dockers. Más de 40 años aconsejando.">
+<meta name="theme-color" content="#1C2B4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Carlos Román, Gran Via 130: rótulo gris claro con «CARLOS ROMAN» en azul marino en
+   mayúsculas finas y abiertas, tienda larga de baldas blancas y suelo gris, la
+   ropa doblada y colgada por colores, la pared de chinos de colores. */
+:root{
+  --marino:#1C2B4A;
+  --marino-2:#26385E;
+  --blanco:#FFFFFF;
+  --balda:#F3F3F1;      /* las baldas blancas a la luz de la tienda */
+  --suelo:#8E9196;      /* el suelo gris */
+  --tinta:#15191F;
+  --tinta-suave:#5A6069;
+  --rojo:#C8323A;       /* el rojo del cartel de aniversario */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--marino) var(--balda)}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:300 18px/1.65 "Outfit",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+::selection{background:var(--marino);color:#fff}
+:focus-visible{outline:2px solid var(--marino);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:300;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:.14em;text-transform:uppercase}
+p{text-wrap:pretty}
+b,strong{font-weight:500}
+.lead{font-size:20px;max-width:46ch}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font:400 14px/1 "Outfit";letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.boton.marino{background:var(--marino);border-color:var(--marino);color:#fff}
+.boton.marino:hover{background:var(--tinta);border-color:var(--tinta)}
+.boton.blanco{background:#fff;border-color:#fff;color:var(--marino)}
+.boton.blanco:hover{background:transparent;color:#fff}
+.boton.linea:hover{background:var(--marino);color:#fff;border-color:var(--marino)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #E2E2DF}
+.cap .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.marca{text-decoration:none;font:300 20px/1 "Outfit";letter-spacing:.24em;color:var(--marino);transition:opacity .4s var(--ease)}
+.cap:not(.pasado) .marca{opacity:0;pointer-events:none}
+.cap nav{margin-left:auto;display:flex;gap:30px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.cap nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.cap nav a:hover{border-color:var(--marino)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--tinta);padding:9px 16px;font:400 12px "Outfit";letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--tinta)}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid #E2E2DF}
+  .cap nav.abierto{display:flex}.cap nav a{padding:18px 28px;border:0;border-top:1px solid #EEE}
+}
+
+/* ---------- Portada: rótulo y escaparate ---------- */
+.portada{background:var(--balda);overflow:hidden}
+.portada .rotulo{background:#D2D3D4;color:var(--marino);border-bottom:1px solid #B9BABE;text-align:center;padding:clamp(22px,3vw,34px) 20px}
+.portada h1{font-size:clamp(30px,6.4vw,92px);letter-spacing:.18em;margin-right:-.18em;font-weight:300}
+.portada .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:center;padding-top:64px;padding-bottom:72px}
+.portada .texto p{font-size:21px;line-height:1.55;max-width:34ch;margin:0 0 30px}
+.portada .texto p.anios{max-width:none;line-height:1.3;display:flex;align-items:baseline;gap:14px;margin:0 0 26px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-suave)}
+.portada .anios b{font:200 64px/1 "Outfit";letter-spacing:0;color:var(--marino);text-transform:none}
+.portada .texto p.estado{display:flex;margin:22px 0 0;font-size:15px;font-weight:400;max-width:none}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.escaparate{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.escaparate img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.escaparate img:last-child{margin-top:64px}
+@media (max-width:860px){.portada .wrap{grid-template-columns:1fr;gap:40px;padding-top:44px}.escaparate img:last-child{margin-top:32px}}
+
+/* ---------- La pared de colores ---------- */
+.colores{position:relative}
+.colores img{width:100%;height:clamp(260px,40vw,520px);object-fit:cover;object-position:50% 62%}
+@media (max-width:760px){.colores figcaption{position:static!important;background:none!important;padding:14px 28px!important;font-size:13px!important}}
+.colores figcaption{position:absolute;left:28px;bottom:28px;background:#fff;padding:14px 18px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;max-width:calc(100% - 56px)}
+
+/* ---------- Marcas ---------- */
+.marcas{padding:112px 0 96px}
+.marcas .cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:48px}
+.marcas .cab p{margin:0;color:var(--tinta-suave);max-width:44ch}
+.lista-marcas{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.lista-marcas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 120px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #DADAD6;transition:padding-left .45s var(--ease),background-color .45s var(--ease)}
+.lista-marcas li:hover{padding-left:16px;background:var(--balda)}
+.lista-marcas .nombre{font:200 clamp(30px,3.4vw,46px)/1 "Outfit";letter-spacing:.06em;color:var(--marino)}
+.lista-marcas p{margin:0;color:var(--tinta-suave);font-size:17px}
+.lista-marcas img{width:120px;height:90px;object-fit:cover}
+.marcas .nota{margin:22px 0 0;font-size:15px;color:var(--tinta-suave)}
+@media (max-width:760px){.lista-marcas li{grid-template-columns:1fr 90px;gap:8px 16px}.lista-marcas p{grid-column:1}.lista-marcas img{grid-row:1/3;grid-column:2;width:90px;height:90px}.marcas .cab{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- Lookbook ---------- */
+.looks{background:var(--suelo);color:var(--tinta);padding:96px 0 104px}
+.looks .cab{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+.looks .cab p{margin:0;color:var(--tinta);max-width:40ch}
+.tira{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tira figure{margin:0;grid-column:span 2}
+.tira figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.tira figure:nth-child(4),.tira figure:nth-child(5){grid-column:span 2}
+.tira img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;filter:saturate(.92)}
+.tira figure:nth-child(1) img{aspect-ratio:auto}
+@media (max-width:760px){.tira{grid-template-columns:1fr 1fr}.tira figure,.tira figure:nth-child(n){grid-column:span 1;grid-row:auto}.tira figure:nth-child(1){grid-column:1/-1}.tira figure:nth-child(1) img{aspect-ratio:4/5}}
+
+/* ---------- Trato ---------- */
+.trato{padding:112px 0}
+.trato .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:start}
+.cita{margin:28px 0 40px;font:200 clamp(28px,3.2vw,42px)/1.25 "Outfit";color:var(--marino)}
+.cita span{display:block;margin-top:14px;font:400 13px "Outfit";letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-suave)}
+.servicios{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.servicios li{display:grid;grid-template-columns:1fr;gap:18px;padding:22px 0;border-bottom:1px solid #DADAD6}
+.servicios .n{font:200 28px/1 "Outfit";color:var(--marino)}
+.servicios h3{font-size:20px;font-weight:500;letter-spacing:.04em;margin-bottom:6px}
+.servicios p{margin:0;color:var(--tinta-suave);font-size:17px}
+form.talla{background:var(--marino);color:#fff;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.talla h3{grid-column:1/-1;font-size:28px;letter-spacing:.1em;text-transform:uppercase}
+.talla .sub{grid-column:1/-1;margin:-6px 0 4px;color:#D2D9E8;font-size:16px}
+.talla label{display:grid;gap:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.talla .ancho{grid-column:1/-1}
+.talla input,.talla select,.talla textarea{font:300 17px "Outfit";color:var(--tinta);background:#fff;border:0;border-bottom:2px solid transparent;border-radius:0;padding:11px 12px;width:100%;caret-color:var(--marino);transition:border-color .25s var(--ease)}
+.talla input:focus,.talla select:focus,.talla textarea:focus{outline:none;border-bottom-color:var(--rojo)}
+.talla input:user-invalid{border-bottom-color:var(--rojo)}
+.talla textarea{min-height:80px;resize:vertical}
+.talla ::placeholder{color:#6B717C}
+.talla .boton{justify-self:start}
+.resumen-pedido{grid-column:1/-1;border-radius:0;border-color:#fff}
+.llamar-pedido{border-radius:0;background:#fff;color:var(--marino)}
+@media (max-width:900px){.trato .wrap{grid-template-columns:1fr;gap:48px}}
+@media (max-width:520px){form.talla{grid-template-columns:1fr}}
+
+/* ---------- Aniversario ---------- */
+.aniversario{border-top:1px solid #DADAD6;border-bottom:1px solid #DADAD6;padding:56px 0}
+.aniversario .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.aniversario b{font:200 clamp(64px,9vw,120px)/.9 "Outfit";color:var(--rojo)}
+.aniversario p{margin:0;max-width:52ch;font-size:19px}
+
+/* ---------- Visita ---------- */
+.visita{background:var(--marino);color:#fff;padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.visita h2{color:#fff}
+.horari{width:100%;border-collapse:collapse;margin:28px 0;font-size:19px;font-variant-numeric:tabular-nums}
+.horari td{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.horari td+td{text-align:right}
+.horari tr.hoy td{font-weight:500}
+.turno{white-space:nowrap;display:inline-block;margin-left:12px}
+.visita .estado{display:flex;margin:0 0 18px}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:28px}
+.visita .boton.linea{color:#fff}
+.visita .boton.linea:hover{background:#fff;color:var(--marino);border-color:#fff}
+.visita .fachada{width:100%;aspect-ratio:3/4;object-fit:cover;max-height:620px}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.horari td+td .turno{display:block}}
+
+footer{background:#121C30;color:#AEB7C9;font-size:13px;letter-spacing:.06em;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer b{font-weight:300;letter-spacing:.24em;color:#fff}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6}
+[data-abierto]::before{border-radius:0}
+[data-abierto].esta-abierto::before{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.lista-marcas li:hover{padding-left:0}}
+</style>
+</head>
+<body data-horario='{"1":[["10:00","13:30"],["17:00","20:30"]],"2":[["10:00","13:30"],["17:00","20:30"]],"3":[["10:00","13:30"],["17:00","20:30"]],"4":[["10:00","13:30"],["17:00","20:30"]],"5":[["10:00","13:30"],["17:00","20:30"]],"6":[["10:00","13:30"],["17:00","20:30"]]}'>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#">CARLOS ROMAN</a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#marcas">Marcas</a><a href="#looks">Temporada</a><a href="#trato">Te asesoramos</a><a href="#visita">La tienda</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="portada" aria-labelledby="titulo">
+  <div class="rotulo"><h1 id="titulo">CARLOS ROMAN</h1></div>
+  <div class="wrap">
+    <div class="texto">
+      <p>Más de cuarenta años vistiendo a Premià. Moda de hombre multimarca, con alguien que te conoce y te aconseja: sin prisa, sin presión y acertando la talla.</p>
+      <div class="acciones">
+        <a class="boton marino" href="#marcas">Ver las marcas</a>
+        <a class="boton linea" href="tel:+34937516350">937 51 63 50</a>
+      </div>
+      <p class="estado" data-abierto>Gran Via de Lluís Companys, 130</p>
+    </div>
+    <div class="escaparate" data-galeria>
+      <img src="img/maniqui.jpg" alt="Maniquí del escaparate con cazadora vaquera, camisa y complementos" fetchpriority="high">
+      <img src="img/pasillo.jpg" alt="El interior de la tienda: un pasillo largo de baldas blancas con ropa doblada y colgada">
+    </div>
+  </div>
+</section>
+
+<figure class="colores" style="margin:0">
+  <img src="img/colores.jpg" alt="Pantalones chinos colgados en fila por colores: azul, amarillo, caqui, rojo, negro y rosa, con prendas dobladas encima" loading="lazy">
+  <figcaption>Así está la tienda: por colores</figcaption>
+</figure>
+
+<section class="marcas" id="marcas" aria-labelledby="t-marcas">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-marcas">Las marcas</h2>
+      <p>Una tienda multimarca: las que buscas, todas en el mismo sitio y con alguien que te dice cómo queda cada corte.</p>
+    </div>
+    <ul class="lista-marcas" data-galeria>
+      <li><span class="nombre">Levi's</span><p>Vaqueros y camisetas, de los cortes de siempre a los nuevos.</p><img src="img/levis.jpg" alt="Camisetas Levi's de cuello redondo en su caja" loading="lazy"></li>
+      <li><span class="nombre">Replay</span><p>Vaqueros Hyperflex, camisetas, gorras y zapatillas.</p><img src="img/replay-zapa.jpg" alt="Zapatilla Replay negra con suela blanca" loading="lazy"></li>
+      <li><span class="nombre">Antony Morato</span><p>Vaqueros y prendas de corte italiano.</p><img src="img/morato.jpg" alt="Detalle de vaquero Antony Morato" loading="lazy"></li>
+      <li><span class="nombre">Calvin Klein</span><p>Calcetines y complementos.</p><img src="img/bodegon.jpg" alt="Jersey, cartera, calcetines Calvin Klein y chino Replay sobre una mesa" loading="lazy"></li>
+      <li><span class="nombre">Saxx</span><p>Ropa interior.</p><img src="img/gorras.jpg" alt="Gorras Replay y cajas de ropa interior Saxx en un expositor" loading="lazy"></li>
+      <li><span class="nombre">Dockers</span><p>Chinos y pantalón de vestir.</p><span aria-hidden="true"></span></li>
+    </ul>
+    <p class="nota">Marcas vistas en la tienda y en su página de Facebook. La selección cambia cada temporada.</p>
+  </div>
+</section>
+
+<section class="looks" id="looks" aria-labelledby="t-looks">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-looks">Esta temporada</h2>
+      <p>Algunos conjuntos que hemos montado en tienda. Pulsa una foto para verla grande.</p>
+    </div>
+    <div class="tira" data-galeria>
+      <figure><img src="img/look1.jpg" alt="Camisa de cuadros sobre vaquero claro y botas" loading="lazy"></figure>
+      <figure><img src="img/look2.jpg" alt="Camisa blanca y chino gris, de espaldas entre las baldas de la tienda" loading="lazy"></figure>
+      <figure><img src="img/look4.jpg" alt="Sobrecamisa blanca de punto" loading="lazy"></figure>
+      <figure><img src="img/escaparate.jpg" alt="Escaparate con dos maniquíes con gorra, camisa vaquera y bermudas" loading="lazy"></figure>
+      <figure><img src="img/look3.jpg" alt="Camiseta blanca con estampado en la espalda y bermuda" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="trato" id="trato" aria-labelledby="t-trato">
+  <div class="wrap">
+    <div>
+      <h2 id="t-trato">Te asesoramos</h2>
+      <blockquote class="cita">Lo que más repiten sus clientes: atención personalizada y sin presión.<span>4,9 sobre 5 en Google · 48 reseñas</span></blockquote>
+      <ul class="servicios">
+        <li><div><h3>Talla y corte</h3><p>Te decimos cómo talla cada marca y qué corte te favorece.</p></div></li>
+        <li><div><h3>Regalos que aciertan</h3><p>Cuéntanos para quién es y te proponemos opciones para todos los bolsillos.</p></div></li>
+        <li><div><h3>Si vas con prisa</h3><p>Un cliente cuenta que le plancharon la camisa en la misma tienda para salir del paso.</p></div></li>
+      </ul>
+    </div>
+    <form class="talla" data-tel="+34937516350">
+      <h3>¿Tenéis mi talla?</h3>
+      <p class="sub">Prepara tu consulta y llámanos con los datos a mano: te decimos si la tenemos antes de que vengas.</p>
+      <label>Marca
+        <select name="marca" data-etiqueta="Marca">
+          <option>Levi's</option><option>Replay</option><option>Antony Morato</option><option>Calvin Klein</option><option>Saxx</option><option>Dockers</option><option>Otra / no lo sé</option>
+        </select>
+      </label>
+      <label>Prenda
+        <input name="prenda" data-etiqueta="Prenda" required placeholder="Vaquero, camisa, chaqueta…">
+      </label>
+      <label>Talla
+        <input name="talla" data-etiqueta="Talla" placeholder="M, 42, 32/32…">
+      </label>
+      <label>Color
+        <input name="color" data-etiqueta="Color" placeholder="Opcional">
+      </label>
+      <label class="ancho">Algo más
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Si es para regalo, para qué ocasión…"></textarea>
+      </label>
+      <button class="boton blanco" type="submit">Preparar mi consulta</button>
+    </form>
+  </div>
+</section>
+
+<section class="aniversario" aria-label="Aniversario">
+  <div class="wrap">
+    <b>40</b>
+    <p>Carlos Román celebró su 40 aniversario con un descuento en toda la tienda. Cuatro décadas vistiendo a Premià.</p>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+    <div>
+      <h2 id="t-visita">La tienda</h2>
+      <table class="horari">
+        <tr data-dia="1,2,3,4,5,6"><td>Lunes a sábado</td><td><span class="turno">10:00 – 13:30</span> <span class="turno">17:00 – 20:30</span></td></tr>
+        <tr data-dia="0"><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <p class="estado" data-abierto></p>
+      <address>Gran Via de Lluís Companys, 130 · 08330 Premià de Mar<br>Tel. <a href="tel:+34937516350">937 51 63 50</a></address>
+      <div class="acciones">
+        <a class="boton blanco" href="https://www.google.com/maps/search/?api=1&query=Carlos+Roman+Gran+Via+de+Llu%C3%ADs+Companys+130+Premi%C3%A0+de+Mar">Cómo llegar</a>
+        <a class="boton linea" href="https://www.facebook.com/people/Carlos-Roman/100063880999747/">Facebook</a>
+      </div>
+    </div>
+    <img class="fachada" src="img/fachada.jpg" alt="La fachada de Carlos Román con su rótulo gris de letras azul marino y el escaparate con maniquíes" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>CARLOS ROMAN</b>
+    <span>Moda hombre · Gran Via de Lluís Companys, 130 · Premià de Mar</span>
+    <span>Propuesta de web: marcas y contenidos pendientes de confirmar.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var r=document.querySelector('.portada .rotulo'),c=document.querySelector('.cap');
+  if('IntersectionObserver' in window&&r){new IntersectionObserver(function(e){c.classList.toggle('pasado',!e[0].isIntersecting);},{rootMargin:'-64px 0px 0px 0px'}).observe(r);}else{c.classList.add('pasado');}
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

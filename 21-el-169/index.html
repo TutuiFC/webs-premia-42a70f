@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>El 169 · Frankfurt y restaurante en la Gran Via de Premià de Mar</title>
+<meta name="description" content="El 169, Gran Via de Lluís Companys 169, Premià de Mar. Frankfurts, bocatas, burgers, tapas y menú diario desde el año 2000. Terraza en la Gran Via. Carta con precios.">
+<meta name="theme-color" content="#121110">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="ca" href="ca.html">
+<link rel="apple-touch-icon" href="img/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,800;1,400;1,700;1,800;1,900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* El 169, Gran Via 169: el rótulo negro con «EL» en romana y el «169» dentro
+   del óvalo naranja, «tapes · torrades · bocates» en amarillo, los arcos de
+   ladrillo de la fachada, la barra negra con el logo, la carta impresa en
+   papel gris con barras rojas y el escudo «GRAN VIA 169» de carretera. */
+:root{
+  --negro:#121110;      /* rótulo y barra */
+  --negro-2:#1D1B19;
+  --naranja:#EE9B2F;    /* óvalo del 169 */
+  --amarillo:#F4C53D;   /* tapes · torrades · bocates */
+  --rojo:#B3302B;       /* barras de la carta */
+  --papel:#ECECE8;      /* la carta impresa */
+  --ladrillo:#8E4A33;
+  --blanco:#FFFFFF;
+  --tinta:#1A1817;
+  --tinta-suave:#55504B;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--naranja) var(--negro)}
+body{margin:0;background:var(--negro);color:var(--blanco);font:400 18px/1.6 "Barlow",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--naranja);color:var(--negro)}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+h1,h2,h3{margin:0;line-height:1;text-wrap:balance}
+h2{font:italic 900 clamp(38px,4.6vw,64px)/1 "Barlow",sans-serif;letter-spacing:-.02em;color:var(--amarillo);text-wrap:balance}
+p{text-wrap:pretty}
+.lead{font-size:20px;max-width:46ch}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:14px 24px 12px;font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;text-decoration:none;border:2px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.naranja{background:var(--naranja);border-color:var(--naranja);color:var(--negro)}
+.boton.naranja:hover{background:var(--amarillo);border-color:var(--amarillo)}
+.boton.linea:hover{background:var(--blanco);color:var(--negro);border-color:var(--blanco)}
+.boton.rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.boton.rojo:hover{background:var(--negro);border-color:var(--negro)}
+
+/* Logotipo: «EL» romano y «169» en el óvalo naranja, como el rótulo */
+/* el rótulo se enciende cuando está abierto */
+
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--negro);position:sticky;top:0;z-index:20;border-bottom:1px solid #2B2825}
+.cap .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.cap .marca{display:block;line-height:0}
+.cap .marca img{height:46px;width:auto}
+.cap nav{margin-left:auto;display:flex;gap:24px;font:400 20px "Bebas Neue";letter-spacing:.06em}
+.cap nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.cap nav a:hover{color:var(--naranja);border-color:var(--naranja)}
+.cap .boton{padding:9px 14px 7px;font-size:18px}
+.idioma{display:flex;border:2px solid #4A4540;font:400 18px/1 "Bebas Neue";letter-spacing:.08em}
+.idioma a,.idioma span{padding:7px 9px 5px;text-decoration:none}
+.idioma span{background:var(--blanco);color:var(--negro)}
+.idioma a:hover{color:var(--naranja)}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--blanco);color:var(--blanco);padding:7px 14px 5px;font:400 18px "Bebas Neue";letter-spacing:.08em;cursor:pointer}
+@media (max-width:940px){
+  .cap .boton{display:none}.menu-btn{display:block;margin-left:0;order:4}.idioma{margin-left:auto;order:3}
+  .cap nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--negro);flex-direction:column;gap:0;border-bottom:1px solid #2B2825}
+  .cap nav.abierto{display:flex}.cap nav a{padding:16px 26px;border:0;border-top:1px solid #2B2825}
+}
+
+/* ---------- Portada: el rótulo de noche ---------- */
+.portada{position:relative;overflow:hidden}
+.portada>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:80px}
+.franja{background:#0A0A09;border-bottom:6px solid #2B2825;border-top:1px solid #2B2825}
+.franja .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:26px;padding-bottom:22px}
+.franja .logo-franja{height:clamp(96px,12vw,170px);width:auto;transition:filter .8s var(--ease)}
+/* el escudo se «apaga» cuando el local está cerrado, como el rótulo de noche */
+.franja .tapes{font:italic 800 clamp(16px,1.6vw,24px)/1.08 "Barlow";color:var(--amarillo)}
+.franja .vinilo{justify-self:end;font:500 clamp(13px,1.2vw,16px) "Barlow";letter-spacing:.24em;text-transform:lowercase;color:#8E877E}
+@media (max-width:700px){.franja .wrap{grid-template-columns:1fr auto;gap:16px;padding-top:18px;padding-bottom:16px}.franja .vinilo{display:none}.franja .logo-franja{justify-self:end;height:92px}}
+.portada h1{font:italic 900 clamp(42px,5vw,74px)/.98 "Barlow",sans-serif;letter-spacing:-.025em;max-width:14ch;text-wrap:balance}
+.portada h1 em{font-style:normal;color:var(--amarillo)}
+.portada .texto>p{font-size:20px;line-height:1.5;color:#D8D3CC;max-width:40ch;margin:22px 0 30px}
+.portada .texto>p.estado{display:flex;font-size:16px;color:#fff;margin:26px 0 0;max-width:none}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.fachada{position:relative;margin:0}
+.fachada img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.fachada figcaption{position:absolute;left:0;bottom:0;background:var(--negro);color:#BDB6AD;font:600 15px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;padding:10px 14px}
+.escudo{position:absolute;right:-18px;top:-30px;width:clamp(96px,10vw,138px);rotate:6deg;z-index:2}
+@media (max-width:900px){.portada>.wrap{grid-template-columns:1fr;gap:44px;padding-top:44px}.escudo{right:-6px;top:-34px}}
+
+/* ---------- La carta (papel gris y barras rojas) ---------- */
+.carta{background:var(--papel);color:var(--tinta);padding:104px 0 96px}
+.carta .cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:40px}
+.carta h2{color:var(--tinta)}
+.carta h2 em{font-style:normal;color:var(--rojo)}
+.carta .cab p{margin:0;color:var(--tinta-suave);max-width:46ch}
+.hoja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;border:3px solid var(--rojo);border-bottom:0;padding:34px clamp(18px,3vw,40px) 0;background:#F4F4F1}
+.grupo{margin-bottom:30px}
+@media (max-width:760px){
+  .hoja{border-left-width:0;border-right-width:0;padding-left:0;padding-right:0;background:none}
+  .carta .wrap{padding-left:16px;padding-right:16px}
+  .grupo h3{position:relative;cursor:pointer;text-align:left;padding:13px 44px 10px 16px}
+  .grupo h3::after{content:"+";position:absolute;right:16px;top:50%;translate:0 -50%;font-size:30px}
+  .grupo.abierto h3::after{content:"–"}
+  .grupo:not(.abierto) > :not(h3){display:none}
+  .grupo{margin-bottom:10px}
+  .servei{margin-left:0!important;margin-right:0!important}
+}
+.grupo h3{background:var(--rojo);color:#fff;text-align:center;font:400 30px/1 "Bebas Neue";letter-spacing:.08em;padding:9px 12px 6px;margin-bottom:6px}
+.etiqueta-roja{background:var(--rojo);color:#fff;text-align:center;padding:16px 18px;margin:0 0 30px}
+.etiqueta-roja b{display:block;font:400 24px/1.05 "Bebas Neue";letter-spacing:.05em}
+.etiqueta-roja span{font-size:14px;color:#F6E3E0}
+.etiqueta-naranja{display:flex;justify-content:space-between;align-items:center;background:var(--rojo);color:#fff;padding:10px 12px 10px 18px;margin:0 0 30px}
+.etiqueta-naranja b{font:400 24px/1 "Bebas Neue";letter-spacing:.05em}
+.etiqueta-naranja span{background:var(--naranja);color:var(--negro);font:400 22px/1 "Bebas Neue";padding:6px 12px 4px}
+.servei{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px calc(-1 * clamp(18px,3vw,40px)) 0;padding:16px 0 18px;border-top:3px solid var(--rojo);border-bottom:3px solid var(--rojo)}
+.servei span{font:400 30px/1 "Bebas Neue";letter-spacing:.1em}
+.servei small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
+.plato{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:13px 0;border-bottom:1px solid #CFCDC6;align-content:start}
+.plato b{font:400 24px/1.05 "Bebas Neue";letter-spacing:.03em}
+.plato small{grid-column:1;font-size:15px;color:var(--tinta-suave);line-height:1.35}
+.plato .precio{grid-row:1;grid-column:2;font:600 21px/1.1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.pedir-online{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:26px}
+.pedir-online p{margin:0;font-size:15px;color:var(--tinta-suave)}
+.pedir-online .boton{white-space:normal;text-align:left;max-width:100%}
+.grupo .sub{margin:16px 0 2px;font:600 14px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--rojo)}
+.ancho-hoja{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:4px 0 30px}
+.mini h3{background:var(--rojo);color:#fff;text-align:center;font:400 26px/1 "Bebas Neue";letter-spacing:.08em;padding:8px 10px 5px;margin-bottom:10px}
+.mini p{margin:0;font-size:15px;line-height:1.6;color:var(--tinta-suave)}
+.mini b{color:var(--tinta);font-weight:600;white-space:nowrap}
+@media (max-width:860px){.ancho-hoja{grid-template-columns:1fr}}
+@media (max-width:860px){.carta .cab{grid-template-columns:1fr;gap:14px}.hoja{grid-template-columns:1fr}}
+
+/* ---------- Arma tu bocata ---------- */
+.armar{padding:104px 0;border-bottom:1px solid #2B2825}
+.armar .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.armar .lead{color:#D8D3CC}
+.armar .foto{margin-top:30px}
+.armar .foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mesa{background:var(--negro-2);border:1px solid #34302C;padding:clamp(22px,3.4vw,36px)}
+.mesa fieldset{border:0;margin:0 0 24px;padding:0}
+.mesa legend{font:400 22px/1 "Bebas Neue";letter-spacing:.08em;color:var(--naranja);margin-bottom:12px}
+.mesa select{width:100%;font:500 18px "Barlow";padding:12px 44px 12px 14px;background:var(--negro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23EE9B2F' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;color:#fff;border:1px solid #4A4540;border-radius:0;-webkit-appearance:none;appearance:none;cursor:pointer}
+.mesa select:focus{outline:none;border-color:var(--naranja)}
+.mesa option,.mesa optgroup{background:var(--negro);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid #4A4540;padding:9px 13px;cursor:pointer;font-size:16px;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.chips label:hover{border-color:var(--naranja)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--naranja);border-color:var(--naranja);color:var(--negro)}
+.chips label:has(input:focus-visible){outline:3px solid var(--amarillo);outline-offset:2px}
+.chips small{opacity:.75}
+.ticket{border-top:2px dashed #4A4540;padding-top:20px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:end}
+.ticket ul{list-style:none;margin:0;padding:0;font-size:16px;color:#CFC8BF;grid-column:1}
+.ticket li{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.ticket output{grid-column:2;grid-row:1;white-space:nowrap;font:400 clamp(46px,5.4vw,70px)/.85 "Bebas Neue";color:var(--naranja);font-variant-numeric:tabular-nums}
+.ticket output.nuevo{animation:sube .5s var(--ease)}
+@keyframes sube{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.mesa .aviso{margin:16px 0 0;font-size:14px;color:#A9A198}
+@media (max-width:900px){.armar .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- Tapas y menú ---------- */
+.menu{padding:104px 0}
+.menu .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+.menu .cab p{margin:0;max-width:44ch;color:#D8D3CC}
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.mosaico figure{margin:0;position:relative;overflow:hidden}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaico figure:hover img{transform:scale(1.04)}
+.mosaico figure{display:flex;flex-direction:column}
+.mosaico figcaption{padding:8px 2px 0;font:500 15px "Barlow";color:#BDB6AD}
+.m1{grid-column:span 5;grid-row:span 2}.m2{grid-column:span 4}.m3{grid-column:span 3}.m4{grid-column:span 3}.m5{grid-column:span 4}
+.mosaico .m1 img{aspect-ratio:auto;flex:1;min-height:0}.mosaico figure:not(.m1) img{aspect-ratio:4/3}
+.diari{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid #2B2825}
+.diari h3{font:italic 900 clamp(30px,3.2vw,42px)/1.02 "Barlow";letter-spacing:-.015em;color:var(--amarillo);margin-bottom:14px}
+.diari p{color:#D8D3CC;max-width:44ch}
+.diari .fotos{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.diari .fotos img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.diari .fotos img:last-child{aspect-ratio:3/4}
+@media (max-width:860px){.mosaico{grid-template-columns:1fr 1fr}.mosaico figure,.m1,.m2,.m3,.m4,.m5{grid-column:span 1;grid-row:auto}.mosaico .m1{grid-column:1/-1}.mosaico .m1 img{aspect-ratio:4/3}.diari{grid-template-columns:1fr}}
+
+/* ---------- Historia ---------- */
+.historia{background:var(--ladrillo);padding:104px 0}
+.historia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-areas:"tit cartel" "crono cartel" "trad cartel";grid-template-rows:auto auto 1fr;gap:40px 80px;align-items:start}
+.historia .wrap>div:first-child{grid-area:tit}.historia .cronologia{grid-area:crono}.historia .cartel-real{grid-area:cartel}
+.traduccion{grid-area:trad;max-width:58ch}
+.traduccion p{margin:0;font:italic 500 18px/1.6 "Barlow";color:#F7EAE3}
+.traduccion .trad-tit{font:600 15px/1.4 "Barlow";font-style:normal;color:var(--amarillo);margin-bottom:8px}
+.cartel-real{margin:0}
+.cartel-real img{width:100%;box-shadow:0 18px 40px -18px rgba(20,8,4,.7)}
+.cartel-real figcaption{margin-top:12px;font-size:15px;color:#F2D9CF}
+.cita-propia{margin:28px 0 0;font:500 italic clamp(24px,2.3vw,31px)/1.42 "Barlow",sans-serif}
+.cita-propia footer{margin-top:18px;font:600 15px "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:#F2D9CF}
+.cronologia{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,236,226,.28)}
+.cronologia li{display:grid;grid-template-columns:104px minmax(0,1fr) 132px;gap:20px;align-items:center;min-height:120px;padding:16px 0;border-top:1px solid rgba(255,236,226,.28)}
+.cronologia li>div{display:contents}
+.cronologia li>img{grid-column:3;grid-row:1}
+.cronologia img{width:132px;height:88px;object-fit:cover}
+.cronologia b{grid-column:1;grid-row:1;font:italic 900 40px/1 "Barlow";letter-spacing:-.02em;color:var(--amarillo)}
+.cronologia span{grid-column:2;grid-row:1;font-size:17px;line-height:1.45;color:#F7EAE3}
+@media (max-width:860px){.historia .wrap{grid-template-columns:1fr;grid-template-areas:"tit" "cartel" "crono" "trad";grid-template-rows:auto;gap:36px}.cartel-real{max-width:420px}}
+@media (max-width:520px){.cronologia li{grid-template-columns:64px minmax(0,1fr) 92px;gap:14px;min-height:0}.cronologia img{width:92px;height:68px}.cronologia b{font-size:30px}.cronologia span{font-size:16px}}
+
+/* ---------- Tres espacios ---------- */
+.espacios{padding:88px 0 104px}
+.espacios .sobre{margin:0 0 28px}
+.espacios .cab{margin-bottom:40px;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.espacios .cab p{margin:0;max-width:44ch;color:#D8D3CC}
+.tres{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+.tres figure{margin:0}
+.tres img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.tres figure:first-child img{aspect-ratio:auto;height:100%}
+.piso{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:var(--naranja);color:var(--negro);padding:26px;text-decoration:none;transition:background-color .3s var(--ease)}
+.piso:hover{background:var(--amarillo)}
+.piso b{font:400 44px/1 "Bebas Neue";letter-spacing:.02em}
+.piso span{font-size:17px}
+.piso i{font:400 22px "Bebas Neue";font-style:normal;letter-spacing:.05em;border-top:2px solid var(--negro);padding-top:10px}
+.tres figcaption{margin-top:12px}
+.tres figcaption b{display:block;font:400 28px/1 "Bebas Neue";letter-spacing:.03em;color:var(--naranja)}
+.tres figcaption span{font-size:16px;color:#CFC8BF}
+.tres figure:first-child{display:grid;grid-template-rows:1fr auto}
+@media (max-width:860px){.tres{grid-template-columns:1fr 1fr}.tres figure:first-child{grid-column:1/-1}.tres figure:first-child img{aspect-ratio:4/3}}
+@media (max-width:560px){.tres{grid-template-columns:1fr}.tres img{aspect-ratio:4/3}.piso{padding:22px}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{background:var(--negro);color:#fff;padding:88px 0 72px;border-top:1px solid #2B2825}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.opiniones blockquote{margin:0}
+.opiniones .grande{font:italic 800 clamp(28px,3vw,42px)/1.18 "Barlow";letter-spacing:-.015em;text-wrap:pretty}
+.opiniones .otra{font-size:19px;line-height:1.5;padding:18px 0;border-top:1px solid #3A3632;color:#E4DED6}
+.opiniones cite{display:block;margin-top:10px;font:500 14px "Barlow";font-style:normal;color:#A9A198}
+.opiniones .nota-g{grid-column:1/-1;margin:8px 0 0;font-size:16px;color:var(--amarillo)}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Grupos ---------- */
+.grupos{padding:104px 0;border-bottom:1px solid #2B2825}
+.grupos .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.grupos .lead{color:#D8D3CC}
+form.reserva{background:var(--papel);color:var(--tinta);padding:clamp(22px,3.4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;border-top:8px solid var(--rojo)}
+.reserva h3{grid-column:1/-1;font:400 32px/1 "Bebas Neue";letter-spacing:.04em}
+.reserva label{display:grid;gap:6px;font:600 15px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase}
+.reserva .ancho{grid-column:1/-1}
+.reserva input,.reserva select,.reserva textarea{font:400 17px "Barlow";color:var(--tinta);background:#fff;border:2px solid #CFCDC6;border-radius:0;padding:10px 12px;width:100%;caret-color:var(--rojo);transition:border-color .25s var(--ease)}
+.reserva input:focus,.reserva select:focus,.reserva textarea:focus{outline:none;border-color:var(--tinta)}
+.reserva input:user-invalid,.reserva select:user-invalid{border-color:var(--rojo)}
+.reserva textarea{min-height:84px;resize:vertical}
+.reserva ::placeholder{color:#6E6963}
+.reserva .boton{justify-self:start}
+.reserva .nota-f{grid-column:1/-1;margin:0;font-size:15px;color:var(--tinta-suave)}
+@media (max-width:860px){.grupos .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){form.reserva{grid-template-columns:1fr}}
+
+/* ---------- Horario ---------- */
+.visita{padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.horari{width:100%;border-collapse:collapse;margin:26px 0;font-size:19px;font-variant-numeric:tabular-nums}
+.horari td{padding:13px 0;border-bottom:1px solid #2B2825}
+.horari td+td{text-align:right}
+.horari tr.hoy td{color:var(--naranja);font-weight:600}
+.turno{white-space:nowrap;display:inline-block;margin-left:12px}
+.visita .estado{display:flex;margin:0 0 18px}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:26px;color:#D8D3CC}
+.mapa{width:100%;height:100%;min-height:400px;aspect-ratio:auto;background:var(--negro-2);border:0}
+iframe.mapa{filter:grayscale(.5) contrast(1.05)}
+.mapa-espera{position:relative;display:grid;place-items:center;overflow:hidden}
+.mapa-espera img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.mapa-espera>div{position:relative;text-align:center;padding:24px;max-width:34ch}
+.mapa-espera p{margin:0 0 16px;color:#fff;font-size:16px}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
+@media (max-width:520px){.horari td+td .turno{display:block}}
+
+
+/* ---------- Asistente: burbuja flotante ---------- */
+.barra-movil{display:none}
+@media (max-width:760px){
+  .barra-movil{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--negro);border-top:1px solid #2B2825;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .barra-movil a{display:grid;place-items:center;padding:13px 8px 11px;font:400 21px/1 "Bebas Neue";letter-spacing:.06em;text-decoration:none}
+  .barra-movil a:first-child{background:var(--naranja);color:var(--negro);margin-right:8px}
+  .barra-movil a:last-child{border:2px solid #fff;color:#fff}
+  body{padding-bottom:74px}
+  .asistente{bottom:86px!important}
+  .panel-ia{bottom:160px!important;height:calc(100svh - 190px)!important}
+}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.asistente{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.burbuja{position:relative;width:64px;height:64px;border-radius:50%;border:3px solid var(--negro);background:var(--naranja);color:var(--negro);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .35s var(--ease),background-color .3s var(--ease)}
+.burbuja:hover{transform:translateY(-3px);background:var(--amarillo)}
+.burbuja svg{width:28px;height:28px}
+.burbuja .ico-chat{fill:var(--negro)}
+.burbuja .ico-cerrar{display:none;fill:none;stroke:var(--negro);stroke-width:2.6;stroke-linecap:round}
+.burbuja[aria-expanded="true"] .ico-chat{display:none}
+.burbuja[aria-expanded="true"] .ico-cerrar{display:block}
+.globo{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;white-space:nowrap;background:var(--papel);color:var(--tinta);font:400 19px/1 "Bebas Neue";letter-spacing:.06em;padding:10px 14px 8px;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:asoma 6s var(--ease) 1.5s both}
+.burbuja[aria-expanded="true"] .globo,.asistente.visto .globo{display:none}
+@keyframes asoma{0%{opacity:0;translate:10px -50%}8%,85%{opacity:1;translate:0 -50%}100%{opacity:0;translate:0 -50%}}
+.panel-ia{width:min(390px,calc(100vw - 40px));height:min(600px,calc(100svh - 120px));display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);border:3px solid var(--rojo);box-shadow:0 18px 50px rgba(0,0,0,.55);transform-origin:bottom right;animation:abre .35s var(--ease)}
+.panel-ia[hidden]{display:none}
+@keyframes abre{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.comanda-cab{display:flex;justify-content:space-between;align-items:center;background:var(--rojo);color:#fff;padding:10px 10px 8px 18px;font:400 26px/1 "Bebas Neue";letter-spacing:.08em}
+.cerrar-ia{background:none;border:0;color:#fff;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.cerrar-ia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+.conversa{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-color:var(--rojo) var(--papel)}
+.msg{margin:0;max-width:88%;padding:11px 14px;font-size:16px;line-height:1.5;white-space:pre-wrap}
+.msg.ia{align-self:flex-start;background:#fff;border:1px solid #D6D0C7}
+.msg.yo{align-self:flex-end;background:var(--negro);color:#fff}
+.msg.error{align-self:flex-start;background:#F6E3E0;border:1px solid #DDB0A8}
+.msg a{color:var(--rojo);font-weight:600}
+.msg.escribiendo{color:var(--tinta-suave);font-style:italic}
+.sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sugerencias button{font:500 14px "Barlow";color:var(--tinta);background:transparent;border:1px solid #BDB9B1;padding:7px 11px;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.sugerencias button:hover{border-color:var(--rojo);color:var(--rojo)}
+.sugerencias button:disabled{opacity:.45;cursor:wait}
+.escribir{display:flex;border-top:2px dashed #CFCDC6;padding:12px}
+.escribir input{flex:1;min-width:0;font:400 16px "Barlow";color:var(--tinta);background:#fff;border:2px solid #CFCDC6;border-right:0;border-radius:0;padding:10px 11px;caret-color:var(--rojo)}
+.escribir input:focus{outline:none;border-color:var(--tinta)}
+.escribir input::placeholder{color:#6E6963}
+.escribir .boton{padding:11px 16px 9px;font-size:20px}
+.escribir .boton:disabled{opacity:.5;cursor:wait}
+.aviso-ia{margin:0;padding:0 12px 12px;font-size:13px;color:var(--tinta-suave)}
+@media (max-width:560px){
+  .asistente{right:14px;bottom:14px}
+  .panel-ia{position:fixed;left:10px;right:10px;bottom:88px;width:auto;height:calc(100svh - 110px)}
+  .globo{display:none}
+}
+@media (prefers-reduced-motion:reduce){.panel-ia,.globo{animation:none}}
+footer.pie-web{border-top:1px solid #2B2825;padding:28px 0;font-size:14px;color:#A9A198}
+footer.pie-web .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+footer.pie-web .logo-pie{height:60px;width:auto}
+footer.pie-web .legales{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer.pie-web .legales a{color:#D8D3CC}
+footer.pie-web .legales a:hover{color:var(--naranja)}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+[data-abierto]::before{border-radius:0}
+[data-abierto].esta-abierto::before{box-shadow:none}
+.resumen-pedido{border-radius:0}
+@media (prefers-reduced-motion:reduce){.ticket output.nuevo{animation:none}.mosaico figure:hover img{transform:none}}
+</style>
+</head>
+<body data-horario='{"1":[["9:00","16:00"],["18:00","22:30"]],"2":[["9:00","16:00"],["18:00","22:30"]],"3":[["9:00","16:00"],["18:00","22:30"]],"4":[["9:00","16:00"],["18:00","22:30"]],"5":[["9:00","16:00"],["18:00","23:00"]],"6":[["9:30","16:00"],["18:00","23:00"]]}'>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="El 169, inicio"><img src="img/logo-180.png" alt="El 169 · Gran Via 169" width="45" height="46"></a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#carta">La carta</a><a href="#armar">Arma tu bocata</a><a href="#menu">Menú diario</a><a href="#historia">Historia</a><a href="#visita">Horario</a><a href="#asistente" data-abrir-ia>Pregúntanos</a>
+    </nav>
+    <a class="boton naranja" href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Pedir online</a>
+    <div class="idioma" aria-label="Idioma"><span aria-current="true">ES</span><a href="ca.html" hreflang="ca" lang="ca" title="Català">CA</a></div>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="portada" aria-labelledby="titulo">
+  <div class="franja" aria-hidden="true">
+    <div class="wrap">
+      <span class="tapes">tapes<br>torrades<br>bocatas</span>
+      <img class="logo-franja" src="img/logo.png" alt="" width="574" height="582">
+      <span class="vinilo">frankfurt &amp; restaurant</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="texto">
+      <h1 id="titulo">Bocatas, frankfurts y tapas <em>desde el año 2000</em></h1>
+      <p>Estamos en el 169 de la Gran Via de Premià. Bocatas grandes, bravas con alioli, menú cada mediodía y una terraza debajo de los árboles.</p>
+      <div class="acciones">
+        <a class="boton naranja" href="#carta">Ver la carta con precios</a>
+        <a class="boton linea" href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Pedir online</a>
+      </div>
+      <p class="estado" data-abierto>Gran Via de Lluís Companys, 169</p>
+    </div>
+    <figure class="fachada">
+      <img src="img/fachada-noche.jpg" alt="La fachada de El 169 de noche: rótulo negro con EL 169 en naranja iluminado, «tapes torrades bocatas» y los arcos de ladrillo encima" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<section class="carta" id="carta" aria-labelledby="t-carta">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-carta">La carta, <em>entera y con precios</em></h2>
+      <p>Salchichas, bocadillos combinados, burgers, calientes y fríos. En pan de Viena o de chapata, como prefieras.</p>
+    </div>
+    <div class="hoja">
+      <div class="col">
+        <div class="grupo" data-grupo="salchichas"><h3>Salchichas</h3>
+        <div class="plato" data-p="3.65"><b>Frankfurt</b><span class="precio">3,65 €</span></div>
+        <div class="plato" data-p="5.10"><b>Picantwurt</b><span class="precio">5,10 €</span></div>
+        <div class="plato" data-p="4.95"><b>Malagueña</b><span class="precio">4,95 €</span></div>
+        <div class="plato" data-p="4.95"><b>Bratswurt</b><span class="precio">4,95 €</span></div>
+        <div class="plato" data-p="4.95"><b>Chistorra</b><span class="precio">4,95 €</span></div>
+        <div class="plato" data-p="4.95"><b>Butifarra</b><span class="precio">4,95 €</span></div>
+        <div class="plato" data-p="6.25"><b>Pincho</b><span class="precio">6,25 €</span></div>
+        <div class="plato" data-p="5.25"><b>Americano</b><small>Frankfurt con bacon y queso</small><span class="precio">5,25 €</span></div>
+        <div class="plato" data-p="6.25"><b>Americano picante</b><small>Frankfurt picante con bacon y queso</small><span class="precio">6,25 €</span></div>
+        <div class="plato" data-p="7.25"><b>Riojano</b><small>Chistorra con bacon y huevo frito</small><span class="precio">7,25 €</span></div>
+        <div class="plato" data-p="5.65"><b>Salchichas</b><span class="precio">5,65 €</span></div>
+        <div class="plato" data-p="7.45"><b>Supercervela</b><span class="precio">7,45 €</span></div>
+        <div class="plato" data-p="4.95"><b>Hot dog</b><small>Frankfurt, queso, pepinillo y cebolla crujiente</small><span class="precio">4,95 €</span></div>
+        <div class="plato" data-p="6.25"><b>Català</b><small>Butifarra con alioli y pan con tomate</small><span class="precio">6,25 €</span></div>
+        <div class="plato" data-p="6.75"><b>Premianenc</b><small>Butifarra, champiñones y pimiento rojo</small><span class="precio">6,75 €</span></div>
+        </div>
+        <div class="etiqueta-roja"><b>Extras desde 1 €</b><span>Queso, cebolla, mayonesa, salsa brava, bacon, pimiento verde…</span></div>
+        <div class="grupo" data-grupo="calientes"><h3>Calientes</h3>
+        <div class="plato" data-p="5.55"><b>Bacon</b><span class="precio">5,55 €</span></div>
+        <div class="plato" data-p="6.25"><b>Bacon con salsa de queso</b><span class="precio">6,25 €</span></div>
+        <div class="plato" data-p="7.35"><b>Bacon 169</b><small>Bacon, cebolla confitada y salsa de queso</small><span class="precio">7,35 €</span></div>
+        <div class="plato" data-p="6.25"><b>Sobrasada</b><span class="precio">6,25 €</span></div>
+        <div class="plato" data-p="7.75"><b>Mallorquí</b><small>Sobrasada y camembert</small><span class="precio">7,75 €</span></div>
+        <div class="plato" data-p="5.45"><b>Tortilla francesa</b><span class="precio">5,45 €</span></div>
+        </div>
+        <div class="grupo" data-grupo="molde"><h3>Molde</h3>
+        <div class="plato" data-p="4.00" data-motlle="1"><b>Bikini</b><small>Jamón york y queso</small><span class="precio">4,00 €</span></div>
+        <div class="plato" data-p="5.00" data-motlle="1"><b>Menorquí</b><small>Sobrasada ibérica y queso</small><span class="precio">5,00 €</span></div>
+        <div class="plato" data-p="6.00" data-motlle="1"><b>Salaito</b><small>Jamón ibérico y queso manchego</small><span class="precio">6,00 €</span></div>
+        </div>
+        <div class="grupo" data-grupo="frios"><h3>Fríos</h3>
+        <div class="plato" data-p="4.95"><b>Atún</b><span class="precio">4,95 €</span></div>
+        <div class="plato" data-p="6.95"><b>Vegetal de atún</b><small>Atún, mayonesa, tomate, lechuga y pimiento rojo escalivado</small><span class="precio">6,95 €</span></div>
+        <div class="plato" data-p="6.25"><b>Jamón del país</b><span class="precio">6,25 €</span></div>
+        <div class="plato" data-p="8.25"><b>Jamón ibérico</b><span class="precio">8,25 €</span></div>
+        <div class="plato" data-p="5.95"><b>Embutidos</b><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="7.95"><b>Queso manchego</b><span class="precio">7,95 €</span></div>
+        <div class="plato" data-p="7.95"><b>Cantàbric</b><small>Atún, anchoas y pimiento rojo escalivado</small><span class="precio">7,95 €</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="grupo" data-grupo="burgers"><h3>Burgers</h3>
+        <div class="plato" data-p="5.45"><b>Hamburguesa</b><small>125 g, 100% ternera</small><span class="precio">5,45 €</span></div>
+        <div class="plato" data-p="5.60"><b>Ranchera</b><small>Mixta picante</small><span class="precio">5,60 €</span></div>
+        <div class="plato" data-p="6.50"><b>Burguer de pollo</b><small>Pollo rebozado</small><span class="precio">6,50 €</span></div>
+        <div class="plato" data-p="8.25"><b>Burguer 169</b><small>Burguer, mayonesa, pepinillo, queso, bacon, tomate y lechuga</small><span class="precio">8,25 €</span></div>
+        <div class="plato" data-p="7.95"><b>Rodeo</b><small>Burguer, queso, salsa BBQ y cebolla fresca</small><span class="precio">7,95 €</span></div>
+        <div class="plato" data-p="7.95"><b>Especial burguer</b><small>Burguer, queso, bacon y salsa verde</small><span class="precio">7,95 €</span></div>
+        <div class="plato" data-p="8.25"><b>Ousiburger</b><small>Burguer, queso, bacon y huevo frito</small><span class="precio">8,25 €</span></div>
+        <div class="plato" data-p="8.95"><b>Cabraburger</b><small>Burguer, queso de cabra, bacon, tomate, lechuga y vinagreta de miel</small><span class="precio">8,95 €</span></div>
+        <div class="plato" data-p="9.95"><b>Jamburger</b><small>Burguer, queso manchego y jamón ibérico</small><span class="precio">9,95 €</span></div>
+        <div class="plato" data-p="7.95"><b>Chikenburger</b><small>Pollo rebozado con mayonesa y lechuga</small><span class="precio">7,95 €</span></div>
+        </div>
+        <div class="etiqueta-naranja"><b>Pan de chapata</b><span>+1,00 €</span></div>
+        <div class="grupo" data-grupo="combinados"><h3>Bocadillos combinados</h3>
+        <p class="sub">Pollo</p>
+        <div class="plato" data-p="4.70"><b>Kiki</b><small>Pollo y salsa verde</small><span class="precio">4,70 €</span></div>
+        <div class="plato" data-p="5.85"><b>Super Kiki</b><small>Pollo, mayonesa y lechuga</small><span class="precio">5,85 €</span></div>
+        <div class="plato" data-p="5.95"><b>Especial pollo</b><small>Pollo, bacon, queso y salsa verde</small><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="6.65"><b>Guiriguay</b><small>Pollo, pincho, queso y salsa verde</small><span class="precio">6,65 €</span></div>
+        <div class="plato" data-p="6.65"><b>Maxikiki</b><small>Pollo, cebolla, pimiento rojo, queso y salsa verde</small><span class="precio">6,65 €</span></div>
+        <div class="plato" data-p="6.55"><b>Chiken</b><small>Pollo rebozado, mayonesa y lechuga</small><span class="precio">6,55 €</span></div>
+        <div class="plato" data-p="7.25" data-motlle="1"><b>Sándwich de pollo</b><small>Pan redondo: pollo, mayonesa, lechuga, tomate y huevo frito</small><span class="precio">7,25 €</span></div>
+        <div class="plato" data-p="7.25"><b>Normand</b><small>Pollo, mermelada de tomate y camembert</small><span class="precio">7,25 €</span></div>
+        <div class="plato" data-p="7.25"><b>Kiki mango</b><small>Pollo, mango y salsa césar</small><span class="precio">7,25 €</span></div>
+        <p class="sub">Lomo</p>
+        <div class="plato" data-p="4.70"><b>Lomo</b><span class="precio">4,70 €</span></div>
+        <div class="plato" data-p="5.95"><b>Especial lomo</b><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="5.95"><b>Mediterrani</b><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="5.95"><b>Chicago</b><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="5.95"><b>Lomo roquefort</b><small>Lomo con salsa roquefort</small><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="6.55"><b>Don Sancho</b><span class="precio">6,55 €</span></div>
+        <p class="sub">Ternera</p>
+        <div class="plato" data-p="5.95"><b>Ternera</b><span class="precio">5,95 €</span></div>
+        <div class="plato" data-p="7.25"><b>Montanyes</b><span class="precio">7,25 €</span></div>
+        <div class="plato" data-p="7.25"><b>Serranito</b><span class="precio">7,25 €</span></div>
+        <div class="plato" data-p="6.95"><b>Ternera roquefort</b><span class="precio">6,95 €</span></div>
+        </div>
+      </div>
+      <div class="ancho-hoja">
+        <div class="mini"><h3>Tapas</h3><p>Patatas fritas · Bravas con alioli o salsa brava · Croquetas (5 u.) · Rebozados · Nachos con guacamole · Alitas · Provolone · Fingers con queso de cabra <b>8,95 €</b> · Tortilla de patata <b>4,45 €</b> · Olivas rellenas <b>2,75 €</b> · Boquerones <b>8,95 €</b> · Anchoas <b>9,95 €</b></p></div>
+        <div class="mini"><h3>Ensaladas</h3><p>Variada <b>7,95 €</b> · César <b>9,25 €</b> · De queso de cabra <b>8,95 €</b></p></div>
+        <div class="mini"><h3>Desayunos</h3><p>Café con leche <b>1,75 €</b> · Café + croissant <b>3,00 €</b> · Tostada con aceite + café <b>2,90 €</b> · Mini frío + café <b>3,75 €</b> · Mini caliente + café <b>4,10 €</b></p></div>
+      </div>
+      <p class="servei"><span>Servicio en mesa</span><small>En la terraza los precios llevan 0,10 € más</small></p>
+    </div>
+    <div class="pedir-online"><p>Precios de nuestra carta online. Las tapas sin precio, pregúntalas en la barra.</p><a class="boton rojo" href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Pedir online: local, recoger o domicilio</a></div>
+  </div>
+</section>
+
+<section class="armar" id="armar" aria-labelledby="t-armar">
+  <div class="wrap">
+    <div>
+      <h2 id="t-armar">Hazte el bocata a tu manera</h2>
+      <p class="lead">Escoge uno de la carta, añádele lo que te apetezca y aquí te sale lo que vas a pagar.</p>
+      <figure class="foto" style="margin:0"><img src="img/bocata.jpg" alt="Bocata caliente abierto con salchichas, pimiento y champiñones" loading="lazy"></figure>
+    </div>
+    <form class="mesa" id="mesa" onsubmit="return false">
+      <fieldset>
+        <legend>1 · La base</legend>
+        <select id="base" aria-label="Bocata base"></select>
+      </fieldset>
+      <fieldset>
+        <legend>2 · Extras <small style="color:#A9A198;font:400 14px Barlow;letter-spacing:0">(desde 1 €)</small></legend>
+        <div class="chips" id="extras">
+          <label><input type="checkbox" value="Queso">Queso</label>
+          <label><input type="checkbox" value="Cebolla">Cebolla</label>
+          <label><input type="checkbox" value="Mayonesa">Mayonesa</label>
+          <label><input type="checkbox" value="Salsa brava">Salsa brava</label>
+          <label><input type="checkbox" value="Bacon">Bacon</label>
+          <label><input type="checkbox" value="Pimiento verde">Pimiento verde</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3 · Pan y mesa</legend>
+        <div class="chips">
+          <label id="lab-xapata"><input type="checkbox" id="xapata">Pan de chapata <small>+1 €</small></label>
+          <label><input type="checkbox" id="terraza">En la terraza <small>+0,10 €</small></label>
+        </div>
+      </fieldset>
+      <div class="ticket">
+        <ul id="lineas" aria-live="polite"></ul>
+        <output id="total" for="base">0,00 €</output>
+      </div>
+      <p class="aviso">Cálculo orientativo con nuestros precios. Algunos extras pueden costar algo más.</p>
+      <a class="boton naranja" href="https://r.qamarero.com/el-169" target="_blank" rel="noopener" style="margin-top:18px">Pedirlo online</a>
+    </form>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="t-menu">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-menu">Lo que más se pide</h2>
+      <p>Las bravas con alioli y la salsa verde de algunos bocatas: es lo que más repite la gente en sus reseñas.</p>
+    </div>
+    <div class="mosaico" data-galeria>
+      <figure class="m1"><img src="img/frankfurt.jpg" alt="Salchicha a la plancha con patatas y salsa" loading="lazy"><figcaption>Frankfurt</figcaption></figure>
+      <figure class="m2"><img src="img/bravas.jpg" alt="Patatas bravas con allioli en plato blanco" loading="lazy"><figcaption>Bravas</figcaption></figure>
+      <figure class="m3"><img src="img/burger.jpg" alt="Hamburguesa con lechuga y tomate sobre mantel naranja" loading="lazy"><figcaption>Burguers</figcaption></figure>
+      <figure class="m4"><img src="img/pa-amb-tomaquet.jpg" alt="Pan con tomate y jamón sobre pizarra" loading="lazy"><figcaption>Pa amb tomàquet</figcaption></figure>
+      <figure class="m5"><img src="img/bocata-bravas.jpg" alt="Bocadillo de bacón con queso y bravas" loading="lazy"><figcaption>Bocata y bravas</figcaption></figure>
+    </div>
+    <div class="diari">
+      <div>
+        <h3>Y cada mediodía, menú</h3>
+        <p>De lunes a viernes al mediodía, con primero, segundo, postre y bebida. Los fines de semana y festivos, menú propio. En las reseñas de nuestros clientes salen platos como macarrones a la carbonara, pisto con huevo, botifarra con allioli o arroz a la cubana.</p>
+        <p>El precio está en la pantalla de la entrada: pregúntanos o llama.</p>
+      </div>
+      <div class="fotos" data-galeria>
+        <img src="img/menu-plato.jpg" alt="Plato de lentejas del menú diario sobre la mesa" loading="lazy">
+        <img src="img/pizarra-menu.jpg" alt="Pizarra con los primeros y segundos del menú escritos con tiza" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia" aria-labelledby="t-historia">
+  <div class="wrap">
+    <div>
+      <h2 id="t-historia">Cómo empezó todo</h2>
+      <blockquote class="cita-propia vh" lang="ca">«L’any 2000 va néixer a Premià un petit bar on ens reuníem amb els nostres amics i clients per fer petar la xerrada i degustar un munt d’entrepans i tapes. 14 anys més tard neix Gran Via el 169, una nova ubicació però el mateix esperit i filosofia: fer sentir els nostres clients com a casa. Benvinguts amics, esteu a casa vostra!»<footer>Del cartel del local</footer></blockquote>
+    </div>
+    <ol class="cronologia">
+      <li class="sin-foto"><div><b>2000</b><span>Abrimos en Premià el Frankfurt El Terrat.</span></div></li>
+      <li><img src="img/neon-2017.jpg" alt="El rótulo de El 169 iluminado en rojo y blanco años atrás" loading="lazy"><div><b>2014</b><span>Nos trasladamos a la Gran Via, 169: nuevo sitio, mismo espíritu.</span></div></li>
+      <li><img src="img/fachada-dia.jpg" alt="La fachada actual de El 169 de día, con las pizarras en la puerta" loading="lazy"><div><b>Hoy</b><span>«Fer sentir els nostres clients com a casa.»</span></div></li>
+    </ol>
+    <div class="traduccion">
+      <p class="trad-tit">Lo que dice el cartel, en castellano</p>
+      <p>«En el año 2000 nació en Premià un pequeño bar donde nos reuníamos con nuestros amigos y clientes para charlar y probar un montón de bocadillos y tapas. Catorce años más tarde nace Gran Via el 169: un sitio nuevo, pero el mismo espíritu y la misma filosofía, hacer que nuestros clientes se sientan como en casa. Bienvenidos, amigos: ¡estáis en vuestra casa!»</p>
+    </div>
+    <figure class="cartel-real"><img src="img/historia.jpg" alt="El cartel del local «La nostra petita història», escrito en catalán con el escudo Gran Via 169 al pie" loading="lazy"><figcaption>El cartel que tenemos dentro, tal cual.</figcaption></figure>
+  </div>
+</section>
+
+<section class="espacios" aria-labelledby="t-espacios">
+  <div class="wrap">
+    <h2 id="t-espacios" class="sobre">Dónde te sientas</h2>
+    <div class="tres" data-galeria>
+      <figure><img src="img/terraza.jpg" alt="La terraza de El 169 en la Gran Via, con sombrillas blancas, árboles y setos" loading="lazy"><figcaption><b>La terraza</b><span>Bajo los árboles de la Gran Via, con sombrillas.</span></figcaption></figure>
+      <figure><img src="img/barra-logo.jpg" alt="La barra negra con el logo de El 169 en naranja y taburetes altos" loading="lazy"><figcaption><b>Planta baja</b><span>Junto a la barra: el café, la caña y el bocata rápido.</span></figcaption></figure>
+      <a class="piso" href="#grupos"><b>Primer piso</b><span>Más tranquilo. El sitio para grupos, cumpleaños y cenas largas.</span><i>Reservar para un grupo →</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <blockquote class="grande" id="t-opiniones">«Un bar histórico en Premià de Mar. Su terraza en Gran Via es un privilegio. Si no has probado sus bocadillos, hazlo.»<cite>Reseña en Google</cite></blockquote>
+    <div>
+      <blockquote class="otra">«En plena Gran Vía de Premià, unos bocadillos muy ricos, y unas bravas también excelentes.»<cite>Reseña en Google</cite></blockquote>
+      <blockquote class="otra">«La salsa verde, que acompaña algunos de los bocadillos, está realmente muy buena.»<cite>Reseña en Google</cite></blockquote>
+    </div>
+    <p class="nota-g">4,1 sobre 5 en Google · más de 1.000 reseñas</p>
+  </div>
+</section>
+
+<section class="grupos" id="grupos" aria-labelledby="t-grupos">
+  <div class="wrap">
+    <div>
+      <h2 id="t-grupos">¿Venís muchos?</h2>
+      <p class="lead">Cumpleaños, cenas de amigos o la comida de la empresa: tenemos el primer piso y la terraza. Dinos cuántos sois y qué día.</p>
+    </div>
+    <form class="reserva" data-wa="34693101189" data-intro="Hola El 169, quería reservar para un grupo:">
+      <h3>Reserva para un grupo</h3>
+      <label>Día
+        <input type="date" name="dia" data-etiqueta="Día" required>
+      </label>
+      <label>Hora
+        <select name="hora" data-etiqueta="Hora"><option>Mediodía</option><option>Noche</option></select>
+      </label>
+      <label>Personas
+        <input type="number" name="personas" data-etiqueta="Personas" min="4" max="80" inputmode="numeric" required placeholder="Ej. 12">
+      </label>
+      <label>Dónde
+        <select name="donde" data-etiqueta="Dónde"><option>Me da igual</option><option>Terraza</option><option>Dentro</option></select>
+      </label>
+      <label class="ancho">Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="name" required>
+      </label>
+      <label class="ancho">Algo más
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Cumpleaños, menú, bocatas para compartir, niños…"></textarea>
+      </label>
+      <button class="boton rojo" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p class="nota-f">Se abre WhatsApp con el mensaje escrito. También puedes llamar al <a href="tel:+34693101189">693 10 11 89</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+    <div>
+      <h2 id="t-visita">Cuándo abrimos</h2>
+      <table class="horari">
+        <tr data-dia="1,2,3,4"><td>Lunes a jueves</td><td><span class="turno">9:00 – 16:00</span> <span class="turno">18:00 – 22:30</span></td></tr>
+        <tr data-dia="5"><td>Viernes</td><td><span class="turno">9:00 – 16:00</span> <span class="turno">18:00 – 23:00</span></td></tr>
+        <tr data-dia="6"><td>Sábado</td><td><span class="turno">9:30 – 16:00</span> <span class="turno">18:00 – 23:00</span></td></tr>
+        <tr data-dia="0"><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <p class="estado" data-abierto></p>
+      <address>Gran Via de Lluís Companys, 169 · 08330 Premià de Mar<br>Tel. <a href="tel:+34693101189">693 10 11 89</a> · Para comer aquí, para llevar y a domicilio · <a href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">pedir online</a></address>
+      <div class="acciones">
+        <a class="boton naranja" href="https://www.google.com/maps/search/?api=1&query=El+169+Gran+Via+de+Llu%C3%ADs+Companys+169+Premi%C3%A0+de+Mar">Cómo llegar</a>
+        <a class="boton linea" href="tel:+34693101189">Llamar</a>
+      </div>
+    </div>
+    <div class="mapa mapa-espera" id="mapa" data-src="https://www.google.com/maps?q=EL+169+Gran+Via+de+Llu%C3%ADs+Companys+169+Premi%C3%A0+de+Mar&output=embed">
+      <img src="img/fachada-dia.jpg" alt="" loading="lazy">
+      <div><p>El mapa es de Google y, al cargarlo, Google puede usar cookies.</p><button type="button" class="boton naranja" id="cargar-mapa">Ver el mapa</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie-web">
+  <div class="wrap">
+    <img class="logo-pie" src="img/logo-180.png" alt="El 169" width="60" height="61">
+    <span>Frankfurt &amp; restaurant · Gran Via de Lluís Companys, 169 · Premià de Mar</span>
+    <nav class="legales" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="accesibilidad.html">Accesibilidad</a></nav>
+  </div>
+</footer>
+
+<!-- Asistente: burbuja abajo a la derecha -->
+<div class="asistente" id="asistente">
+  <div class="panel-ia" id="panel-ia" role="dialog" aria-modal="false" aria-labelledby="t-ia" hidden>
+    <div class="comanda-cab"><span id="t-ia">Pregúntanos</span>
+      <button type="button" class="cerrar-ia" id="cerrar-ia" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="conversa" id="conversa" aria-live="polite">
+      <p class="msg ia">Hola, soy el asistente del 169. Pregúntame por la carta, los precios, el horario o los grupos.</p>
+      <div class="sugerencias" aria-label="Preguntas de ejemplo">
+        <button type="button">¿Abrís hoy?</button>
+        <button type="button">¿Qué bocadillos de pollo tenéis?</button>
+        <button type="button">¿Cuánto cuesta la Burguer 169?</button>
+        <button type="button">¿Hacéis reservas para grupos?</button>
+      </div>
+    </div>
+    <form class="escribir" id="escribir" data-endpoint="http://localhost:8787/chat">
+      <label class="vh" for="pregunta-texto">Tu pregunta</label>
+      <input id="pregunta-texto" name="pregunta" autocomplete="off" maxlength="500" placeholder="Escribe tu pregunta…" required>
+      <button class="boton rojo" type="submit">Enviar</button>
+    </form>
+    <p class="aviso-ia">Respuestas automáticas con nuestra carta y horario. Alergias o urgencias: <a href="tel:+34693101189">693 10 11 89</a>.</p>
+  </div>
+  <button type="button" class="burbuja" id="burbuja" aria-expanded="false" aria-controls="panel-ia">
+    <span class="globo" aria-hidden="true">¿Dudas? Pregúntanos</span>
+    <svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    <svg class="ico-cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span class="vh">Abrir el asistente</span>
+  </button>
+</div>
+
+<nav class="barra-movil" aria-label="Acciones rápidas">
+  <a href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Pedir online</a>
+  <a href="tel:+34693101189">Llamar</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var grupos=[].slice.call(document.querySelectorAll('.grupo'));
+  /* en el móvil la carta se pliega por secciones */
+  grupos.forEach(function(g,i){var h=g.querySelector('h3');if(i===0)g.classList.add('abierto');
+    h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded',String(i===0));
+    function t(){var a=g.classList.toggle('abierto');h.setAttribute('aria-expanded',String(a));}
+    h.addEventListener('click',function(){if(matchMedia('(max-width:760px)').matches)t();});
+    h.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&matchMedia('(max-width:760px)').matches){e.preventDefault();t();}});});
+  /* Arma tu bocata: lee los platos de la carta */
+  var sel=document.getElementById('base'),total=document.getElementById('total'),lineas=document.getElementById('lineas'),
+      xap=document.getElementById('xapata'),ter=document.getElementById('terraza'),labX=document.getElementById('lab-xapata');
+  var nombres={salchichas:'Salchichas',combinados:'Bocadillos combinados',burgers:'Burgers',calientes:'Calientes',molde:'Molde',frios:'Fríos'},platos=[];
+  grupos.forEach(function(g){
+    var og=document.createElement('optgroup');og.label=nombres[g.dataset.grupo];
+    g.querySelectorAll('.plato').forEach(function(p){
+      var o=document.createElement('option');o.value=platos.length;o.textContent=p.querySelector('b').textContent+' · '+p.querySelector('.precio').textContent;og.appendChild(o);
+      platos.push({n:p.querySelector('b').textContent,p:parseFloat(p.dataset.p),m:!!p.dataset.motlle});
+    });
+    sel.appendChild(og);
+  });
+  function eur(n){return n.toFixed(2).replace('.',',')+' €';}
+  function calc(){
+    var b=platos[sel.value],t=b.p,ls=[[b.n,b.p]];
+    xap.disabled=b.m; labX.style.opacity=b.m?.4:1; if(b.m)xap.checked=false;
+    document.querySelectorAll('#extras input:checked').forEach(function(e){t+=1;ls.push([e.value,1]);});
+    if(xap.checked){t+=1;ls.push(['Pan de chapata',1]);}
+    if(ter.checked){t+=.1;ls.push(['Terraza',.1]);}
+    lineas.innerHTML=ls.map(function(l){return '<li><span>'+l[0]+'</span><span>'+eur(l[1])+'</span></li>';}).join('');
+    var hayExtras=document.querySelectorAll('#extras input:checked').length>0;total.textContent=(hayExtras?'desde ':'')+eur(t);total.classList.remove('nuevo');void total.offsetWidth;total.classList.add('nuevo');
+  }
+  document.getElementById('mesa').addEventListener('change',calc);
+  var ini=platos.findIndex(function(p){return p.n==='Burguer 169';});sel.value=ini>-1?ini:0;calc();
+  /* El mapa de Google solo se carga si el visitante lo pide */
+  var bm=document.getElementById('cargar-mapa');
+  if(bm)bm.addEventListener('click',function(){var c=document.getElementById('mapa'),f=document.createElement('iframe');
+    f.className='mapa';f.title=c.dataset.titulo||'Mapa: El 169 en la Gran Via de Lluís Companys 169, Premià de Mar';f.src=c.dataset.src;f.setAttribute('allowfullscreen','');c.replaceWith(f);});
+  /* Fecha mínima de reserva */
+  var d=document.querySelector('input[name="dia"]'),h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+<script>
+/* Asistente: habla con el servidor intermedio (asistente/servidor.py), que guarda la clave */
+(function(){
+  var form=document.getElementById('escribir'),input=document.getElementById('pregunta-texto'),
+      caja=document.getElementById('conversa'),boton=form.querySelector('button'),endpoint=form.dataset.endpoint,historial=[],ocupado=false,
+      sugs=[].slice.call(document.querySelectorAll('.sugerencias button'));
+  function bloquear(v){ocupado=v;boton.disabled=v;sugs.forEach(function(b){b.disabled=v;});}
+  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function enlaces(t){return esc(t).replace(/https?:\/\/[^\s)]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\//,'')+'</a>';})
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(693 ?10 ?11 ?89)/g,'<a href="tel:+34693101189">$1</a>');}
+  function msg(clase,html){var p=document.createElement('p');p.className='msg '+clase;p.innerHTML=html;caja.appendChild(p);
+    /* las respuestas se ven desde su primera línea; lo demás, al final */
+    caja.scrollTop=(clase==='ia'||clase==='error')?Math.max(0,p.offsetTop-caja.offsetTop-8):caja.scrollHeight;return p;}
+  function enviar(texto){
+    texto=texto.trim(); if(!texto||ocupado)return;
+    var sg=document.querySelector('.sugerencias'); if(sg)sg.remove();
+    msg('yo',esc(texto)); historial.push({role:'user',content:texto}); input.value='';
+    var espera=msg('ia escribiendo','Escribiendo…'); bloquear(true);
+    fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:historial.slice(-10)})})
+      .then(function(r){return r.json().then(function(d){if(!r.ok||!d.respuesta)throw new Error(d.error||r.status);return d.respuesta;});})
+      .then(function(r){espera.remove();msg('ia',enlaces(r));historial.push({role:'assistant',content:r});})
+      .catch(function(){espera.remove();historial.pop();msg('error','Ahora mismo no puedo responder. Llámanos al <a href="tel:+34693101189">693 10 11 89</a> o mira la carta más arriba.');})
+      .finally(function(){bloquear(false);input.focus();});
+  }
+  var panel=document.getElementById('panel-ia'),burbuja=document.getElementById('burbuja'),cont=document.getElementById('asistente');
+  function abrir(v){panel.hidden=!v;burbuja.setAttribute('aria-expanded',String(v));cont.classList.add('visto');if(v)setTimeout(function(){input.focus();},60);else burbuja.focus();}
+  burbuja.addEventListener('click',function(){abrir(panel.hidden);});
+  document.getElementById('cerrar-ia').addEventListener('click',function(){abrir(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)abrir(false);});
+  document.querySelectorAll('[data-abrir-ia]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abrir(true);});});
+  form.addEventListener('submit',function(e){e.preventDefault();enviar(input.value);});
+  document.querySelectorAll('.sugerencias button').forEach(function(b){b.addEventListener('click',function(){enviar(b.textContent);});});
+})();
+</script>
+</body>
+</html>

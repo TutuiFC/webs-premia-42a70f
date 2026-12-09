@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Premia’t amb Flors · Floristería en la Gran Via de Premià de Mar</title>
+<meta name="description" content="Floristería en la Gran Via de Lluís Companys, 182, Premià de Mar. Ramos frescos con envío gratuito en Premià, flores de boda, plantas y orquídeas.">
+<meta name="theme-color" content="#2F3B52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* De la floristería: el rótulo azul pizarra con letras color agua y remate grueso,
+   la pared ocre del edificio, el papel kraft y rosa de los ramos de la acera, el
+   verde de la sala y la pizarra del envío gratuito. */
+:root{
+  --rotulo:#2F3B52;
+  --agua:#9FDCD2;
+  --ocre:#E8C57A;
+  --ocre-claro:#F3DFAE;
+  --kraft:#C9A27A;
+  --sala:#A8CDB9;
+  --rosa:#E07A9B;
+  --blanco:#FBFBF9;
+  --pizarra:#1E1E1D;
+  --tinta:#202631;
+  --tinta-suave:#596170;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--rotulo) var(--blanco)}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:400 18px/1.6 "Karla",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--agua);color:var(--rotulo)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Arvo",serif;font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,58px);text-transform:uppercase;letter-spacing:.02em}
+p{text-wrap:pretty}
+.lead{font-size:20px;max-width:48ch}
+.mano{font-family:"Kalam",cursive}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:700 16px/1 "Arvo",serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:2px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.agua{background:var(--agua);border-color:var(--agua);color:var(--rotulo)}
+.boton.agua:hover{background:var(--blanco);border-color:var(--blanco)}
+.boton.azul{background:var(--rotulo);border-color:var(--rotulo);color:#fff}
+.boton.azul:hover{background:var(--pizarra);border-color:var(--pizarra)}
+.boton.linea:hover{background:var(--rotulo);color:#fff;border-color:var(--rotulo)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--rotulo);color:#fff;position:sticky;top:0;z-index:20}
+.cap .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.marca{text-decoration:none;font:700 19px/1 "Arvo";color:var(--agua);letter-spacing:.04em}
+.cap nav{margin-left:auto;display:flex;gap:22px;font-weight:700;font-size:16px}
+.cap nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease)}
+.cap nav a:hover{border-color:var(--agua)}
+.cap .boton{padding:9px 14px;font-size:14px}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid #fff;color:#fff;padding:8px 14px;font:700 14px "Arvo";cursor:pointer}
+@media (max-width:900px){
+  .cap .boton{display:none}.menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--rotulo);flex-direction:column;gap:0}
+  .cap nav.abierto{display:flex}.cap nav a{padding:16px 24px;border:0;border-top:1px solid rgba(255,255,255,.18)}
+}
+
+/* ---------- Portada: la fachada ---------- */
+.fachada{background:var(--ocre);padding:56px 0 0;overflow:hidden}
+.rotulo{background:var(--rotulo);color:var(--agua);padding:clamp(20px,3vw,34px) clamp(20px,3.4vw,44px) clamp(14px,2vw,22px)}
+.rotulo h1{font-size:clamp(34px,6.6vw,96px);letter-spacing:.03em;line-height:1;text-transform:uppercase}
+.rotulo .tipo{display:block;text-align:right;color:#fff;font:700 clamp(13px,1.4vw,18px)/1 "Karla";letter-spacing:.06em;margin-top:10px}
+@media (min-width:760px){.rotulo h1{white-space:nowrap;font-size:clamp(36px,5.4vw,76px);word-spacing:.2em}}
+.bajo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:end;padding-top:48px}
+.bajo .texto{padding-bottom:64px}
+.bajo .texto>p{font-size:21px;line-height:1.5;margin:0 0 26px;max-width:36ch}
+.pizarrita{display:inline-block;background:var(--pizarra);color:#fff;padding:16px 22px 14px;border:8px solid #8D6A43;margin:0 0 30px;rotate:-1.5deg}
+.pizarrita p{margin:0;font:400 clamp(21px,2vw,26px)/1.25 "Kalam"}
+.pizarrita{text-align:center}
+.pizarrita .raya{margin:2px 0}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.puerta{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:end}
+.puerta img{width:100%;object-fit:cover}
+.puerta .alta{aspect-ratio:3/4}
+.puerta .baja{aspect-ratio:3/4;margin-bottom:48px}
+@media (max-width:860px){.bajo{grid-template-columns:1fr;gap:28px}.bajo .texto{padding-bottom:0}.puerta .baja{margin-bottom:0}}
+
+/* ---------- Ramos: la acera ---------- */
+.ramos{padding:104px 0}
+.ramos .cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
+.ramos .cab p{margin:0;color:var(--tinta-suave)}
+.nota-precios{margin:22px 0 0;font-size:15px;color:var(--tinta-suave)}
+.cubos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cubo{margin:0}
+.cubo{position:relative}
+.cubo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cubo.grande{grid-column:span 2;grid-row:span 2}.cubo.grande img{aspect-ratio:auto;height:calc(100% - 92px)}
+.cubo .precio{position:absolute;left:10px;top:10px;background:var(--pizarra);color:#fff;font:400 19px/1 "Kalam";padding:8px 12px 6px;border:3px solid #8D6A43}
+.cubos{grid-template-columns:repeat(4,1fr)}
+.cubo h3{font-size:22px;margin:16px 0 4px}
+.cubo p{margin:0;font-size:16px;color:var(--tinta-suave)}
+@media (max-width:900px){.cubo.grande img{height:auto;aspect-ratio:4/3}.cubos{grid-template-columns:1fr 1fr}.ramos .cab{grid-template-columns:1fr;gap:16px}}
+
+/* ---------- Fechas ---------- */
+.fechas{background:var(--rotulo);color:#fff;padding:96px 0}
+.fechas .cab{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+.fechas h2{color:var(--agua)}
+.fechas .cab p{margin:0;max-width:44ch;color:#D7DEE8}
+.calendario{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--agua)}
+.calendario li{padding:22px 18px 24px 0;border-right:1px solid rgba(255,255,255,.18);position:relative}
+.calendario li:last-child{border-right:0}
+.calendario li+li{padding-left:18px}
+.calendario time{display:block;font:700 clamp(26px,2.6vw,36px)/1 "Arvo";color:#fff}
+.calendario b{display:block;font-weight:700;margin:10px 0 4px;color:var(--agua)}
+.calendario p{margin:0;font-size:16px;color:#D7DEE8}
+.calendario li.proxima{background:var(--agua);color:var(--rotulo)}
+.calendario li.proxima time,.calendario li.proxima b,.calendario li.proxima p{color:var(--rotulo)}
+.calendario li.proxima::before{content:"La próxima";position:absolute;top:-30px;left:18px;font:400 20px "Kalam";color:var(--agua)}
+@media (max-width:900px){.calendario{grid-template-columns:1fr 1fr}.calendario li{border-right:0;border-bottom:1px solid rgba(255,255,255,.18);padding:18px 14px!important}.calendario li.proxima::before{position:static;display:block;margin-bottom:4px;color:var(--rotulo)}}
+
+/* ---------- Bodas ---------- */
+.bodas{padding:104px 0}
+.bodas .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start}
+.bodas .fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bodas .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.bodas .fotos{margin-top:8px}
+.bodas ul{list-style:none;padding:0;margin:26px 0 32px}
+.bodas li{padding:14px 0 14px 30px;border-top:1px solid #DCD9D2;position:relative}
+.bodas li::before{content:"";position:absolute;left:0;top:22px;width:12px;height:12px;background:var(--rosa);rotate:45deg}
+form.presu{position:sticky;top:86px;background:var(--ocre-claro);border-top:10px solid var(--rotulo);padding:clamp(22px,3.5vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:8px}
+.presu h3{grid-column:1/-1;font-size:26px;text-transform:uppercase}
+.presu label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.presu .ancho{grid-column:1/-1}
+.presu input,.presu select,.presu textarea{font:400 17px "Karla";color:var(--tinta);background:#fff;border:2px solid #CDBF9C;border-radius:0;padding:10px 12px;width:100%;caret-color:var(--rosa);transition:border-color .25s var(--ease)}
+.presu input:focus,.presu select:focus,.presu textarea:focus{outline:none;border-color:var(--rotulo)}
+.presu input:user-invalid,.presu select:user-invalid{border-color:#C24A4A}
+.presu textarea{min-height:84px;resize:vertical}
+.presu ::placeholder{color:#7A7466}
+.presu .boton{justify-self:start}
+@media (max-width:900px){.bodas .wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:520px){form.presu{grid-template-columns:1fr}}
+
+/* ---------- Plantas ---------- */
+.plantas{background:var(--sala);padding:96px 0}
+.plantas .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.plantas .fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plantas .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.plantas p{max-width:44ch}
+@media (max-width:860px){.plantas .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* ---------- Encargo ---------- */
+.encargo{padding:104px 0}
+.encargo .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.encargo .pizarrita{margin-top:24px}
+form.ramo{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;border-top:10px solid var(--rosa);padding-top:26px}
+.ramo label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.ramo .ancho{grid-column:1/-1}
+.ramo input,.ramo select,.ramo textarea{font:400 17px "Karla";color:var(--tinta);background:#fff;border:2px solid #D3CFC6;border-radius:0;padding:10px 12px;width:100%;caret-color:var(--rosa);transition:border-color .25s var(--ease)}
+.ramo input:focus,.ramo select:focus,.ramo textarea:focus{outline:none;border-color:var(--rotulo)}
+.ramo input:user-invalid,.ramo select:user-invalid{border-color:#C24A4A}
+.ramo textarea{min-height:80px;resize:vertical}
+.ramo ::placeholder{color:#7A7466}
+.ramo fieldset{grid-column:1/-1;border:0;margin:0;padding:0}
+.ramo legend{font-weight:700;font-size:15px;margin-bottom:8px}
+.colores{display:flex;flex-wrap:wrap;gap:8px}
+.colores label{display:flex;align-items:center;gap:8px;font-weight:500;border:2px solid #D3CFC6;padding:8px 12px;cursor:pointer;transition:border-color .25s var(--ease)}
+.colores label:has(input:checked){border-color:var(--rotulo);background:#fff}
+.colores input{width:auto;margin:0;accent-color:var(--rotulo)}
+.colores i{width:14px;height:14px;display:inline-block}
+.ramo .boton{justify-self:start}
+.ramo .nota{grid-column:1/-1;margin:0;color:var(--tinta-suave);font-size:15px}
+@media (max-width:900px){.encargo .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){form.ramo{grid-template-columns:1fr}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{background:var(--ocre);padding:88px 0}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 64px;align-items:start}
+.opiniones .nota-g{font:700 clamp(26px,3vw,38px)/1.15 "Arvo";margin:14px 0 0}
+.opiniones ul{list-style:none;margin:0;padding:0}
+.opiniones li{padding:16px 0;border-top:2px solid var(--rotulo);font-size:20px;line-height:1.4}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Visita ---------- */
+.visita{padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.pendiente{background:var(--rotulo);color:#fff;padding:22px 24px;margin:22px 0}
+.pendiente b{color:var(--agua)}
+.pendiente p{margin:0}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:24px}
+.mapa{width:100%;height:100%;min-height:380px;aspect-ratio:auto;background:#E7E3DA;filter:saturate(.8)}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
+
+footer{background:var(--rotulo);color:#D7DEE8;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer b{font-family:"Arvo";color:var(--agua)}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#">PREMIA’T AMB FLORS</a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#ramos">Ramos</a><a href="#fechas">Fechas</a><a href="#bodas">Bodas</a><a href="#plantas">Plantas</a><a href="#visita">Dónde</a>
+    </nav>
+    <a class="boton agua" href="#encargo">Encargar</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="fachada" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="rotulo">
+      <h1 id="titulo">Premia’t amb flors</h1>
+      <span class="tipo">FLORISTERIA</span>
+    </div>
+    <div class="bajo">
+      <div class="texto">
+        <p>Ramos frescos montados al momento, flores para bodas y plantas para casa, en la Gran Via de Premià.</p>
+        <div class="pizarrita" role="note">
+          <p>Lliurament gratuït a Premià&nbsp;de&nbsp;Mar</p>
+          <p class="raya" aria-hidden="true">—</p>
+          <p>Envío gratuito en Premià&nbsp;de&nbsp;Mar</p>
+        </div>
+        <div class="acciones">
+          <a class="boton azul" href="#encargo">Encargar un ramo</a>
+          <a class="boton linea" href="#bodas">Flores de boda</a>
+        </div>
+      </div>
+      <div class="puerta" data-galeria>
+        <img class="alta" src="img/9.jpg" alt="La entrada de la floristería bajo el rótulo, con flores en la acera" fetchpriority="high">
+        <img class="baja" src="img/8.jpg" alt="Ramo de dalias, claveles y flor seca rosa envuelto en papel rosa">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ramos" id="ramos" aria-labelledby="t-ramos">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-ramos">Ramos de la acera</h2>
+      <p>Salen a la acera en sus cubos, envueltos en kraft o en papel de color, con su pizarrita de precio. Y si lo quieres a medida, dinos para quién es y te lo montamos.</p>
+    </div>
+    <ul class="cubos" data-galeria>
+      <li class="cubo grande"><img src="img/acera-precios.jpg" alt="Ramos en cubos en la acera con sus pizarritas: Ram 15 €, Ram 16 €, Ram 20 €, y kalanchoes a 2,95 €" loading="lazy"><span class="precio">Ram 15 € · 16 € · 20 €</span><h3>Los de la acera</h3><p>Girasoles, gerberas, margaritas y flor seca. Kalanchoes en maceta a 2,95 €.</p></li>
+      <li class="cubo"><img src="img/3.jpg" alt="Ramo de rosas blancas y rosas con paniculata" loading="lazy"><span class="precio">a medida</span><h3>Rosas y tonos suaves</h3><p>Blancos, rosas y paniculata.</p></li>
+      <li class="cubo"><img src="img/7.jpg" alt="Ramo lila con rosas, margaritas y limonium" loading="lazy"><span class="precio">a medida</span><h3>Lilas</h3><p>Rosas, margaritas y flor seca.</p></li>
+      <li class="cubo"><img src="img/5.jpg" alt="Ramo de rosas rojas con verde y paniculata" loading="lazy"><span class="precio">a medida</span><h3>Rojo</h3><p>Para aniversarios y San Valentín.</p></li>
+      <li class="cubo"><img src="img/ramito.jpg" alt="Ramito de rosas blancas y rosa claro sostenido en la mano" loading="lazy"><span class="precio">a medida</span><h3>Pequeños</h3><p>Para un detalle o una visita.</p></li>
+    </ul>
+    <p class="nota-precios">Precios de las pizarritas de una foto de la acera: pueden variar según la flor del día.</p>
+  </div>
+</section>
+
+<section class="fechas" id="fechas" aria-labelledby="t-fechas">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-fechas">Las fechas de las flores</h2>
+      <p>En estos días se acumulan los encargos. Si lo quieres seguro, encárgalo con tiempo.</p>
+    </div>
+    <ol class="calendario">
+      <li data-mes="12" data-dia="25"><time>25 dic</time><b>Navidad</b><p>Flor de Pascua y centros para la mesa.</p></li>
+      <li data-mes="2" data-dia="14"><time>14 feb</time><b>San Valentín</b><p>Rosas y ramos románticos.</p></li>
+      <li data-mes="4" data-dia="23"><time>23 abr</time><b>Sant Jordi</b><p>La rosa, con su espiga.</p></li>
+      <li data-mes="5" data-dia="madre"><time>Mayo</time><b>Día de la Madre</b><p>Ramos y plantas.</p></li>
+      <li data-mes="11" data-dia="1"><time>1 nov</time><b>Todos los Santos</b><p>Centros y flor para recordar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bodas" id="bodas" aria-labelledby="t-bodas">
+  <div class="wrap">
+    <div>
+      <h2 id="t-bodas">Flores de boda</h2>
+      <p class="lead">Los ramos y centros de boda son de lo más elogiado en las reseñas de Google. Nos sentamos contigo, vemos la idea y la hacemos.</p>
+      <ul>
+        <li>Ramo de novia a medida</li>
+        <li>Centros de mesa y decoración de la ceremonia</li>
+        <li>Prendidos y detalles para la familia</li>
+      </ul>
+      <div class="fotos" data-galeria>
+        <img src="img/taller.jpg" alt="Las floristas preparando flores dentro de la tienda" loading="lazy">
+        <img src="img/caja.jpg" alt="Caja con flores rosas y lilas preparada para un encargo" loading="lazy">
+      </div>
+    </div>
+    <form class="presu" data-wa="34692628178" data-intro="Hola, quería pedir presupuesto de flores para una boda:">
+      <h3>Presupuesto de boda</h3>
+      <label>Fecha de la boda
+        <input type="date" name="fecha" data-etiqueta="Fecha" required>
+      </label>
+      <label>Invitados
+        <input type="number" name="invitados" data-etiqueta="Invitados" min="2" max="600" inputmode="numeric" placeholder="Aprox.">
+      </label>
+      <label>Lugar
+        <input name="lugar" data-etiqueta="Lugar" placeholder="Iglesia, finca, juzgado…">
+      </label>
+      <label>Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="name" required>
+      </label>
+      <label class="ancho">Qué necesitáis
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Ramo de novia, centros, colores, flores que os gustan…"></textarea>
+      </label>
+      <button class="boton azul" type="submit"><svg><use href="#wa"/></svg>Pedir presupuesto</button>
+    </form>
+  </div>
+</section>
+
+<section class="plantas" id="plantas" aria-labelledby="t-plantas">
+  <div class="wrap">
+    <div>
+      <h2 id="t-plantas">Plantas para casa</h2>
+      <p class="lead">Orquídeas, plantas de interior, suculentas y tarros con plantas que montamos aquí. También macetas para regalar.</p>
+    </div>
+    <div class="fotos" data-galeria>
+      <img src="img/orquideas.jpg" alt="Estanterías negras con orquídeas y plantas sobre la pared verde de la tienda" loading="lazy">
+      <img src="img/hoya.jpg" alt="Planta suculenta en forma de corazón en una maceta pequeña" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="encargo" id="encargo" aria-labelledby="t-encargo">
+  <div class="wrap">
+    <div>
+      <h2 id="t-encargo">Encarga tu ramo</h2>
+      <p class="lead">Rellena esto y se abre WhatsApp con el pedido escrito. Te confirmamos el ramo y el precio antes de prepararlo.</p>
+    </div>
+    <form class="ramo" data-wa="34692628178" data-intro="Hola, quería encargar un ramo:">
+      <label>Para el día
+        <input type="date" name="dia" data-etiqueta="Día" required>
+      </label>
+      <label>Ocasión
+        <select name="ocasion" data-etiqueta="Ocasión">
+          <option>Cumpleaños</option><option>Aniversario</option><option>Agradecimiento</option><option>Nacimiento</option><option>Condolencia</option><option>Navidad</option><option>Otra</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Colores</legend>
+        <div class="colores">
+          <label><input type="radio" name="colores" value="Rosas y blancos" data-etiqueta="Colores"><i style="background:#F2B6C6"></i>Rosas y blancos</label>
+          <label><input type="radio" name="colores" value="Rojos" data-etiqueta="Colores"><i style="background:#C8263A"></i>Rojos</label>
+          <label><input type="radio" name="colores" value="Lilas" data-etiqueta="Colores"><i style="background:#A889D6"></i>Lilas</label>
+          <label><input type="radio" name="colores" value="Amarillos" data-etiqueta="Colores"><i style="background:#F2C14B"></i>Amarillos</label>
+          <label><input type="radio" name="colores" value="Lo que recomendéis" data-etiqueta="Colores" checked><i style="background:linear-gradient(90deg,#F2B6C6 50%,#A8CDB9 50%)"></i>Lo que recomendéis</label>
+        </div>
+      </fieldset>
+      <label>Presupuesto
+        <select name="precio" data-etiqueta="Presupuesto">
+          <option>Lo que me aconsejéis</option><option>Hasta 25 €</option><option>25 – 40 €</option><option>40 – 60 €</option><option>Más de 60 €</option>
+        </select>
+      </label>
+      <label>Entrega
+        <select name="entrega" data-etiqueta="Entrega">
+          <option>Envío a domicilio en Premià</option><option>Lo recojo en la tienda</option>
+        </select>
+      </label>
+      <label>Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="name" required>
+      </label>
+      <label>Dirección de entrega
+        <input name="direccion" data-etiqueta="Dirección" autocomplete="street-address" placeholder="Si es a domicilio">
+      </label>
+      <label class="ancho">Texto de la tarjeta
+        <textarea name="tarjeta" data-etiqueta="Tarjeta" placeholder="Lo escribimos a mano en la tarjeta"></textarea>
+      </label>
+      <button class="boton azul" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p class="nota">El envío gratuito es dentro de Premià de Mar.</p>
+    </form>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <div>
+      <h2 id="t-opiniones">Lo que dicen</h2>
+      <p class="nota-g">4,8 sobre 5 en Google, con 22 reseñas</p>
+      <p>Resumen de lo que dicen sus reseñas, no son citas.</p>
+    </div>
+    <ul>
+      <li>Ramos y centros de boda muy elogiados.</li>
+      <li>Flores frescas, con un toque personal y buen consejo.</li>
+      <li>Buen asesoramiento y buenos precios; hacen tarros con plantas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+    <div>
+      <h2 id="t-visita">Dónde estamos</h2>
+      <div class="pendiente"><p><b>Horario pendiente de confirmar.</b> Google Maps no lo muestra; llámanos o escríbenos por WhatsApp antes de venir a buscar un encargo.</p></div>
+      <address>Gran Via de Lluís Companys, 182 · 08330 Premià de Mar<br>Tel. y WhatsApp <a href="tel:+34692628178">692 62 81 78</a><br>TikTok <a href="https://www.tiktok.com/@premiatambflors">@premiatambflors</a></address>
+      <div class="acciones">
+        <a class="boton azul" href="https://wa.me/34692628178"><svg><use href="#wa"/></svg>WhatsApp</a>
+        <a class="boton linea" href="https://www.google.com/maps/search/?api=1&query=Premiat+amb+flors+Gran+Via+de+Llu%C3%ADs+Companys+182+Premi%C3%A0+de+Mar">Cómo llegar</a>
+      </div>
+    </div>
+    <iframe class="mapa" title="Mapa: Premia’t amb Flors en Gran Via de Lluís Companys 182, Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Premiat+amb+flors+Gran+Via+de+Llu%C3%ADs+Companys+182+Premi%C3%A0+de+Mar&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>PREMIA’T AMB FLORS</b>
+    <span>Floristeria · Gran Via de Lluís Companys, 182 · Premià de Mar</span>
+    <span>Propuesta de web: contenidos y horario pendientes de confirmar.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  /* Marca la próxima fecha fuerte del calendario */
+  var hoy=new Date(),lis=[].slice.call(document.querySelectorAll('.calendario li')),mejor=null,dist=Infinity;
+  function madre(a){var d=new Date(a,4,1);while(d.getDay()!==0)d.setDate(d.getDate()+1);return d;}
+  hoy.setHours(0,0,0,0);
+  lis.forEach(function(li){var a=hoy.getFullYear(),f=li.dataset.dia==='madre'?madre(a):new Date(a,li.dataset.mes-1,li.dataset.dia);if(f<hoy)f=li.dataset.dia==='madre'?madre(a+1):new Date(a+1,li.dataset.mes-1,li.dataset.dia);
+    if(li.dataset.dia==='madre')li.querySelector('time').textContent=f.getDate()+' may';var d=f-hoy;if(d<dist){dist=d;mejor=li;}});
+  if(mejor)mejor.classList.add('proxima');
+  /* Fechas mínimas */
+  var h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());var m=h.toISOString().slice(0,10);
+  document.querySelectorAll('input[type=date]').forEach(function(i){i.min=m;});
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

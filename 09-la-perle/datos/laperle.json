@@ -1,0 +1,1339 @@
+{
+  "meta": {
+    "version": 2,
+    "actualizado": "2026-12-02",
+    "descripcion": "Base de datos de La Perle (Premià de Mar) para la web de propuesta. Cada dato lleva su fuente. Los precios por producto no están publicados en ninguna fuente: quedan a null hasta que la tienda los confirme; la página muestra «Consultar en tienda» mientras sean null.",
+    "fuentes": {
+      "maps": {
+        "nombre": "Google Maps (ficha de La perle)",
+        "url": "https://www.google.com/maps/place/La+perle/@41.4895754,2.3572709,17z",
+        "consultado": "2026-12-02"
+      },
+      "maps_resenas": {
+        "nombre": "Google Maps, reseñas (47)",
+        "consultado": "2026-12-02"
+      },
+      "instagram": {
+        "nombre": "Instagram @laperlepdm (33 publicaciones, 451 seguidores)",
+        "url": "https://www.instagram.com/laperlepdm/",
+        "consultado": "2026-12-02"
+      },
+      "tartapan": {
+        "nombre": "tartapan.com",
+        "url": "https://tartapan.com/la-perle-premia-de-mar/",
+        "consultado": "2026-12-02",
+        "nota": "Datos copiados de Google Maps el 28-10-2026"
+      },
+      "laguia": {
+        "nombre": "La Guia Interactiva de Catalunya",
+        "url": "https://laguia.cat/oficina/laperleguiapremia",
+        "consultado": "2026-12-02"
+      },
+      "espainfo": {
+        "nombre": "espainfo.com (Pastisseria Casa Petit S.L.)",
+        "url": "https://www.espainfo.com/pastisseria-casa-petit-s-l-F120BC2001ED745",
+        "consultado": "2026-12-02",
+        "nota": "La página no se pudo leer (403); solo consta el nombre en el buscador"
+      },
+      "fotos": {
+        "nombre": "24 fotos de clientes en Google Maps",
+        "carpeta": "../fotos/",
+        "consultado": "2026-11"
+      }
+    },
+    "idiomas": {
+      "es": "campos principales",
+      "ca": "objeto «ca» en cada categoría y producto, y campos *_ca; las reseñas y los textos de Instagram se dejan en su idioma original"
+    }
+  },
+  "local": {
+    "nombre": "La Perle",
+    "nombre_en_maps": "La perle",
+    "rotulo": "LA PERLE · Pastisseria i degustació · Forn de pa",
+    "tipo": [
+      "Pastelería",
+      "Panadería (forn de pa)",
+      "Cafetería / degustación"
+    ],
+    "descripcion_instagram": "🎂 Pastisseria i degustació · 🥖 Forn de pa · 📍 Sant Antoni N 1º",
+    "direccion": {
+      "calle": "Carrer de Sant Antoni, 1",
+      "cp": "08330",
+      "municipio": "Premià de Mar",
+      "provincia": "Barcelona",
+      "zona": "Centro / casco antiguo, a unos 100 m de la playa y 3 min del tren (según reseñas)"
+    },
+    "coordenadas": {
+      "lat": 41.4895754,
+      "lng": 2.3572709,
+      "plus_code": "F9Q4+RW Premià de Mar"
+    },
+    "telefonos": [
+      {
+        "numero": "687 85 89 83",
+        "internacional": "+34687858983",
+        "tipo": "móvil",
+        "whatsapp_supuesto": true,
+        "fuentes": [
+          "maps",
+          "instagram",
+          "tartapan"
+        ]
+      },
+      {
+        "numero": "93 751 09 35",
+        "internacional": "+34937510935",
+        "tipo": "fijo",
+        "estado": "sin confirmar",
+        "fuentes": [
+          "laguia"
+        ],
+        "nota": "Solo aparece en laguia.cat; puede ser antiguo"
+      }
+    ],
+    "redes": {
+      "instagram": "https://www.instagram.com/laperlepdm/"
+    },
+    "web": null,
+    "email": null,
+    "historia": [
+      {
+        "dato": "El local fue antes la pastelería «Casa Petit» (también citada como «Cal Petit»).",
+        "fuentes": [
+          "instagram",
+          "maps_resenas"
+        ]
+      },
+      {
+        "dato": "Reabrió como La Perle a finales de 2020 o enero de 2021: «Us enrecordeu del Casa Petit? Torna a obrir les seves portes més modern i amb més ganes que mai.»",
+        "fecha_publicacion": "2021-01-07",
+        "fuentes": [
+          "instagram"
+        ]
+      },
+      {
+        "dato": "Razón social registrada en directorios: Pastisseria Casa Petit S.L.",
+        "estado": "sin confirmar",
+        "fuentes": [
+          "espainfo"
+        ]
+      },
+      {
+        "dato": "Una reseña lo sitúa en «el antiguo Can Bruguera».",
+        "estado": "sin confirmar",
+        "fuentes": [
+          "maps_resenas"
+        ]
+      },
+      {
+        "dato": "Los clientes lo describen como «local centenario» y «lugar mítico del pueblo».",
+        "fuentes": [
+          "maps_resenas"
+        ]
+      },
+      {
+        "dato": "Pastelero de influencia francesa; las reseñas destacan croissants con receta francesa y que también dominan la pastelería catalana.",
+        "fuentes": [
+          "maps_resenas"
+        ]
+      }
+    ]
+  },
+  "horario": {
+    "actual": {
+      "fuente": "maps",
+      "estado": "pendiente de confirmar con la tienda",
+      "dias": [
+        {
+          "dia": "lunes",
+          "n": 1,
+          "tramos": []
+        },
+        {
+          "dia": "martes",
+          "n": 2,
+          "tramos": [
+            [
+              "8:00",
+              "14:00"
+            ],
+            [
+              "17:00",
+              "20:30"
+            ]
+          ]
+        },
+        {
+          "dia": "miércoles",
+          "n": 3,
+          "tramos": [
+            [
+              "8:00",
+              "14:00"
+            ],
+            [
+              "17:00",
+              "20:30"
+            ]
+          ]
+        },
+        {
+          "dia": "jueves",
+          "n": 4,
+          "tramos": [
+            [
+              "8:00",
+              "14:00"
+            ],
+            [
+              "17:00",
+              "20:30"
+            ]
+          ]
+        },
+        {
+          "dia": "viernes",
+          "n": 5,
+          "tramos": [
+            [
+              "8:00",
+              "14:00"
+            ],
+            [
+              "17:00",
+              "20:30"
+            ]
+          ]
+        },
+        {
+          "dia": "sábado",
+          "n": 6,
+          "tramos": [
+            [
+              "8:00",
+              "20:30"
+            ]
+          ]
+        },
+        {
+          "dia": "domingo",
+          "n": 0,
+          "tramos": [
+            [
+              "8:00",
+              "20:30"
+            ]
+          ]
+        }
+      ]
+    },
+    "historico": [
+      {
+        "texto": "HORARI · De Dilluns a Diumenge · De 7:00h a 21:00h",
+        "fuente": "instagram",
+        "nota": "Placa de la puerta en una historia destacada de hace unas 311 semanas (2020-2021); ya no coincide con Maps"
+      }
+    ]
+  },
+  "valoraciones": {
+    "google": {
+      "nota": 4.7,
+      "resenas": 47,
+      "fecha": "2026-12-02",
+      "fuente": "maps"
+    },
+    "historico": [
+      {
+        "nota": 4.9,
+        "resenas": 45,
+        "fecha": "2026-10-28",
+        "fuente": "tartapan"
+      }
+    ],
+    "temas_mas_citados": [
+      {
+        "tema": "tarta de queso",
+        "menciones": 6
+      },
+      {
+        "tema": "pastas",
+        "menciones": 3
+      },
+      {
+        "tema": "sabor",
+        "menciones": 3
+      },
+      {
+        "tema": "dulce",
+        "menciones": 3
+      }
+    ],
+    "frases_destacadas_maps": [
+      "Pasteleria de alta gama, croissants esquisitos y pasteles increíbles.",
+      "Excelente atención de parte de la chica, y los bocadillos son muy buenos.",
+      "Lugar mítico del pueblo, súper bien atendido y con un producto muy rico."
+    ],
+    "aviso_reciente": "Dos reseñas de 1 estrella (finales de noviembre de 2026) se quejan de que no se informó de alérgenos: unas galletas con chocolate y una «sacher de frambuesa» llevaban crema de cacao y avellanas tipo Nocilla."
+  },
+  "precios": {
+    "rango_por_persona": {
+      "texto": "1–10 €",
+      "min": 1,
+      "max": 10,
+      "fuente": "maps",
+      "nota": "Notificado por 12 personas en Google Maps; una reseña indica 10–20 € (desayuno)"
+    },
+    "por_producto": "No publicados en ninguna fuente (Maps, Instagram, directorios ni fotos). Rellenar el campo «precio» de cada producto cuando la tienda los facilite.",
+    "moneda": "EUR"
+  },
+  "servicios": {
+    "comer_en_el_local": {
+      "valor": true,
+      "nota": "Mesas de madera dentro; sin mesas fuera (reseña). En Maps aparece como «Desayuno», «Café», «Visita rápida»."
+    },
+    "para_llevar": true,
+    "a_domicilio": {
+      "valor": true,
+      "fuentes": [
+        "maps",
+        "tartapan"
+      ]
+    },
+    "entrega_el_mismo_dia": {
+      "valor": true,
+      "fuentes": [
+        "tartapan"
+      ]
+    },
+    "encargos": {
+      "valor": true,
+      "nota": "Instagram: «Su pedido ya está listo», «Ya has hecho tu comanda?» (cocas, tartas)"
+    },
+    "desayunos": true,
+    "brunch": {
+      "valor": true,
+      "nota": "Una reseña lo marca como brunch"
+    },
+    "opciones_vegetarianas": {
+      "valor": true,
+      "nota": "Bebida vegetal (reseña)"
+    },
+    "ruido": "Bajo, se puede conversar (reseña)",
+    "tiempo_espera": "Sin espera (reseñas)",
+    "terraza": false
+  },
+  "pagos": [
+    "Tarjetas de crédito",
+    "Tarjetas de débito",
+    "Pago con móvil por NFC"
+  ],
+  "accesibilidad": [
+    "Acceso para sillas de ruedas",
+    "Aparcamiento adaptado para sillas de ruedas"
+  ],
+  "alergenos": {
+    "texto_web": "Si tienes alguna alergia o intolerancia, pregunta en el mostrador por los ingredientes de cada pieza antes de comprar o al hacer el encargo.",
+    "nota_interna": "Las dos reseñas negativas más recientes son por falta de información de alérgenos. Recomendable que la tienda publique la lista de alérgenos por producto.",
+    "texto_web_ca": "Si tens alguna al·lèrgia o intolerància, pregunta al taulell pels ingredients de cada peça abans de comprar o en fer l’encàrrec."
+  },
+  "categorias": [
+    {
+      "id": "bolleria",
+      "nombre": "Bollería",
+      "descripcion": "Hecha en su obrador cada día.",
+      "productos": [
+        {
+          "id": "croissant",
+          "nombre": "Croissant",
+          "descripcion": "De mantequilla, con receta francesa según sus clientes. Es el producto destacado de su carta en Google Maps.",
+          "precio": null,
+          "foto": "img/f/022.webp",
+          "fuentes": [
+            "maps",
+            "maps_resenas"
+          ],
+          "destacado": true,
+          "ca": {
+            "nombre": "Croissant",
+            "descripcion": "De mantega, amb recepta francesa segons els seus clients. És el producte destacat de la seva carta a Google Maps."
+          }
+        },
+        {
+          "id": "croissant-almendras",
+          "nombre": "Croissant de almendras",
+          "descripcion": "«Espectacular», según una reseña.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Croissant d’ametlles",
+            "descripcion": "«Espectacular», segons una ressenya."
+          }
+        },
+        {
+          "id": "ensaimada",
+          "nombre": "Ensaimada",
+          "descripcion": "Recién hecha, para desayunar.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Ensaïmada",
+            "descripcion": "Acabada de fer, per esmorzar."
+          }
+        },
+        {
+          "id": "palmera",
+          "nombre": "Palmera",
+          "descripcion": "De hojaldre.",
+          "precio": null,
+          "foto": "img/f/016.webp",
+          "fuentes": [
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Palmera",
+            "descripcion": "De full."
+          }
+        },
+        {
+          "id": "napolitanas-hojaldres",
+          "nombre": "Napolitanas y hojaldres",
+          "descripcion": "Bandejas del mostrador por la mañana.",
+          "precio": null,
+          "foto": "img/f/002.webp",
+          "fuentes": [
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Napolitanes i pastes de full",
+            "descripcion": "Safates del taulell al matí."
+          }
+        },
+        {
+          "id": "venecianos",
+          "nombre": "Venecianos",
+          "descripcion": null,
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Venecians",
+            "descripcion": null
+          }
+        },
+        {
+          "id": "pastas",
+          "nombre": "Pastas",
+          "descripcion": "Pastas de té y del día.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Pastes",
+            "descripcion": "Pastes de te i del dia."
+          }
+        },
+        {
+          "id": "galletas-chocolate",
+          "nombre": "Galletas con chocolate",
+          "descripcion": null,
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "alergenos_reportados": [
+            "frutos secos (avellana)",
+            "leche"
+          ],
+          "nota_alergenos": "Una reseña indica que llevan crema de cacao y avellanas",
+          "ca": {
+            "nombre": "Galetes amb xocolata",
+            "descripcion": null,
+            "nota_alergenos": "Una ressenya indica que porten crema de cacau i avellanes"
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Brioixeria",
+        "descripcion": "Feta al seu obrador cada dia."
+      }
+    },
+    {
+      "id": "pasteleria",
+      "nombre": "Pastelería",
+      "descripcion": "Piezas individuales y porciones del mostrador.",
+      "productos": [
+        {
+          "id": "tarta-queso",
+          "nombre": "Tarta de queso",
+          "descripcion": "La más citada en sus reseñas (6 menciones), «con un toque francés».",
+          "precio": null,
+          "foto": "img/f/011.webp",
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "destacado": true,
+          "ca": {
+            "nombre": "Pastís de formatge",
+            "descripcion": "El més citat a les seves ressenyes (6 mencions), «amb un toc francès»."
+          }
+        },
+        {
+          "id": "red-velvet",
+          "nombre": "Red velvet",
+          "descripcion": "Esponjosa, «la mejor que he probado», según una reseña.",
+          "precio": null,
+          "foto": "img/f/007.webp",
+          "fuentes": [
+            "maps_resenas",
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Red velvet",
+            "descripcion": "Esponjós, «el millor que he tastat», segons una ressenya."
+          }
+        },
+        {
+          "id": "massini",
+          "nombre": "Massini",
+          "descripcion": "Con yema cremada; también en versión de chocolate.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas",
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Massini",
+            "descripcion": "Amb rovell cremat; també en versió de xocolata."
+          }
+        },
+        {
+          "id": "tartaleta-fresa",
+          "nombre": "Tartaleta de fresa y nata",
+          "descripcion": null,
+          "precio": null,
+          "foto": "img/f/018.webp",
+          "fuentes": [
+            "instagram",
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Tarteta de maduixa i nata",
+            "descripcion": null
+          }
+        },
+        {
+          "id": "lionesas",
+          "nombre": "Lionesas",
+          "descripcion": "Rellenas de crema de chocolate.",
+          "precio": null,
+          "foto": "img/f/012.webp",
+          "fuentes": [
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Lioneses",
+            "descripcion": "Farcides de crema de xocolata."
+          }
+        },
+        {
+          "id": "macarons",
+          "nombre": "Macarons",
+          "descripcion": "De colores: pistacho, frambuesa, limón, chocolate…",
+          "precio": null,
+          "foto": "img/f/005.webp",
+          "fuentes": [
+            "instagram",
+            "maps_resenas",
+            "fotos"
+          ],
+          "destacado": true,
+          "ca": {
+            "nombre": "Macarons",
+            "descripcion": "De colors: festuc, gerds, llimona, xocolata…"
+          }
+        },
+        {
+          "id": "fraisier",
+          "nombre": "Fraisier",
+          "descripcion": "Clásico francés de fresas y crema.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Fraisier",
+            "descripcion": "Clàssic francès de maduixes i crema."
+          }
+        },
+        {
+          "id": "merengue",
+          "nombre": "Tarta de merengue",
+          "descripcion": "Merengue tostado; «merengue perfecto», según una reseña.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas",
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Pastís de merenga",
+            "descripcion": "Merenga torrada; «merenga perfecta», segons una ressenya."
+          }
+        },
+        {
+          "id": "carrot-cake",
+          "nombre": "Carrot cake",
+          "descripcion": null,
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Carrot cake",
+            "descripcion": null
+          }
+        },
+        {
+          "id": "trompe-loeil",
+          "nombre": "Trompe-l'œil",
+          "descripcion": "Pasteles con forma de fruta.",
+          "precio": null,
+          "foto": "img/f/006.webp",
+          "fuentes": [
+            "instagram",
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Trompe-l’œil",
+            "descripcion": "Pastissos amb forma de fruita."
+          }
+        },
+        {
+          "id": "sacher-frambuesa",
+          "nombre": "Sacher de frambuesa",
+          "descripcion": null,
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "alergenos_reportados": [
+            "frutos secos (avellana)",
+            "leche"
+          ],
+          "nota_alergenos": "Una reseña indica que lleva crema de cacao y avellanas",
+          "ca": {
+            "nombre": "Sacher de gerds",
+            "descripcion": null,
+            "nota_alergenos": "Una ressenya indica que porta crema de cacau i avellanes"
+          }
+        },
+        {
+          "id": "pastel-helado",
+          "nombre": "Pastel con bolas de helado",
+          "descripcion": "Tu pastel preferido con bolas de helado Carte d'Or.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Pastís amb boles de gelat",
+            "descripcion": "El teu pastís preferit amb boles de gelat Carte d’Or."
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Pastisseria",
+        "descripcion": "Peces individuals i porcions del taulell."
+      }
+    },
+    {
+      "id": "tartas-encargo",
+      "nombre": "Por encargo",
+      "descripcion": "Tartas enteras y cocas para celebraciones; se encargan por teléfono o WhatsApp.",
+      "productos": [
+        {
+          "id": "tartas-enteras",
+          "nombre": "Tartas enteras",
+          "descripcion": "Tarta de queso, de fresa, de chocolate… según encargo.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas",
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Pastissos sencers",
+            "descripcion": "De formatge, de maduixa, de xocolata… segons l’encàrrec."
+          }
+        },
+        {
+          "id": "cocas",
+          "nombre": "Cocas",
+          "descripcion": "Varias, todo el año.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Coques",
+            "descripcion": "Diverses, tot l’any."
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Per encàrrec",
+        "descripcion": "Pastissos sencers i coques per a celebracions; s’encarreguen per telèfon o WhatsApp."
+      }
+    },
+    {
+      "id": "pan",
+      "nombre": "Pan",
+      "descripcion": "Forn de pa: panes hechos por ellos.",
+      "productos": [
+        {
+          "id": "pan-obrador",
+          "nombre": "Panes del obrador",
+          "descripcion": "Barras y panes de elaboración propia.",
+          "precio": null,
+          "foto": "img/f/008.webp",
+          "fuentes": [
+            "maps_resenas",
+            "instagram",
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Pa de l’obrador",
+            "descripcion": "Barres i pans d’elaboració pròpia."
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Pa",
+        "descripcion": "Forn de pa: pa fet per ells."
+      }
+    },
+    {
+      "id": "salado",
+      "nombre": "Salado",
+      "productos": [
+        {
+          "id": "bocadillos",
+          "nombre": "Bocadillos",
+          "descripcion": "«Muy buenos», según una reseña.",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Entrepans",
+            "descripcion": "«Molt bons», segons una ressenya."
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Salat",
+        "descripcion": null
+      }
+    },
+    {
+      "id": "cafeteria",
+      "nombre": "Cafetería",
+      "descripcion": "Para tomar en sus mesas de madera.",
+      "productos": [
+        {
+          "id": "cafe",
+          "nombre": "Café",
+          "descripcion": "Con leche, solo, cortado… También con bebida vegetal.",
+          "precio": null,
+          "foto": "img/f/023.webp",
+          "fuentes": [
+            "maps",
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Cafè",
+            "descripcion": "Amb llet, sol, tallat… També amb beguda vegetal."
+          }
+        },
+        {
+          "id": "te",
+          "nombre": "Tés",
+          "descripcion": null,
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "maps_resenas"
+          ],
+          "ca": {
+            "nombre": "Tes",
+            "descripcion": null
+          }
+        },
+        {
+          "id": "cacaolat",
+          "nombre": "Cacaolat",
+          "descripcion": null,
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Cacaolat",
+            "descripcion": null
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Cafeteria",
+        "descripcion": "Per prendre a les seves taules de fusta."
+      }
+    },
+    {
+      "id": "temporada",
+      "nombre": "Temporada",
+      "descripcion": "Por encargo; las fechas se confirman con la tienda.",
+      "productos": [
+        {
+          "id": "coca-sant-joan",
+          "nombre": "Coca de Sant Joan",
+          "temporada": "Junio (verbena de Sant Joan)",
+          "descripcion": "De brioche tradicional o de hojaldre.",
+          "variantes": [
+            "Llardons",
+            "Cabell d'àngel",
+            "Crema / xocolata",
+            "Nata / trufa"
+          ],
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Coca de Sant Joan",
+            "descripcion": "De brioix tradicional o de full.",
+            "temporada": "Juny (revetlla de Sant Joan)",
+            "variantes": [
+              "Llardons",
+              "Cabell d’àngel",
+              "Crema / xocolata",
+              "Nata / trufa"
+            ]
+          }
+        },
+        {
+          "id": "roscon",
+          "nombre": "Roscón de Reyes",
+          "temporada": "Navidad y Reyes",
+          "descripcion": "Relleno de nata, con fruta confitada; «espectacular», según una reseña.",
+          "precio": null,
+          "foto": "img/f/004.webp",
+          "fuentes": [
+            "maps_resenas",
+            "fotos"
+          ],
+          "ca": {
+            "nombre": "Tortell de Reis",
+            "descripcion": "Farcit de nata, amb fruita confitada; «espectacular», segons una ressenya.",
+            "temporada": "Nadal i Reis"
+          }
+        },
+        {
+          "id": "naranja-confitada",
+          "nombre": "Naranja confitada",
+          "temporada": "Verano",
+          "descripcion": "Rodajas de naranja confitada («L'essència de l'estiu»).",
+          "precio": null,
+          "foto": null,
+          "fuentes": [
+            "instagram"
+          ],
+          "ca": {
+            "nombre": "Taronja confitada",
+            "descripcion": "Rodanxes de taronja confitada («L’essència de l’estiu»).",
+            "temporada": "Estiu"
+          }
+        }
+      ],
+      "ca": {
+        "nombre": "Temporada",
+        "descripcion": "Per encàrrec; les dates es confirmen amb la botiga."
+      }
+    }
+  ],
+  "fotos": [
+    {
+      "archivo": "img/f/015.webp",
+      "que": "Fachada de la esquina"
+    },
+    {
+      "archivo": "img/f/003.webp",
+      "que": "Puerta con la vidriera de colores"
+    },
+    {
+      "archivo": "img/f/mural.webp",
+      "que": "Mural de azulejos del Premià antiguo"
+    },
+    {
+      "archivo": "img/f/013.webp",
+      "que": "Interior y mostrador"
+    },
+    {
+      "archivo": "img/f/023.webp",
+      "que": "Café y croissant en la mesa"
+    },
+    {
+      "archivo": "img/f/009.webp",
+      "que": "Desayuno en una mesa redonda"
+    }
+  ],
+  "resenas": {
+    "nota": "Texto público de Google Maps, capturado el 2026-12-02. Sin nombres de quienes reseñan; los nombres del personal y de clientes en las respuestas se sustituyen por [nombre]. Fechas relativas tal como aparecían.",
+    "lista": [
+      {
+        "estrellas": 5,
+        "cuando": "hace 5 meses",
+        "texto": "Panaderia completamente artesanal. Todo lo hacen ellos y está todo riquísimo! Hemos comido diferentes panes y pastas de alli y todas muy ricas. Esta vez quisimos probar estos pastelitos y estan de 10. Un servicio estupendo.",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años (editada)",
+        "texto": "Si quieres desayunar croissants así como ensaimadas u otras pastas recién hechas, este es tu local. Todo lo elaboran en su obrador, tanto las pastas como los panes están elaborados por ellos, no como otras panadería que venden productos procesados congelados. Los croissants por ejemplo tiene un sabor y una textura que no encontrarás nada igual en premia. Los panes lo mismo , lo hacen ellos. Todo producto de calidad que vale la pena."
+      },
+      {
+        "estrellas": 1,
+        "cuando": "hace 3 días",
+        "texto": "Un desastre, las galletas con chocolate no valían nada, cuidado con los alérgicos, hay ingredientes como la nocilla sobre los que no te informan, se supone que es chocolate negro. No compraré nunca más."
+      },
+      {
+        "estrellas": 3,
+        "cuando": "hace un año",
+        "texto": "Un buen lugar para desayunar. Sin prisa pero sin pausa. Horno. Dulce. Pan. Mesas. Café. No dispone de baño.",
+        "detalles": "Comió allí · 1–10 € por persona · Comida 3 · Servicio 3 · Ambiente 3 · Ruido bajo · Grupo 3-4 · Vegetariano: bebida vegetal"
+      },
+      {
+        "estrellas": 1,
+        "cuando": "hace 3 días",
+        "texto": "Atención alérgicos, ni siquiera te informan de que la tarta sacher de frambuesa, que no es sacher ni tiene nada que ver, tiene un montón de nocilla. Engaño.",
+        "detalles": "Recogió el pedido · 1–10 € por persona · Fin de semana"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 5 años",
+        "texto": "Excelentes pastas y un buen cafe en un local centenario, en pleno centro de Premiá, es sin duda un lugar de obligada visita. Con una relación calidad-precio inmejorable."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "Cheesecake with a traditional French touch. Absolute perfection 3 min from the beach and train .",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 4"
+      },
+      {
+        "estrellas": 4,
+        "cuando": "hace un año",
+        "texto": "Hoy he tenido el placer de descubrir esta joya de pastelería y ¡qué grata sorpresa! Desde el momento en que entras, te envuelve un ambiente coqueto y encantador, que invita a relajarse y disfrutar. He tenido la suerte de probar un café muy bueno, perfectamente preparado y con un aroma delicioso. Pero la verdadera estrella ha sido el croissant, ¡simplemente buenísimo! Crujiente por fuera, tierno y esponjoso por dentro, con un sabor que te hace sonreír. Sin duda, uno de los mejores que he probado. Además, he podido echar un vistazo a la vitrina y ¡madre mía! La variedad y la pinta de todos los pastelitos es impresionante. Se nota la dedicación y el cariño con el que elaboran cada dulce. ¡Dan ganas de probarlos todos! El servicio ha sido amable y atento, contribuyendo a una experiencia muy positiva. Si estás buscando un lugar con encanto para disfrutar de un buen café y unos dulces deliciosos, la Pastelería La Perla es una parada obligatoria. ¡Ya estoy deseando volver para probar más de sus exquisiteces! ¡Totalmente recomendable!",
+        "detalles": "Comió allí · 1–10 € por persona · Comida 4 · Servicio 4 · Ambiente 4"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 4 años",
+        "texto": "Pasteleria de alta gama, croissants esquisitos y pasteles increíbles. Una delicia! Personal super amable. Recomendado!!"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "Venía de Badalona y qué placer encontrar una pastelería como esta! La tarta de queso es absolutamente deliciosa, con una textura suave y un sabor exquisito. La Massini, ligera y perfectamente equilibrada, con una yema cremada espectacular, es un deleite para los sentidos. Pero lo que realmente me sorprendió fue la Red Velvet: la mejor que he probado sin duda! esponjosa y con el toque justo de dulzura. Salivo cada vez que la recuerdo!! jajaj Además, la atención y la info sobre todo el producto de la dependienta, [nombre], fue excepcional. Su simpatía y su súper sonrisa hicieron de mi visita una experiencia aún más agradable. ¡Sin duda volveré a disfrutar de estas delicias y del trato tan encantador!"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 2 meses",
+        "texto": "Personal muy amable, atento, con producto artesanal buenísimo, muy recomendable",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "Es increíble. La calidad del producto, la presentacion y el servicio! He probado desde cocas varias, a pasteles individuales, bollería y tartas, todo genial. Se nota q le ponen además de oficio, cariño.",
+        "detalles": "Recogió el pedido · 1–10 € por persona · Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "Buenos postres, bien presentados y servicio de atención de 10. Nada que reprochar."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "This is the best bakery in town so far, you can find things as simply but tasty bread, from super good artisan cakes, all made by them. They also make coffee and teas, so you can have a seat and enjoy. The service is also good, they’re super kind."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "Todo lo que hace [nombre] es un lujo a muy buen precio: croisants con receta auténtica francesa, merengue perfecto, una tarta de queso increíble,...con un trato familiar y en el casco antiguo de Premià de Mar, a 100 m. de la playa. De verdad ¡¡un lujo!!",
+        "detalles": "Comió allí · Desayuno · 1–10 € por persona · Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 6 meses",
+        "texto": "Excelente atención de parte de la chica, y los bocadillos son muy buenos.",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 9 meses",
+        "texto": "Vinimos de visita y nos ha sorprendido su calidez ! Un encanto de mujer que nos atendió y nos hizo sentir como reinas!",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 8 meses",
+        "texto": "Gran descubrimiento. El croissant de almendras espectacular. Todo casero",
+        "detalles": "Comió allí · Desayuno · 10–20 € por persona · Comida 5 · Servicio 5 · Ambiente 4 · Sin espera"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 8 meses",
+        "texto": "Excelente pasteleria totalmente casera ,atención muy buena",
+        "detalles": "Comió allí · Brunch · 1–10 € por persona · Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "Todo casero y buenísimo. [nombre] es súper amable y te recomienda lo mejor del día.",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 6 meses",
+        "texto": "Buen servicio , muy amable y atenta la chica",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 4,
+        "cuando": "hace 5 años",
+        "texto": "La calidad del pastel muy buena. Aunque , al parecer la persona que me atendió no conoce mucho el idioma."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 2 años",
+        "texto": "Su tarta de queso es genial y los empleados super amables. Es una pena que no haya asientos afuera.",
+        "detalles": "Comió allí · 1–10 € por persona · Comida 5 · Servicio 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "I haven't seen a fraisier since France. It was very good",
+        "detalles": "Desayuno · 1–10 € por persona · Comida 5 · Servicio 5 · Ambiente 4"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "La mejor tarta de queso que he probado! Supertierna y sabrosisima!!!!"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 4 años",
+        "texto": "Calidad , precio inmejorable, trato cercano, y todo el producto elaboración propia. Local centenario."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 5 años",
+        "texto": "Lugar mítico del pueblo, súper bien atendido y con un producto muy rico.",
+        "detalles": "Aspectos positivos: calidad, profesionalidad y valor"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "Excelentes postres y muy buena atención!"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 5 años",
+        "texto": "Pasteles deliciosos. Personal muy amable y eficiente."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "Las mejores dulces sensaciones del Maresme",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5",
+        "respuesta": "¡Gracias [nombre]! (original en catalán)"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 5 años",
+        "texto": "Todo muy bueno"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "Excelente calidad y atención",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "Excelente ! ! !"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 4 años",
+        "texto": "Un placer redescubrir un local mítico como fue el histórico Cal Petit y sus dulces recuerdos... Hoy este local es \"La Perle\" y su meticuloso pastelero de influencias francesas, me ha hecho un pequeño regalo culinario de la pastelería \"sus macarons\". Son espectaculares."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "Excelente pastelería en el antiguo Can Bruguera que lo ha mejorado en mucho. Amabilidad en el trato y unas tartas deliciosas con un alto nivel de exigencia. ¡Muy recomendable!",
+        "detalles": "1–10 € por persona · Comida 5 · Servicio 5 · Ambiente 5",
+        "respuesta": "¡Gracias [nombre]! (original en catalán)"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 2 años",
+        "texto": "[nombre] es un crack haciendo pastas y pasteles, y son super amables atendiendo. ¡Establecimiento totalmente recomendable! Lo único que me sabe mal es que no conservaran el nombre histórico del local, qué le vamos a hacer, el tiempo pasa y todo cambia.",
+        "detalles": "Comió allí · Desayuno · Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 4 años",
+        "texto": "Pastelería francesa donde dominan también la pastelería catalana. El roscón de Reyes es espectacular, los macinos brutales... Y el trato siempre inmejorable."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "A mí me encanta tenerlo tan cerca de casa. La amabilidad hecha personas, y la calidad súper. Lástima que yo no sea de dulces pero cuando tengo invitados, ¡ninguna duda! Hacia La Perle"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 10 meses",
+        "texto": "Excelente pastelería son unos craks y mejor personas, super recomendables",
+        "detalles": "Comida 5 · Servicio 5 · Ambiente 5",
+        "respuesta": "Muchas gracias [nombre]!!! Y nosotros contentos de tenerte como cliente (original en catalán)"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": "¡LA MEJOR TARTA DE QUESO DEL MUNDO! Quiero recalcar que realmente es la mejor y su sabor es increíble."
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 7 meses",
+        "texto": "¡El cheesecake, espectacular!",
+        "detalles": "Recogió el pedido · Comida 5 · Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 2 meses",
+        "texto": ""
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 9 meses",
+        "texto": "",
+        "detalles": "Servicio 5 · Ambiente 5"
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace un año",
+        "texto": "",
+        "detalles": "Desayuno · 1–10 € por persona · Comida 5 · Servicio 5 · Ambiente 5 · Sin espera"
+      },
+      {
+        "estrellas": 4,
+        "cuando": "hace 5 meses",
+        "texto": ""
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 2 años",
+        "texto": ""
+      },
+      {
+        "estrellas": 5,
+        "cuando": "hace 3 años",
+        "texto": ""
+      }
+    ]
+  },
+  "instagram": {
+    "usuario": "laperlepdm",
+    "publicaciones": 33,
+    "seguidores": 451,
+    "destacadas": [
+      "RESEÑAS",
+      "🍰",
+      "HORARI"
+    ],
+    "textos_publicaciones": [
+      {
+        "fecha": "2026-06-14",
+        "texto": "Trabajamos en equipo para que no falte una coca en tu mesa este San Juan🎆🌞"
+      },
+      {
+        "fecha": "2026-06-14",
+        "texto": "🍞🥨🍨🍽️ (pizarra: Cocas de Sant Joan · Brioche tradicional i pasta de full · Llardons · Cabell d'àngel · Crema/xocolata · Nata/trufa · Encarrega la teva!)"
+      },
+      {
+        "fecha": "2026-06-14",
+        "texto": "L’essència de l’estiu🧡 (naranja confitada)"
+      },
+      {
+        "fecha": "2026-06-13",
+        "texto": "Macarons🩷💛🤎"
+      },
+      {
+        "fecha": "2026-06-13",
+        "texto": "Su pedido ya está listo✍️💞"
+      },
+      {
+        "fecha": "2026-06-12",
+        "texto": "Ya has combinado tu pastelito preferido con bolitas de @cartedor ?💚🍨"
+      },
+      {
+        "fecha": "2026-06-12",
+        "texto": "Cocas de San Juan, de nuestro obrador a tu mesa🍽️"
+      },
+      {
+        "fecha": "2026-06-12",
+        "texto": "Coques de St. Joan💚❤️🧡"
+      },
+      {
+        "fecha": "2026-06-12",
+        "texto": "S’apropa la nostra època festiva preferida. Ja has fet la teva comanda?❤️✍️"
+      },
+      {
+        "fecha": "2026-06-11",
+        "texto": "También tenemos panadería 🥖🍞🫓🥪🥨🥯"
+      },
+      {
+        "fecha": "2026-06-11",
+        "texto": "Venecianos🥐👨🏽‍🎨"
+      },
+      {
+        "fecha": "2026-05-23",
+        "texto": "Nadie se puede resistir 🤤 Ven a visitarnos🤍"
+      },
+      {
+        "fecha": "2026-04-20",
+        "texto": "Usamos productos de alta gama para que acaricien tu paladar😋👨‍🍳"
+      },
+      {
+        "fecha": "2026-04-20",
+        "texto": "También tenemos panadería 🥖🪄"
+      },
+      {
+        "fecha": "2026-04-20",
+        "texto": "Nos pillas con las manos en la masa…👨‍🍳"
+      },
+      {
+        "fecha": "2026-04-18",
+        "texto": "Te vas a quedar sin!?😮‍💨❤️"
+      },
+      {
+        "fecha": "2026-04-18",
+        "texto": "A qué esperas para hacer tu pedido? 🫶🏽👨🏻‍🍳"
+      },
+      {
+        "fecha": "2026-04-18",
+        "texto": "Eres más de café o de @cacaolat ?😮‍💨🤍"
+      },
+      {
+        "fecha": "2026-04-17",
+        "texto": "Hacemos arte en cada producto, para que la dulzura te envuelva desde el primer sabor.😋"
+      },
+      {
+        "fecha": "2026-04-17",
+        "texto": "Todo es artesano👨🏻‍🍳🤍"
+      },
+      {
+        "fecha": "2026-04-17",
+        "texto": "El obrador, donde ocurre toda la magia 🪄✨"
+      },
+      {
+        "fecha": "2026-04-17",
+        "texto": "BUENOS DIAS☀️ ‘Y si bajamos a La Perle a tomar algo?’"
+      },
+      {
+        "fecha": "2026-04-17",
+        "texto": "A l’obrador ho fem tot nosaltres, artesà, i amb molt d’amor💗"
+      },
+      {
+        "fecha": "2026-04-16",
+        "texto": "📍 Sant Antoni N 1º, PREMIÀ DE MAR ☎️ 687 85 89 83 Ven a visitarnos❤️"
+      },
+      {
+        "fecha": "2026-04-15",
+        "texto": "Chocolate Massini😋❤️"
+      },
+      {
+        "fecha": "2026-04-15",
+        "texto": "Qui ha dit Trompe L’oeil?😍"
+      },
+      {
+        "fecha": "2026-04-15",
+        "texto": "Dimecres de café i Carrot Cake 🥕🤍"
+      },
+      {
+        "fecha": "2024-12-17",
+        "texto": "Un café o un @cacaolat , però a La Perle estaras sempre satisfet☺️💗"
+      },
+      {
+        "fecha": "2021-04-08",
+        "texto": "💓💓"
+      },
+      {
+        "fecha": "2021-04-03",
+        "texto": "TARTALETAS 🍓❤️"
+      },
+      {
+        "fecha": "2021-03-20",
+        "texto": "FELIÇ DISSABTE DES DE LA PERLE !!! 🌼🌺🌹💐🌼🌺"
+      },
+      {
+        "fecha": "2021-01-03",
+        "texto": "Des de la perspectiva d'un client, Ens encanta! 😍🥰"
+      },
+      {
+        "fecha": "2021-01-07",
+        "texto": "Us enrecordeu del Casa Petit? Torna a obrir les seves portes més modern i amb més ganes que mai. Us esperem! 🥳"
+      }
+    ]
+  },
+  "pendiente_de_confirmar": [
+    "Precios de cada producto (no publicados en ninguna fuente).",
+    "Horario actual (Maps) frente a la placa antigua de 7:00 a 21:00.",
+    "Si el fijo 93 751 09 35 sigue activo.",
+    "Si se puede pedir por WhatsApp al 687 85 89 83.",
+    "Lista de alérgenos por producto.",
+    "Fechas de encargo de cocas de Sant Joan y roscón de Reyes.",
+    "Productos fijos frente a los de temporada (venecianos, carrot cake, trompe-l'œil, fraisier…)."
+  ],
+  "pagos_ca": [
+    "Targetes de crèdit",
+    "Targetes de dèbit",
+    "Pagament amb el mòbil per NFC"
+  ],
+  "accesibilidad_ca": [
+    "Accés per a cadires de rodes",
+    "Aparcament adaptat per a cadires de rodes"
+  ]
+}

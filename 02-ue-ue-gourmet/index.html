@@ -1,0 +1,180 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ué Ué Gourmet · Trattoria en Premià de Mar</title>
+<meta name="description" content="Ué Ué Gourmet, trattoria en Premià de Mar: pasta casera, pizza de masa propia y menú del día. Reserva por teléfono.">
+<meta name="theme-color" content="#17110e">
+<link rel="preload" href="fonts/Forum-400normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="ueue.css?v=2">
+</head>
+<body>
+<a class="salta" href="#menu">Saltar al menú</a>
+
+<header class="riel">
+  <div class="riel-in">
+    <a class="riel-logo" href="#menu" aria-label="Ué ué gourmet, inicio"><span class="mascara logo-mask"></span></a>
+    <nav class="riel-nav" aria-label="Secciones">
+      <a href="#menu" data-t="nav.menu">Menú</a>
+      <a href="#casa" data-t="nav.casa">La casa</a>
+      <a href="#cucina" data-t="nav.cucina">Dalla cucina</a>
+      <a href="#reserva" data-t="nav.reserva">Reservar</a>
+      <a href="#info" data-t="nav.horario">Horario</a>
+    </nav>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-lang="es" aria-pressed="true" lang="es" aria-label="Castellano">ES</button>
+      <button type="button" data-lang="ca" aria-pressed="false" lang="ca" aria-label="Català">CA</button>
+    </div>
+    <a class="riel-tel" href="tel:+34937522825">937 52 28 25</a>
+  </div>
+</header>
+
+<main>
+  <!-- El muro: paños pintados -->
+  <section class="muro muro-menu" id="menu" aria-labelledby="menu-titulo">
+    <div class="pano pano-rojo pano-logo">
+      <h1 class="sr">Ué ué gourmet · con amore per te</h1>
+      <span class="mascara logo-mask logo-grande" aria-hidden="true"></span>
+      <span class="mascara guindilla-mask" aria-hidden="true"></span>
+      <p class="logo-texto" data-t="logo.texto">Pasta casera, pizza de masa propia y postres de la casa.</p>
+      <p class="logo-dir">Carrer de l'Eixample, 70 · Premià de Mar</p>
+    </div>
+
+    <div class="pano pano-ocre pano-menu">
+      <div class="menu-cab">
+        <h2 id="menu-titulo"><span data-t="menu.titulo">Menú del día</span> · <span class="precio" data-menu="precio">18 €</span></h2>
+        <p class="incluye" data-menu="incluye">Bebida, postre y café</p>
+      </div>
+      <div class="menu-cols">
+        <div>
+          <h3 data-t="menu.primeros">Primeros</h3>
+          <ul class="platos" data-menu="primeros"></ul>
+        </div>
+        <div>
+          <h3 data-t="menu.segundos">Segundos</h3>
+          <ul class="platos" data-menu="segundos"></ul>
+        </div>
+      </div>
+      <p class="menu-nota" data-menu="nota">Y la carta de pizzas, en el local</p>
+      <noscript><p>Llámanos al 937 52 28 25 y te cantamos el menú.</p></noscript>
+      <p class="al-margen" data-t="nota.llena">Somos pocas mesas: mejor reservar.</p>
+    </div>
+
+    <div class="pano pano-negro dado">
+      <ul class="servicios">
+        <li data-serv="c"><span data-t="serv.comida">Comida</span> 13:00–15:30</li>
+        <li data-serv="s"><span data-t="serv.cena">Cena</span> 20:00–22:30</li>
+      </ul>
+      <p class="estado" data-estado aria-live="polite"></p>
+      <a class="boton" href="tel:+34937522825"><span data-t="dado.reservar">Reservar</span> · 937 52 28 25</a>
+    </div>
+  </section>
+
+  <!-- La casa: el muro sigue. Fresco arriba, fachada en el paño central, texto en paños estrechos -->
+  <section class="muro muro-casa" id="casa" aria-labelledby="casa-titulo">
+    <figure class="pano pano-negro pano-fresco">
+      <img src="img/p/099f.jpg" alt="El fresco de la Villa de los Misterios de Pompeya que decora la barra de Ué Ué" loading="lazy" width="1130" height="560">
+    </figure>
+    <div class="pano pano-rojo casa-a">
+      <h2 id="casa-titulo" class="fronton-titulo" data-t="casa.titulo">Un italiano pequeño, llevado por sus dueños</h2>
+      <p data-t="casa.t1">Pocas mesas en una casita rosa de la calle de l’Eixample. La pasta se hace en casa, la masa de las pizzas también, y los postres salen de la misma cocina.</p>
+    </div>
+    <figure class="pano pano-ocre casa-fachada">
+      <div class="pinax"><img src="img/p/027.jpg" alt="La fachada rosa de Ué Ué en la calle de l'Eixample, con el rótulo pintado, bancos azules y el frontón blanco sobre la puerta" loading="lazy" width="800" height="800"></div>
+    </figure>
+    <div class="pano pano-negro casa-b">
+      <p data-t="casa.t2">Las paredes son amarillas, la barra lleva un fresco de Pompeya y en 2017 la casa celebró una Felliniada: cena con menú fellinià y la música de Nino Rota.</p>
+      <p class="al-margen" data-t="casa.frontis">Cada año, el frontón de la puerta cuenta los años que llevamos.</p>
+    </div>
+  </section>
+
+  <!-- Dalla cucina: un cuadro grande en el centro y viñetas alrededor, y las opiniones en un paño verde -->
+  <section class="muro muro-cucina" id="cucina" aria-labelledby="cucina-titulo" data-galeria>
+    <div class="pano pano-negro cucina-cab">
+      <h2 id="cucina-titulo" class="fronton-titulo" data-t="cucina.titulo">Dalla cucina</h2>
+      <p class="cucina-nota" data-t="cucina.nota">Platos fotografiados por los clientes.</p>
+    </div>
+    <figure class="pano pano-rojo vineta v-grande"><img src="img/p/199.jpg" alt="Raviolis con mantequilla, salvia y parmesano" loading="lazy" width="800" height="800"><figcaption data-t="p.199">Raviolis con mantequilla y salvia</figcaption></figure>
+    <figure class="pano pano-ocre vineta v-a"><img src="img/p/024.jpg" alt="Gnocchi al pesto con parmesano" loading="lazy" width="800" height="800"><figcaption data-t="p.024">Gnocchi al pesto</figcaption></figure>
+    <figure class="pano pano-negro vineta v-b"><img src="img/p/098.jpg" alt="Pizza con rodajas de tomate, mozzarella y albahaca" loading="lazy" width="800" height="800"><figcaption data-t="p.098">Pizza de tomate y mozzarella</figcaption></figure>
+    <figure class="pano pano-ocre vineta v-c"><img src="img/p/028.jpg" alt="Tiramisú con cacao en polvo" loading="lazy" width="800" height="800"><figcaption data-t="p.028">Tiramisú</figcaption></figure>
+    <figure class="pano pano-negro vineta v-d"><img src="img/p/013.jpg" alt="Plato gratinado en cazuela de barro con albahaca y pan tostado" loading="lazy" width="800" height="800"><figcaption data-t="p.013">Al horno, en cazuela de barro</figcaption></figure>
+    <figure class="pano pano-rojo vineta v-e"><img src="img/p/022.jpg" alt="Paccheri con salsa de tomate y albahaca" loading="lazy" width="800" height="800"><figcaption data-t="p.022">Paccheri con tomate</figcaption></figure>
+    <figure class="pano pano-ocre vineta v-f"><img src="img/p/102.jpg" alt="Cannoli con sirope de chocolate" loading="lazy" width="800" height="800"><figcaption data-t="p.102">Cannoli</figcaption></figure>
+    <div class="pano pano-verde opiniones" aria-labelledby="op-titulo">
+      <h2 id="op-titulo" data-t="op.titulo">4,6 de 5 en Google · 477 opiniones</h2>
+      <p class="op" lang="es">La pasta es casera y se nota. Unos raviolis y una pizza de masa propia espectaculares.</p>
+      <p class="op" lang="es">Cada vez que debo agasajar a alguien, es el primer lugar al que voy.</p>
+      <p class="op" lang="es">Unos postres caseros riquísimos. Un lugar pequeño pero encantador.</p>
+      <p class="op-nota" data-t="op.nota">Opiniones de Google, resumidas</p>
+    </div>
+  </section>
+
+  <!-- Reserva e información: pared ocre con tabla rayada -->
+  <section class="muro muro-info" id="reserva" aria-labelledby="res-titulo">
+    <form class="pano pano-ocre reserva" data-tel="+34937522825" data-msg="Tu reserva está lista. Llámanos y léenosla:" data-msg-boton="Llamar ahora" data-t-attr="data-msg:f.msg;data-msg-boton:f.llamar">
+      <h2 id="res-titulo" class="fronton-titulo" data-t="res.titulo">Reserva tu mesa</h2>
+      <p data-t="res.texto">Rellena los datos y te dejamos la llamada preparada: solo tienes que leérnoslos.</p>
+      <div class="campos">
+        <label class="campo ancho"><span data-t="f.nombre">Nombre</span><input name="n" required autocomplete="name" data-etiqueta="Nombre" data-t-attr="data-etiqueta:f.nombre"></label>
+        <label class="campo"><span data-t="f.personas">Personas</span><input name="p" type="number" min="1" max="20" inputmode="numeric" required data-etiqueta="Personas" data-t-attr="data-etiqueta:f.personas"></label>
+        <label class="campo"><span data-t="f.dia">Día</span><input name="d" type="date" required data-etiqueta="Día" data-t-attr="data-etiqueta:f.dia"></label>
+        <label class="campo"><span data-t="f.servicio">Servicio</span>
+          <select name="s" required data-etiqueta="Servicio" data-t-attr="data-etiqueta:f.servicio">
+            <option value="" data-t="f.elige">Elige</option>
+            <option data-t="f.comida">Comida</option>
+            <option data-t="f.cena">Cena</option>
+          </select></label>
+        <label class="campo"><span data-t="f.hora">Hora</span><input name="h" type="time" required data-etiqueta="Hora" data-t-attr="data-etiqueta:f.hora"></label>
+        <label class="campo ancho"><span data-t="f.notas">Alergias o comentarios</span><textarea name="x" rows="2" data-etiqueta="Comentarios" data-t-attr="data-etiqueta:f.notas"></textarea></label>
+      </div>
+      <button class="boton boton-rojo" type="submit" data-t="f.enviar">Preparar la llamada</button>
+    </form>
+
+    <div class="pano pano-rojo info" id="info">
+      <h2 data-t="info.horario">Horario</h2>
+      <dl class="tabla">
+        <div class="fila cerrado" data-dia="1"><dt data-t="d.1">Lunes</dt><dd data-t="cerrado">Cerrado</dd></div>
+        <div class="fila cerrado" data-dia="2"><dt data-t="d.2">Martes</dt><dd data-t="cerrado">Cerrado</dd></div>
+        <div class="fila" data-dia="3"><dt data-t="d.3">Miércoles</dt><dd><span data-t="solo.cena">Solo cena</span> · 20:00–22:30</dd></div>
+        <div class="fila" data-dia="4"><dt data-t="d.4">Jueves</dt><dd>13:00–15:30 · 20:00–22:30</dd></div>
+        <div class="fila" data-dia="5"><dt data-t="d.5">Viernes</dt><dd>13:00–15:30 · 20:00–22:30</dd></div>
+        <div class="fila" data-dia="6"><dt data-t="d.6">Sábado</dt><dd>13:00–15:30 · 20:00–22:30</dd></div>
+        <div class="fila" data-dia="0"><dt data-t="d.0">Domingo</dt><dd>13:00–15:30 · 20:00–22:30</dd></div>
+      </dl>
+      <p class="estado" data-estado></p>
+      <h2 class="info-donde" data-t="info.donde">Dónde estamos</h2>
+      <p class="direccion">Carrer de l'Eixample, 70<br>08330 Premià de Mar</p>
+      <div class="acciones">
+        <a class="boton" href="tel:+34937522825">937 52 28 25</a>
+        <a class="boton boton-hueco" href="https://www.google.com/maps/search/?api=1&amp;query=U%C3%A9+U%C3%A9+Gourmet+Carrer+de+l%27Eixample+70+Premi%C3%A0+de+Mar" target="_blank" rel="noopener" data-t="info.como">Cómo llegar</a>
+      </div>
+    </div>
+
+    <div class="pano pano-negro mapa-pano">
+      <iframe class="mapa" title="Mapa: Ué Ué Gourmet en Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=U%C3%A9+U%C3%A9+Gourmet+Carrer+de+l%27Eixample+70+Premi%C3%A0+de+Mar&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <span class="mascara logo-mask pie-logo" aria-hidden="true"></span>
+    <p>Carrer de l'Eixample, 70 · Premià de Mar · 937 52 28 25</p>
+    <p class="pie-nota" data-t="pie.nota">Propuesta de web. El menú es un ejemplo copiado de la pizarra real de Ué Ué; platos, precios y textos pendientes de confirmar con el restaurante.</p>
+  </div>
+</footer>
+
+<nav class="barra-movil" aria-label="Contacto rápido">
+  <a href="tel:+34937522825"><span data-t="dado.reservar">Reservar</span> · 937 52 28 25</a>
+</nav>
+
+<script src="menu.js?v=2"></script>
+<script src="ueue.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

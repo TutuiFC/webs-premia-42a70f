@@ -1,0 +1,227 @@
+﻿/* Ué Ué · la pared pompeyana.
+   Un solo muro de principio a fin: paños de pintura plana (ocre, rojo pompeyano, negro, verde)
+   separados por bandas negras, con filetes pintados. El menú, en capitales de pincel (Grenze),
+   alterna líneas rojas y negras como los carteles de los thermopolia. Nada en relieve. */
+:root{
+  --ocre:#e2a72e;
+  --rojo:#9b2a22;
+  --rojo-tinta:#7e1f19;      /* rojo para texto sobre ocre */
+  --negro:#17110e;
+  --verde:#3f5a3a;
+  --ocre-claro:#f2c96b;      /* texto sobre rojo, verde y negro */
+  --cal:#f3f1ec;             /* el blanco del frontón */
+  --banda:14px;              /* banda negra entre paños */
+  --filete:2px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--rojo) var(--negro)}
+body{margin:0;background:var(--negro);color:var(--negro);font:400 18px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;caret-color:var(--rojo)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--rojo);color:var(--ocre-claro)}
+:focus-visible{outline:3px solid var(--cal);outline-offset:3px}
+.pano-ocre :focus-visible{outline-color:var(--negro)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Máscaras con su logo y su guindilla, coloreadas por paño */
+.mascara{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.logo-mask{--m:url(img/logo-ueue.png);aspect-ratio:1460/740}
+.guindilla-mask{--m:url(img/guindilla.png);aspect-ratio:420/900}
+
+/* ——— Riel de arriba: la cornisa negra ——— */
+.riel{position:sticky;top:0;z-index:20;background:var(--negro);color:var(--ocre-claro);border-bottom:var(--filete) solid var(--rojo)}
+.riel-in{display:flex;align-items:center;gap:28px;height:64px;max-width:1320px;margin:0 auto;padding:0 var(--banda)}
+.riel-logo{color:var(--ocre);width:118px}
+.riel-nav{display:flex;gap:22px;margin-left:auto;font:400 19px/1 "Forum",serif;letter-spacing:.06em;text-transform:uppercase}
+.riel-nav a{text-decoration:none;padding:8px 0}
+.riel-nav a:hover{color:var(--cal)}
+.idiomas{display:flex}
+.idiomas button{font:400 16px/1 "Forum",serif;letter-spacing:.08em;color:var(--ocre-claro);background:none;border:var(--filete) solid transparent;padding:8px 10px;cursor:pointer}
+.idiomas button[aria-pressed="true"]{background:var(--ocre);color:var(--negro)}
+.idiomas button:hover:not([aria-pressed="true"]){border-color:var(--ocre)}
+.riel-tel{font:400 20px/1 "Forum",serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+
+/* ——— El muro: paños separados por bandas negras ——— */
+.muro{display:grid;gap:var(--banda);padding:0 var(--banda) var(--banda);max-width:1320px;margin:0 auto}
+.muro-menu{padding-top:var(--banda)}
+.pano{position:relative;padding:44px 46px}
+.pano::after{content:"";position:absolute;inset:12px;border:var(--filete) solid var(--fil,var(--negro));pointer-events:none}
+.pano-ocre{background:var(--ocre);--fil:var(--negro)}
+.pano-rojo{background:var(--rojo);color:var(--ocre-claro);--fil:var(--ocre)}
+.pano-negro{background:#2a1f1a;color:var(--ocre-claro);--fil:var(--rojo)}
+.pano-verde{background:var(--verde);color:var(--ocre-claro);--fil:var(--ocre)}
+
+.muro-menu{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.pano-logo{display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden}
+.logo-grande{width:min(74%,380px);position:relative;z-index:1;color:var(--ocre)}
+.guindilla-mask{position:absolute;right:40px;top:44px;width:92px;color:var(--ocre);transform:rotate(8deg)}
+.logo-texto{font-size:21px;line-height:1.4;max-width:24ch}
+.logo-dir{font:400 17px/1.3 "Forum",serif;letter-spacing:.06em;text-transform:uppercase}
+
+/* El cartel del thermopolium: capitales de pincel, líneas alternas rojas y negras */
+.pano-menu{display:flex;flex-direction:column;gap:18px;padding:40px 46px 36px}
+.menu-cab h2{font:800 clamp(44px,5vw,72px)/.95 "Grenze",serif;text-transform:uppercase;letter-spacing:-.005em;color:var(--negro)}
+.precio{color:var(--rojo-tinta)}
+.incluye{margin-top:6px;font:600 23px/1.15 "Grenze",serif;text-transform:uppercase;color:var(--rojo-tinta)}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:3px solid var(--negro);padding-top:16px}
+.menu-cols h3{font:400 17px/1 "Forum",serif;letter-spacing:.24em;text-transform:uppercase;margin-bottom:8px}
+.platos{list-style:none;padding:0}
+.platos li{font:800 26px/1.04 "Grenze",serif;text-transform:uppercase;padding:6px 0 7px;border-bottom:1px solid rgba(23,17,14,.3)}
+.platos li:nth-child(odd){color:var(--rojo-tinta)}
+.menu-nota{font:600 20px/1.2 "Grenze",serif;text-transform:uppercase}
+.al-margen{font:italic 400 19px/1.3 "Alegreya Sans",sans-serif;color:var(--rojo-tinta);transform:rotate(-2deg);transform-origin:left;align-self:flex-start}
+
+/* El zócalo negro: servicios, estado y reserva */
+.dado{grid-column:1 / -1;display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:26px 46px}
+.servicios{list-style:none;padding:0;display:flex}
+.servicios li{font:400 19px/1 "Forum",serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;color:rgba(242,201,107,.75);border:var(--filete) solid rgba(242,201,107,.3)}
+.servicios li+li{border-left:0}
+.servicios li.encendido{background:var(--ocre);color:var(--negro);border-color:var(--ocre)}
+.servicios li.proximo{color:var(--ocre-claro);border-color:var(--ocre)}
+.servicios li.proximo+li,.servicios li+li.proximo{border-left:var(--filete) solid var(--ocre)}
+.estado{font-size:18px}
+.estado.abierto{color:var(--cal)}
+.dado .boton{margin-left:auto}
+
+/* Botón: pintado plano. Pulsar invierte. */
+.boton{display:inline-block;padding:15px 24px;border:var(--filete) solid var(--ocre);background:var(--ocre);color:var(--negro);font:400 21px/1 "Forum",serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.boton:hover,.boton:active{background:transparent;color:var(--ocre)}
+.boton-rojo{background:var(--rojo);border-color:var(--rojo);color:var(--ocre-claro)}
+.boton-rojo:hover,.boton-rojo:active{background:transparent;color:var(--rojo-tinta)}
+.boton-hueco{background:transparent;color:var(--ocre-claro);border-color:var(--ocre-claro)}
+.boton-hueco:hover,.boton-hueco:active{background:var(--ocre-claro);color:var(--negro)}
+
+/* El frontón de su puerta corona los títulos */
+.fronton-titulo{position:relative;padding-top:44px;font:800 clamp(32px,3.2vw,46px)/1 "Grenze",serif;text-transform:uppercase;text-wrap:balance}
+.fronton-titulo::before{content:"";position:absolute;left:0;top:0;width:140px;height:32px;background:var(--cal);clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ——— La casa: el fresco arriba, la fachada en el centro ——— */
+.muro-casa{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,3fr)}
+.pano-fresco{grid-column:1 / -1;padding:12px;background:var(--negro)}
+.pano-fresco::after{inset:0;border-width:0 0 var(--filete)}
+.pano-fresco img{width:min(100%,1130px);margin:0 auto;height:auto;aspect-ratio:1130/560;object-fit:cover}
+.casa-a,.casa-b{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.casa-a p,.casa-b p{font-size:19px}
+.casa-b .al-margen{color:var(--cal)}
+.casa-fachada{padding:28px}
+.pinax{border:10px solid var(--negro);background:var(--negro)}
+.pinax img{width:100%;aspect-ratio:1;object-fit:cover}
+
+/* ——— Dalla cucina: un cuadro grande y viñetas ——— */
+.muro-cucina{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cucina-cab{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.cucina-cab .fronton-titulo{color:var(--ocre)}
+.cucina-nota{font-size:17px}
+.vineta{padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.vineta::after{inset:8px}
+.vineta img{width:100%;aspect-ratio:1;object-fit:cover;border:8px solid var(--negro)}
+.vineta figcaption{font:600 20px/1.05 "Grenze",serif;text-transform:uppercase}
+.pano-ocre.vineta figcaption{color:var(--negro)}
+.v-grande{grid-column:2 / 4;grid-row:1 / 3;padding:30px}
+.v-grande figcaption{font-size:30px}
+.v-a{grid-column:4;grid-row:1}
+.v-b{grid-column:1;grid-row:2}
+.v-c{grid-column:4;grid-row:2}
+.v-d{grid-column:1;grid-row:3}
+.v-e{grid-column:2;grid-row:3}
+.v-f{grid-column:3;grid-row:3}
+.opiniones{grid-column:4;grid-row:3;display:flex;flex-direction:column;gap:14px;padding:34px 30px}
+.opiniones h2{font:400 18px/1.15 "Forum",serif;letter-spacing:.06em;text-transform:uppercase}
+.op{font:400 19px/1.35 "Alegreya Sans",sans-serif;color:var(--cal)}
+.op-nota{font-size:14px;margin-top:auto}
+
+/* ——— Reserva e información ——— */
+.muro-info{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.reserva{display:flex;flex-direction:column;gap:18px}
+.reserva p{max-width:46ch}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:6px}
+.campo{display:flex;flex-direction:column;gap:4px}
+.campo.ancho{grid-column:1 / -1}
+.campo>span{font:700 14px/1.2 "Alegreya Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo-tinta)}
+.campo input,.campo select,.campo textarea{font:400 19px/1.35 "Alegreya Sans",sans-serif;font-variant-numeric:lining-nums;color:var(--negro);background:transparent;border:0;border-bottom:var(--filete) solid var(--negro);border-radius:0;padding:8px 2px;min-height:46px;width:100%}
+.campo select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317110e' stroke-width='2'/%3E%3C/svg%3E") right 4px center no-repeat}
+.campo input::-webkit-calendar-picker-indicator{cursor:pointer}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;background-color:rgba(23,17,14,.08)}
+.campo input:focus-visible,.campo select:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--negro);outline-offset:2px}
+.campo input:user-invalid,.campo select:user-invalid{border-bottom-style:dashed;border-bottom-color:var(--rojo-tinta)}
+.reserva .boton{align-self:flex-start}
+.resumen-pedido{border:var(--filete) solid var(--negro)!important;border-radius:0!important}
+.llamar-pedido{border-radius:0!important;background:var(--rojo)!important;color:var(--ocre-claro)!important;font:400 20px/1 "Forum",serif!important;text-transform:uppercase;letter-spacing:.06em}
+
+.info h2{font:800 34px/1 "Grenze",serif;text-transform:uppercase;color:var(--ocre-claro)}
+.tabla{margin-top:16px}
+.fila{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(242,201,107,.4);font-variant-numeric:lining-nums tabular-nums}
+.fila dt{font:400 19px/1.2 "Forum",serif;letter-spacing:.05em;text-transform:uppercase}
+.fila.cerrado{color:rgba(242,201,107,.82)}
+.fila.hoy{color:var(--cal);font-weight:700}
+.fila.hoy dt::after{content:"";display:inline-block;width:9px;height:9px;margin-left:10px;vertical-align:.15em;background:var(--ocre)}
+.info .estado{margin-top:14px}
+.info-donde{margin-top:30px}
+.direccion{margin-top:10px;font-size:20px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.mapa-pano{grid-column:1 / -1;padding:12px}
+.mapa-pano::after{inset:0}
+.mapa{display:block;width:100%;height:340px;border:0}
+
+/* ——— Pie ——— */
+.pie{border-top:var(--filete) solid var(--rojo);color:var(--ocre-claro)}
+.pie-in{max-width:1320px;margin:0 auto;padding:36px calc(var(--banda) + 46px) 44px;display:grid;gap:10px}
+.pie-logo{width:150px;color:var(--ocre);margin-bottom:8px}
+.pie-nota{font-size:14px;color:rgba(242,201,107,.75);max-width:80ch}
+.barra-movil{display:none}
+
+/* Visor de fotos con los colores del muro */
+.visor::backdrop{background:rgba(23,17,14,.94)}
+.visor img{border-radius:0;border:10px solid var(--rojo)}
+.visor figcaption{color:var(--ocre-claro);font:600 20px/1.2 "Grenze",serif;text-transform:uppercase}
+.visor button{border-radius:0;background:var(--ocre);color:var(--negro);display:grid;place-items:center}
+.visor button:hover{background:var(--ocre-claro)}
+
+/* El gesto: las líneas del menú se pintan de izquierda a derecha */
+.pinta .platos li,.pinta .menu-cab h2,.pinta .incluye{animation:pinta .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+.pinta .menu-cab h2{--i:-1}
+@keyframes pinta{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+@media (max-width:1060px){
+  .riel-nav{display:none}
+  .idiomas{margin-left:auto}
+  .muro-menu{grid-template-columns:1fr}
+  .pano-logo{padding:36px 34px}
+  .logo-grande{width:min(80%,340px)}
+  .muro-casa{grid-template-columns:1fr 1fr}
+  .casa-fachada{grid-column:1 / -1;grid-row:2}
+  .muro-cucina{grid-template-columns:1fr 1fr}
+  .cucina-cab,.v-grande,.opiniones{grid-column:1 / -1;grid-row:auto}
+  .v-a,.v-b,.v-c,.v-d,.v-e,.v-f{grid-column:auto;grid-row:auto}
+  .muro-info{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--banda:10px}
+  body{padding-bottom:62px}
+  .riel-in{gap:12px;height:58px}
+  .riel-logo{width:92px}
+  .riel-tel{display:none}
+  .pano{padding:30px 26px}
+  .pano::after{inset:8px}
+  .menu-cols{grid-template-columns:1fr}
+  .menu-cols>div+div{margin-top:16px}
+  .platos li{font-size:23px}
+  .dado{padding:22px 26px;gap:16px}
+  .servicios{flex-direction:column;width:100%}
+  .servicios li+li{border-left:var(--filete) solid rgba(242,201,107,.25);border-top:0}
+  .servicios li.proximo+li,.servicios li+li.proximo{border-left:var(--filete) solid rgba(242,201,107,.25)}
+  .dado .boton{margin-left:0;width:100%;text-align:center}
+  .guindilla-mask{width:58px;right:24px;top:28px}
+  .muro-casa{grid-template-columns:1fr}
+  .casa-fachada{padding:18px}
+  .vineta{padding:14px 14px 12px}
+  .vineta figcaption{font-size:17px}
+  .v-grande figcaption{font-size:24px}
+  .campos{grid-template-columns:1fr}
+  .pie-in{padding:30px 22px 36px}
+  .barra-movil{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:var(--filete) solid var(--rojo)}
+  .barra-movil a{display:block;padding:18px;text-align:center;text-decoration:none;background:var(--ocre);color:var(--negro);font:400 21px/1 "Forum",serif;letter-spacing:.06em;text-transform:uppercase}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pinta .platos li,.pinta .menu-cab h2,.pinta .incluye{animation:none}}

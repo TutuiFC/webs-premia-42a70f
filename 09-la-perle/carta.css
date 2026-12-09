@@ -1,0 +1,119 @@
+/* La Perle · carta. Mismo mundo que la portada (perle.css): revoque ocre, rótulos negros con letras de oro,
+   reglas negras de 2px. La lista de la carta es la de una pizarra de mostrador: nombre, línea de puntos y precio. */
+
+.carta-cabeza{padding:64px 0 0}
+.carta-cabeza-in{display:grid;grid-template-columns:repeat(12,1fr);gap:24px var(--g);align-items:end}
+.carta-cabeza-in>div:first-child{grid-column:1/8}
+.carta-cabeza .entrada{margin-top:22px}
+.carta-resumen{grid-column:8/13;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.cartel-abierto [data-campo="estado"]{color:var(--revoque);font-size:14.5px;font-weight:600;text-align:center}
+.carta-rango{font-size:16px;color:var(--suave)}
+.carta-rango b{display:block;font:700 40px/1 "Rokkitt",serif;color:var(--negro);margin-bottom:4px}
+/* Índice de categorías: fijo bajo la franja, se desliza en horizontal y marca dónde estás */
+.carta-indice{position:sticky;top:var(--alto-cab);z-index:20;margin-top:48px;background:var(--revoque);border-top:2px solid var(--negro);border-bottom:2px solid var(--negro)}
+.carta-indice-in{display:flex;gap:0 28px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--borde)}
+.carta-indice-in::-webkit-scrollbar{display:none}
+.carta-indice a{flex:none;font:700 16px/1 "Rokkitt",serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:16px 0 13px;border-bottom:3px solid transparent;scroll-snap-align:start;transition:border-color .2s}
+.carta-indice a:hover{border-bottom-color:rgba(23,19,15,.4)}
+.carta-indice a[aria-current="true"]{border-bottom-color:var(--negro)}
+html:has(body.pg-carta){scroll-padding-top:calc(var(--alto-cab) + 64px)}
+
+.carta-aviso{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.carta-aviso p{background:var(--piedra-claro);padding:16px 20px;font-size:16px}
+.carta-aviso b{font:700 15px/1 "Rokkitt",serif;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+
+.carta-cargando{padding:80px var(--borde);font-size:18px}
+.categoria{padding:72px 0 8px}
+.categoria-in{display:grid;grid-template-columns:repeat(12,1fr);gap:24px var(--g);align-items:start}
+.cat-cab{grid-column:1/5;position:sticky;top:96px}
+.cat-desc{margin-top:16px;max-width:30ch;color:var(--suave);font-size:17px}
+.platos{grid-column:5/13;border-top:2px solid var(--negro)}
+.categoria.par .cat-cab{grid-column:9/13;grid-row:1;text-align:right}
+.categoria.par .cat-desc{margin-left:auto}
+.categoria.par .platos{grid-column:1/9;grid-row:1}
+
+.plato{position:relative;display:grid;grid-template-columns:1fr;gap:18px;padding:20px 0;border-bottom:2px solid var(--negro)}
+.plato.con-foto{grid-template-columns:88px 1fr}
+.plato-foto{width:88px;height:88px;object-fit:cover;display:block}
+.plato-texto{min-width:0}
+.plato-cab{display:flex;align-items:baseline;gap:12px}
+.plato-nombre{flex:0 1 auto;min-width:0;overflow-wrap:break-word}
+.plato-linea{flex:1 1 14px}
+.plato-precio{flex:none}
+.plato-nombre{font:700 21px/1.2 "Rokkitt",serif;letter-spacing:.05em;text-transform:uppercase;color:var(--negro)}
+.plato-linea{min-width:14px;border-bottom:2px dotted rgba(23,19,15,.55);transform:translateY(-4px)}
+.plato-precio{font:700 22px/1 "Rokkitt",serif;white-space:nowrap;color:var(--negro);font-variant-numeric:tabular-nums}
+.plato-precio.pendiente{font:600 15px/1 "Hanken Grotesk",sans-serif;color:var(--suave)}
+.plato-desc{margin-top:6px;font-size:16.5px;color:var(--texto);max-width:58ch}
+.plato-var{margin-top:6px;font-size:16px;font-weight:600}
+.plato-temp{margin-top:4px;font-size:14.5px;color:var(--persiana);font-weight:700}
+.plato-alerg{margin-top:6px;font-size:14.5px;color:#8c2a1f;font-weight:600}
+.plato-sello{position:absolute;top:22px;right:0;transform:translateY(-120%);background:var(--negro);color:var(--oro);font:700 12px/1 "Rokkitt",serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px 5px}
+.plato.destacado .plato-cab{margin-top:6px}
+
+.carta-voces{padding:96px 0 24px}
+.carta-voces-in{display:grid;grid-template-columns:repeat(12,1fr);gap:24px var(--g);align-items:start;position:relative;padding-top:72px}
+.carta-voces-in::before{content:"";position:absolute;top:0;left:var(--borde);right:var(--borde);border-top:2px solid var(--negro)}
+.carta-voces-in>div:first-child{grid-column:1/5}
+.carta-voces .nota-google{margin-top:24px}
+.carta-frases{grid-column:5/13;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.carta-frases blockquote{margin:0}
+.carta-frases blockquote p{font:600 22px/1.3 "Rokkitt",serif;color:var(--negro)}
+.frase-fuente{margin-top:10px;font-size:14px;color:var(--suave)}
+
+.carta-info{padding:72px 0 120px}
+.carta-info-in{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:start}
+.carta-info .placa{grid-column:1/8}
+.carta-info .horas{margin-top:28px}
+.carta-servicios{grid-column:8/13;padding-top:24px}
+.carta-servicios h3{font:700 18px/1 "Rokkitt",serif;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 10px}
+.carta-servicios h3:first-child{margin-top:0}
+.lista-marcas li{position:relative;padding:5px 0 5px 20px;font-size:17px}
+.lista-marcas li::before{content:"";position:absolute;left:0;top:.85em;width:9px;height:9px;background:var(--persiana)}
+.carta-servicios .direccion{margin-top:28px}
+
+.franja-nav a[aria-current="page"]{border-bottom-color:var(--oro)}
+
+@media (max-width:900px){
+  .pg-carta .franja-nav{display:none}
+  html:has(body.pg-carta){scroll-padding-top:calc(var(--alto-cab) + 60px)}
+  .carta-cabeza{padding-top:36px}
+  .carta-cabeza-in>div:first-child,.carta-resumen{grid-column:1/-1}
+  .carta-aviso{grid-template-columns:1fr}
+  .cat-cab,.categoria.par .cat-cab{grid-column:1/-1;grid-row:auto;position:static;text-align:left}
+  .categoria.par .cat-desc{margin-left:0}
+  .platos,.categoria.par .platos{grid-column:1/-1;grid-row:auto}
+  .carta-voces-in>div:first-child,.carta-frases{grid-column:1/-1}
+  .carta-frases{grid-template-columns:1fr}
+  .carta-info .placa,.carta-servicios{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .plato.con-foto{grid-template-columns:68px 1fr;gap:14px}
+  .plato-foto{width:68px;height:68px}
+  .plato-nombre{font-size:18px}
+  .plato-precio{font-size:19px}
+  .plato-sello{transform:translateY(-135%)}
+  .plato-desc{font-size:16px}
+  .carta-cabeza{padding-top:24px}
+  .carta-cabeza .entrada{margin-top:14px;font-size:17px}
+  .carta-resumen{flex-direction:row;align-items:center;gap:16px}
+  .carta-resumen .cartel-abierto{width:auto;flex:0 0 auto;padding:14px 18px 10px;border-radius:50% 50% 0 0 / 14px 14px 0 0}
+  .carta-resumen .cartel-palabra{font-size:22px;letter-spacing:.16em}
+  .cartel-abierto [data-campo="estado"]{font-size:12.5px;max-width:15ch}
+  .carta-rango{font-size:13.5px;line-height:1.35}
+  .carta-rango b{font-size:30px}
+  .carta-indice{margin-top:28px}
+  .carta-indice-in{gap:0 20px}
+  .carta-indice a{font-size:14px;padding:14px 0 11px}
+  .carta-aviso{margin-top:18px;gap:8px}
+  .carta-aviso p{padding:11px 14px;font-size:14.5px;line-height:1.45}
+  .categoria{padding-top:48px}
+  .carta-voces{padding-top:64px}
+  .carta-voces-in{padding-top:52px}
+  .carta-info{padding:56px 0 48px}
+}
+
+@media (max-height:500px) and (orientation:landscape){
+  .carta-indice{top:0}
+  html:has(body.pg-carta){scroll-padding-top:60px}
+}

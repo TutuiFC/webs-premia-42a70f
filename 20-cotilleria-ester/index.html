@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cotillería Ester · Corsetería en Premià de Mar desde 1977</title>
+<meta name="description" content="Cotillería Ester, corsetería de tradición familiar en Premià de Mar desde 1977. Asesoramiento de talla, sujetadores de copa AA a J, baño, lencería y pijamas. PrimaDonna, Marie Jo, Janira, Sardà.">
+<meta name="theme-color" content="#161616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Cotillería Ester: el toldo negro sobre la esquina de granito negro, el disco
+   gris del logo con su aro fino y la «Ǝ» del revés, el «Des de 1977» en letra
+   inglesa y la pegatina redonda de la puerta: «CUP AA–J». */
+:root{
+  --toldo:#161616;
+  --disco:#D8D8D6;      /* gris del logo */
+  --gris-claro:#EFEFED;
+  --blanco:#FFFFFF;
+  --tinta:#1B1B1B;
+  --tinta-suave:#5E5E5C;
+  --rosa:#9C5B5F;       /* rosa antiguo para el detalle */
+  --pegatina:#DCE5E1;   /* la pegatina CUP AA–J */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--toldo) var(--gris-claro)}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:400 18px/1.65 "Mulish",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em}
+::selection{background:var(--toldo);color:#fff}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+h1,h2,h3{font-family:"Questrial",sans-serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:.02em}
+.ingles{font-family:"Pinyon Script",cursive;font-weight:400}
+p{text-wrap:pretty}
+.lead{font-size:20px;max-width:48ch}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font:400 15px/1 "Questrial";letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.boton.negro{background:var(--toldo);border-color:var(--toldo);color:#fff}
+.boton.negro:hover{background:var(--rosa);border-color:var(--rosa)}
+.boton.blanco{background:#fff;border-color:#fff;color:var(--toldo)}
+.boton.blanco:hover{background:transparent;color:#fff}
+.boton.linea:hover{background:var(--toldo);color:#fff;border-color:var(--toldo)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--toldo);color:#fff;position:sticky;top:0;z-index:20}
+.cap .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:42px;height:42px;border-radius:50%}
+.marca span{font:400 15px "Questrial";letter-spacing:.3em}
+.espejo{display:inline-block;transform:scaleX(-1);font-style:normal;letter-spacing:0;margin-right:.3em}
+.cap nav{margin-left:auto;display:flex;gap:26px;font:400 14px "Questrial";letter-spacing:.14em;text-transform:uppercase}
+.cap nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.cap nav a:hover{border-color:#fff}
+.cap .boton{padding:10px 16px;font-size:13px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid #fff;color:#fff;padding:9px 14px;font:400 13px "Questrial";letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+@media (max-width:900px){
+  .cap .boton{display:none}.menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--toldo);flex-direction:column;gap:0}
+  .cap nav.abierto{display:flex}.cap nav a{padding:18px 26px;border:0;border-top:1px solid #333}
+}
+
+/* ---------- Portada: el toldo ---------- */
+.toldo{background:var(--toldo);color:#fff;padding:56px 0 0;overflow-x:clip}
+.toldo .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+.disco{width:clamp(150px,18vw,230px);border-radius:50%}
+.toldo .nombre{font:400 clamp(16px,1.6vw,20px) "Questrial";letter-spacing:.42em;color:#BDBDBA;margin:0 0 14px}
+.toldo h1{font-size:clamp(38px,5.4vw,74px);line-height:1.04}
+.toldo .desde{display:block;font-size:clamp(30px,3.4vw,46px);color:#CFCFCC;margin-top:8px;line-height:1.1}
+.franja{margin-top:56px;background:var(--gris-claro);color:var(--tinta)}
+.franja .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
+.franja .texto>p{font-size:20px;line-height:1.55;max-width:40ch;margin:0 0 28px}
+.franja .texto>p.estado{display:flex;margin:22px 0 0;font-size:15px;font-weight:600;max-width:none}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.escaparate{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.escaparate img{width:100%;object-fit:cover}
+.escaparate .toldo-foto{grid-column:1/-1;aspect-ratio:1000/415}
+.escaparate .baja{aspect-ratio:4/3}
+.pegatina{position:absolute;left:-30px;top:-46px;z-index:2;width:118px;height:118px;border-radius:50%;background:var(--pegatina);color:var(--tinta);display:grid;place-content:center;text-align:center;font-family:"Mulish";line-height:1;border:0}
+.pegatina b{font-weight:800;font-size:20px;letter-spacing:0}
+.pegatina span{font-weight:800;font-size:28px;margin-top:4px;border-bottom:1px solid var(--tinta);padding-bottom:6px}
+@media (max-width:860px){
+  .toldo .wrap{grid-template-columns:1fr;gap:24px;justify-items:start}
+  .franja .wrap{grid-template-columns:1fr;gap:56px}
+  .pegatina{left:auto;right:-6px;top:-40px;width:100px;height:100px}
+  .pegatina span{font-size:24px}
+}
+
+/* ---------- 1977 ---------- */
+.historia{padding:104px 0}
+.historia .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.cifra{font:400 clamp(90px,14vw,190px)/.9 "Questrial";letter-spacing:-.02em;color:var(--toldo);margin:0}
+.cifra small{display:block;font:400 clamp(30px,3.2vw,44px) "Pinyon Script";color:var(--rosa);letter-spacing:0;margin-bottom:6px}
+.historia p{max-width:50ch}
+.historia .marca-agua{font-size:20px}
+@media (max-width:860px){.historia .wrap{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- Asesoramiento ---------- */
+.prueba{background:var(--toldo);color:#fff;padding:104px 0}
+.prueba .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.prueba .lead{color:#D9D9D6}
+.pasos{list-style:none;margin:32px 0 0;padding:0}
+.pasos li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-top:1px solid #3A3A38}
+.pasos .n{width:48px;height:48px;border:1px solid #8E8E8B;border-radius:50%;display:grid;place-items:center;font:400 20px "Questrial"}
+.pasos h3{font-size:21px;margin-bottom:4px}
+.pasos p{margin:0;color:#CFCFCC;font-size:17px}
+form.cita{background:#fff;color:var(--tinta);padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cita h3{grid-column:1/-1;font-size:30px}
+.cita .sub{grid-column:1/-1;margin:-6px 0 2px;color:var(--tinta-suave);font-size:16px}
+.cita label{display:grid;gap:7px;font:400 13px "Questrial";letter-spacing:.14em;text-transform:uppercase}
+.cita .ancho{grid-column:1/-1}
+.cita input,.cita select,.cita textarea{font:400 17px "Mulish";color:var(--tinta);background:var(--gris-claro);border:0;border-bottom:2px solid #BDBDBA;border-radius:0;padding:11px 12px;width:100%;caret-color:var(--rosa);transition:border-color .25s var(--ease)}
+.cita input:focus,.cita select:focus,.cita textarea:focus{outline:none;border-bottom-color:var(--toldo)}
+.cita input:user-invalid,.cita select:user-invalid{border-bottom-color:var(--rosa)}
+.cita textarea{min-height:80px;resize:vertical}
+.cita ::placeholder{color:#6E6E6B}
+.cita .boton{justify-self:start}
+.resumen-pedido{grid-column:1/-1;border-radius:0;border:1px solid var(--tinta)}
+.llamar-pedido{border-radius:0;background:var(--toldo)}
+@media (max-width:900px){.prueba .wrap{grid-template-columns:1fr;gap:48px}}
+@media (max-width:520px){form.cita{grid-template-columns:1fr}}
+
+/* ---------- La tienda ---------- */
+.tienda{padding:104px 0}
+.tienda .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.tienda .cab p{margin:0;max-width:44ch;color:var(--tinta-suave)}
+.secciones{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 18px}
+.seccion{margin:0;grid-column:span 2}
+.seccion:nth-child(1){grid-column:span 3}.seccion:nth-child(2){grid-column:span 3}
+.seccion img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.seccion:nth-child(-n+2) img{aspect-ratio:16/11}
+.seccion h3{font-size:24px;margin:16px 0 4px}
+.seccion.texto{background:var(--toldo);color:#fff;padding:28px 26px;display:flex;flex-direction:column;justify-content:flex-end}
+.seccion.texto p{color:#D3D3D0}
+.seccion.texto .catala{font:400 22px/1.35 "Questrial";color:#fff;margin-bottom:auto}
+.seccion p{margin:0;color:var(--tinta-suave);font-size:16px}
+@media (max-width:860px){.secciones{grid-template-columns:repeat(2,minmax(0,1fr))}.seccion h3{font-size:20px;hyphens:auto}.seccion,.seccion:nth-child(n){grid-column:span 1}.seccion:nth-child(1){grid-column:1/-1}.seccion:nth-child(-n+2) img{aspect-ratio:4/5}.seccion:nth-child(1) img{aspect-ratio:16/11}}
+
+/* ---------- Marcas ---------- */
+.marcas{background:var(--gris-claro);padding:88px 0}
+.marcas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.marcas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinta)}
+.marcas li{padding:22px 0 20px;border-bottom:1px solid #CFCFCC}
+.marcas li:nth-child(odd){padding-right:20px}
+.marcas li b{display:block;font:400 clamp(24px,2.4vw,32px)/1.1 "Questrial";font-weight:400}
+.marcas li span{display:block;line-height:1.4;font-size:15px;color:var(--tinta-suave)}
+.marcas .nota{margin:20px 0 0;font-size:15px;color:var(--tinta-suave)}
+@media (max-width:860px){.marcas .wrap{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{padding:104px 0 96px}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.opiniones .grande{margin:0;font:400 clamp(28px,3.2vw,42px)/1.25 "Questrial"}
+.opiniones .grande span{display:block;margin-top:14px;font:600 14px "Mulish";letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-suave)}
+.opiniones ul{list-style:none;margin:0;padding:0}
+.opiniones li{padding:16px 0 16px 28px;border-top:1px solid #DADAD7;position:relative}
+.opiniones li::before{content:"";position:absolute;left:0;top:26px;width:10px;height:10px;border-radius:50%;background:var(--rosa)}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Visita ---------- */
+.visita{background:var(--toldo);color:#fff;padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.horari{width:100%;border-collapse:collapse;margin:26px 0;font-size:19px;font-variant-numeric:tabular-nums}
+.horari td{padding:14px 0;border-bottom:1px solid #3A3A38}
+.horari td+td{text-align:right}
+.horari tr.hoy td{font-weight:700}
+.turno{white-space:nowrap;display:inline-block;margin-left:12px}
+.visita .estado{display:flex;margin:0 0 18px}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:26px}
+.visita .boton.linea{color:#fff}
+.visita .boton.linea:hover{background:#fff;color:var(--toldo);border-color:#fff}
+.visita .esquina{width:100%;aspect-ratio:1;object-fit:cover}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.horari td+td .turno{display:block}}
+
+footer{background:#0D0D0D;color:#A9A9A6;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+footer .ingles{font-size:26px;color:#fff}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6}
+[data-abierto].esta-abierto::before{box-shadow:none}
+</style>
+</head>
+<body data-horario='{"1":[["9:00","13:00"],["16:30","20:00"]],"2":[["9:00","13:00"],["16:30","20:00"]],"3":[["9:00","13:00"],["16:30","20:00"]],"4":[["9:00","13:00"],["16:30","20:00"]],"5":[["9:00","13:00"],["16:30","20:00"]],"6":[["9:00","14:30"]]}'>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo.jpg" alt="" width="42" height="42"><span aria-label="Ester">EST<i class="espejo">E</i>R</span></a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#prueba">Asesoramiento</a><a href="#tienda">La tienda</a><a href="#marcas">Marcas</a><a href="#visita">Horario</a>
+    </nav>
+    <a class="boton blanco" href="#cita">Pedir cita</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="toldo" aria-labelledby="titulo">
+  <div class="wrap">
+    <img class="disco" src="img/logo.jpg" alt="Logotipo de Ester Cotillería, des de 1977" width="958" height="958">
+    <div>
+      <h1 id="titulo">El sujetador que te va bien existe</h1>
+    </div>
+  </div>
+  <div class="franja">
+    <div class="wrap">
+      <div class="texto">
+        <p>Corsetería de tradición familiar en el centro de Premià. Te escuchamos, te tomamos medidas y buscamos contigo la talla y la forma que necesitas, sea cual sea tu cuerpo.</p>
+        <div class="acciones">
+          <a class="boton negro" href="#cita">Pedir cita de prueba</a>
+          <a class="boton linea" href="#tienda">Ver la tienda</a>
+        </div>
+        <p class="estado" data-abierto>Carrer de l'Eixample, 76A</p>
+      </div>
+      <div class="escaparate" data-galeria>
+        <span class="pegatina" aria-label="Copas de la AA a la J"><b>CUP</b><span>AA–J</span></span>
+        <img class="toldo-foto" src="img/toldo.jpg" alt="El toldo negro de la esquina con el logo de Ester y la lona «COTI ƎRIA» sobre el granito negro" fetchpriority="high">
+        <img class="baja" src="img/interior.jpg" alt="El interior de la tienda, largo, con sujetadores colgados por modelos y tallas">
+        <img class="baja" src="img/pared-sujetadores.jpg" alt="Pared larga de sujetadores en tonos claros a un lado del pasillo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="historia" aria-labelledby="t-historia">
+  <div class="wrap">
+    <p class="cifra" aria-hidden="true">1977</p>
+    <div>
+      <h2 id="t-historia">Casi cincuenta años en Premià</h2>
+      <p class="lead">En sus reseñas se repite que es una tienda de confianza de toda la vida, de las que ya conocían sus madres. En 2027 se cumplen cincuenta años.</p>
+      <p>El oficio es el mismo: saber de tallas y de formas, y tener paciencia para probar hasta dar con la que es tuya.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prueba" id="prueba" aria-labelledby="t-prueba">
+  <div class="wrap">
+    <div>
+      <h2 id="t-prueba">Una prueba sin prisas</h2>
+      <p class="lead">Lo que hace distinta a una corsetería es el asesoramiento. Así lo hacemos:</p>
+      <ol class="pasos">
+        <li><span class="n">1</span><div><h3>Te escuchamos</h3><p>Qué usas ahora, qué te molesta y qué buscas.</p></div></li>
+        <li><span class="n">2</span><div><h3>Te tomamos medidas</h3><p>Contorno y copa, con discreción, en el probador.</p></div></li>
+        <li><span class="n">3</span><div><h3>Te probamos varias opciones</h3><p>Distintas marcas y formas, de la copa AA a la J, hasta dar con la tuya.</p></div></li>
+      </ol>
+    </div>
+    <form class="cita" id="cita" data-tel="+34937524419" data-resumen="Tu cita está preparada. Llámanos y dínosla:">
+      <h3>Cita de asesoramiento</h3>
+      <p class="sub">Puedes venir cuando quieras; con cita te atendemos con toda la calma. Prepara los datos y llámanos.</p>
+      <label>Día
+        <input type="date" name="dia" data-etiqueta="Día" required>
+      </label>
+      <label>Franja
+        <select name="franja" data-etiqueta="Franja" required>
+          <option value="">Elige…</option><option>Mañana</option><option>Tarde</option><option>Sábado por la mañana</option>
+        </select>
+      </label>
+      <label>Busco
+        <select name="busco" data-etiqueta="Busco">
+          <option>Sujetador</option><option>Baño</option><option>Lencería o corsetería</option><option>Pijama o bata</option><option>Asesoramiento general</option>
+        </select>
+      </label>
+      <label>Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="name" required>
+      </label>
+      <label class="ancho">Algo más (opcional)
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Talla que usas ahora, si es tras una operación, para una ocasión…"></textarea>
+      </label>
+      <button class="boton negro" type="submit">Preparar mi cita</button>
+    </form>
+  </div>
+</section>
+
+<section class="tienda" id="tienda" aria-labelledby="t-tienda">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-tienda">En la tienda</h2>
+      <p>Una tienda larga, con todo ordenado por modelo y talla. Pulsa una foto para verla grande.</p>
+    </div>
+    <div class="secciones" data-galeria>
+      <figure class="seccion"><img src="img/sujetadores.jpg" alt="Sujetadores colgados en perchas, ordenados por modelo y talla" loading="lazy"><h3>Sujetadores</h3><p>De la copa AA a la J, en muchos contornos.</p></figure>
+      <figure class="seccion"><img src="img/bano.jpg" alt="Perchas con bikinis y bañadores de muchos colores" loading="lazy"><h3>Baño</h3><p>Bikinis y bañadores para todas las tallas.</p></figure>
+      <figure class="seccion"><img src="img/corseteria-maniquies.jpg" alt="Maniquíes con sujetadores de sujeción y prendas moldeadoras en tonos piel y negro" loading="lazy"><h3>Corsetería</h3><p>Moldeadoras, bodies y conjuntos.</p></figure>
+      <figure class="seccion"><img src="img/batas.jpg" alt="Batas y pijamas en lilas y rosas colgados" loading="lazy"><h3>Pijamas y batas</h3><p>Para estar en casa.</p></figure>
+      <div class="seccion texto"><p class="catala" lang="ca">llenceria · bany · complements · compostures a mida</p><h3>Arreglos a medida</h3><p>Así lo resume el cartel de la tienda: además de vender, hacen arreglos de las prendas a tu medida.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="marcas" id="marcas" aria-labelledby="t-marcas">
+  <div class="wrap">
+    <div>
+      <h2 id="t-marcas">Marcas</h2>
+      <p class="nota">Marcas vistas en el escaparate y la tienda. Ester también figura como punto de venta de Sardà en su web.</p>
+    </div>
+    <ul>
+      <li><b>PrimaDonna</b><span>Sujetadores de copa grande</span></li>
+      <li><b>PrimaDonna Twist</b><span>Lencería</span></li>
+      <li><b>Marie Jo</b><span>Lencería y baño</span></li>
+      <li><b>Sardà</b><span>Lencería y baño</span></li>
+      <li><b>Janira</b><span>Lencería</span></li>
+      <li><b>Maryan Mehlhorn</b><span>Baño</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <p class="grande" id="t-opiniones">Lo que más repiten sus clientas: que aquí te encuentran el sujetador que necesitas.<span>4,7 sobre 5 en Google · 67 reseñas</span></p>
+    <ul>
+      <li>Asesoramiento experto en tallas y formas.</li>
+      <li>Una tienda de confianza, de tradición familiar.</li>
+      <li>Mujeres de todas las tallas se sienten cómodas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+    <div>
+      <h2 id="t-visita">Horario</h2>
+      <table class="horari">
+        <tr data-dia="1,2,3,4,5"><td>Lunes a viernes</td><td><span class="turno">9:00 – 13:00</span> <span class="turno">16:30 – 20:00</span></td></tr>
+        <tr data-dia="6"><td>Sábado</td><td>9:00 – 14:30</td></tr>
+        <tr data-dia="0"><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <p class="estado" data-abierto></p>
+      <address>Carrer de l'Eixample, 76A · 08330 Premià de Mar<br>Tel. <a href="tel:+34937524419">937 52 44 19</a> · <a href="https://www.instagram.com/cotilleria_ester/">@cotilleria_ester</a></address>
+      <div class="acciones">
+        <a class="boton blanco" href="https://www.google.com/maps/search/?api=1&query=Cotilleria+Ester+Carrer+de+l%27Eixample+76+Premi%C3%A0+de+Mar">Cómo llegar</a>
+        <a class="boton linea" href="tel:+34937524419">Llamar</a>
+      </div>
+    </div>
+    <img class="esquina" src="img/esquina-sin-carteles.jpg" alt="La esquina de la tienda: toldo negro, puerta de cristal y escaparate sobre granito negro" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="ingles">Des de 1977</span>
+    <span>Cotillería Ester · Carrer de l'Eixample, 76A · Premià de Mar</span>
+    <span>Propuesta de web: contenidos pendientes de confirmar con la tienda.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var d=document.querySelector('input[name="dia"]'),h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

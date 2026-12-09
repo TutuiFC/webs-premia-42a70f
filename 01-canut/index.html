@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Canut · Menú de la semana · Premià de Mar</title>
+<meta name="description" content="Canut, casa de comidas en Premià de Mar. El menú de la semana, en catalán, castellano e inglés, y reserva por WhatsApp.">
+<meta name="theme-color" content="#17181a">
+<link rel="preload" href="fonts/SofiaSansCondensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="canut.css">
+</head>
+<body>
+<a class="salta" href="#menu">Saltar al menú</a>
+
+<header class="regleta">
+  <div class="paret-in regleta-in">
+    <a class="regleta-logo" href="#menu"><img src="img/logo-canut.png" alt="Canut · El millor menú · Premià de Mar" width="1040" height="900"></a>
+    <nav class="regleta-nav ll" aria-label="Secciones">
+      <a href="#menu" data-t="nav.menu">Menú</a>
+      <a href="#casa" data-t="nav.casa">La casa</a>
+      <a href="#reserva" data-t="nav.reserva">Reserva</a>
+      <a href="#info" data-t="nav.horari">Horario</a>
+    </nav>
+    <div class="idiomes ll" role="group" aria-label="Idioma" data-t-attr="aria-label:nav.idioma">
+      <button type="button" data-lang="ca" aria-pressed="false" aria-label="Català" lang="ca"><span data-lletra>CA</span></button>
+      <button type="button" data-lang="es" aria-pressed="true" aria-label="Castellano" lang="es"><span data-lletra>ES</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English" lang="en"><span data-lletra>EN</span></button>
+    </div>
+    <a class="regleta-tel" href="tel:+34604926873">604 92 68 73</a>
+  </div>
+</header>
+
+<main>
+  <!-- El tablero del menú -->
+  <section class="paret paret-menu" id="menu" aria-labelledby="menu-titol">
+    <div class="paret-in escena">
+      <div class="marc">
+        <div class="feltre ll tauler-menu">
+          <div class="tm-cap">
+            <img class="tm-logo" src="img/logo-canut.png" alt="Canut · El millor menú · Premià de Mar" width="1040" height="900">
+            <h1 id="menu-titol" class="tm-titol" data-t="menu.titol">Menú de la semana</h1>
+            <p class="tm-dates" data-setmana="dates">Del 11 al 15 de noviembre</p>
+            <p class="tm-preu vermell" data-setmana="preu">16,90 €</p>
+            <p class="tm-inclou" data-t="menu.inclou">Pan, bebida y postre o café</p>
+          </div>
+          <div class="tm-plats">
+            <h2 class="curs" data-t="menu.primers">Primeros</h2>
+            <ul class="plats" data-curs="primers"></ul>
+            <h2 class="curs" data-t="menu.segons">Segundos</h2>
+            <ul class="plats" data-curs="segons"></ul>
+            <h2 class="curs" data-t="menu.postres">Postres</h2>
+            <ul class="plats" data-curs="postres"></ul>
+            <p class="tm-peu" data-t="menu.hora">Miércoles a domingo · desde las 12:30</p>
+            <p class="tm-peu" data-t="menu.iva">IVA incluido · envase para llevar +0,50 €</p>
+            <noscript><p>Llámanos al 604 92 68 73 y te cantamos el menú.</p></noscript>
+          </div>
+          <p class="tm-estat" data-estat aria-live="polite"></p>
+        </div>
+      </div>
+
+      <aside class="etiqueta" aria-labelledby="tag-titol">
+        <div class="bossa verda">
+          <div class="bossa-logo" role="img" aria-label="Canut"></div>
+          <h2 id="tag-titol" data-t="tag.titol">Reserva mesa</h2>
+          <a class="porta" data-wa-link href="https://wa.me/34604926873" target="_blank" rel="noopener" data-t="tag.wa">Reservar por WhatsApp</a>
+          <p class="bossa-tel"><span data-t="tag.tel">o llama al</span> <a href="tel:+34604926873">604 92 68 73</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- El aparador: fotos como azulejos -->
+  <section class="paret" id="plats" aria-labelledby="plats-titol">
+    <div class="paret-in">
+      <div class="regle feltre ll"><h2 id="plats-titol" data-t="plats.titol">Lo que sale de la cocina</h2></div>
+      <p class="nota-paret" data-t="plats.nota">Platos que han salido en el menú, fotografiados por los clientes.</p>
+      <ul class="aparador">
+        <li><img src="img/p/165.jpg" alt="Boquerones en vinagre con perejil en una bandeja negra" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.165">Boquerones en vinagre</span></li>
+        <li><img src="img/p/173.jpg" alt="Ensaladilla rusa con boquerón, piparras y regañás" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.173">Ensaladilla rusa</span></li>
+        <li><img src="img/p/060.jpg" alt="Pulpo a la brasa con patatas sobre crema verde" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.060">Pulpo con patata</span></li>
+        <li><img src="img/p/028.jpg" alt="Croqueta grande con alioli sobre salsa de tomate" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.028">Croqueta con tomate</span></li>
+        <li><img src="img/p/024.jpg" alt="Ajoblanco con higos y aceite en plato verde" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.024">Ajoblanco con higos</span></li>
+        <li><img src="img/p/041.jpg" alt="Atún marcado en láminas con salsa y brotes" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.041">Tataki de atún</span></li>
+        <li><img src="img/p/072.jpg" alt="Pescado azul a la brasa con salsa verde sobre crema" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.072">Pescado azul con salsa verde</span></li>
+        <li><img src="img/p/035.jpg" alt="Plátano caramelizado con nata y crujiente" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.035">Plátano caramelizado</span></li>
+        <li><img src="img/p/176.jpg" alt="Garbanzos guisados en plato hondo verde" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.176">Garbanzos guisados</span></li>
+        <li><img src="img/p/168.jpg" alt="Crema catalana quemada en cazuelita de barro" loading="lazy" width="760" height="760"><span class="rotul feltre ll" data-t="p.168">Crema catalana</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- La casa -->
+  <section class="paret" id="casa" aria-labelledby="casa-titol">
+    <div class="paret-in casa">
+      <figure class="foto-penjada casa-foto">
+        <img src="img/1.jpg" alt="La sala de Canut: paredes blancas, barra de chapa con plantas colgando y mesas de roble" loading="lazy" width="1200" height="1600">
+      </figure>
+      <div class="bossa bossa-ampla negra casa-text">
+        <h2 id="casa-titol" data-t="casa.titol">Una casa de comidas en la calle Sant Miquel</h2>
+        <p data-t="casa.text1">En la cocina, Agustín. En la sala, Alan. Cada semana el menú cambia con lo que trae el mercado: platos de siempre y alguna sorpresa.</p>
+        <p data-t="casa.text2">Mediodías de miércoles a domingo. Noches de jueves a sábado, con carta de noche.</p>
+      </div>
+      <div class="rajoles" data-galeria>
+        <img src="img/p/102.jpg" alt="La pizarra de la puerta con el menú de la semana: «Aquí es menja bé · Cuina casolana · Bon ambient»" loading="lazy" width="760" height="760">
+        <img src="img/p/059.jpg" alt="La barra de chapa con plantas colgando" loading="lazy" width="760" height="760">
+        <img src="img/p/098.jpg" alt="El trozo de pared de ladrillo visto del comedor" loading="lazy" width="760" height="760">
+      </div>
+    </div>
+  </section>
+
+  <!-- Opiniones, montadas en un tablero alargado -->
+  <section class="paret" aria-labelledby="op-titol">
+    <div class="paret-in">
+      <div class="marc">
+        <div class="feltre ll opinions">
+          <h2 id="op-titol" data-t="op.titol">4,9 de 5 en Google · 322 opiniones</h2>
+          <p class="op" lang="es" data-lletra>Los mejores boquerones en vinagre y ensaladilla rusa de la zona</p>
+          <p class="op" lang="es" data-lletra>Se nota que hay un gran cocinero detrás</p>
+          <p class="op" lang="en" data-lletra>The whole set menu that day was amazing</p>
+          <p class="op-font" data-t="op.font">Opiniones de Google, resumidas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserva: la bolsa del pan -->
+  <section class="paret" id="reserva" aria-labelledby="res-titol">
+    <div class="paret-in reserva">
+      <form class="bossa bossa-ampla verda" data-wa="34604926873" data-intro="Hola Canut, quiero reservar:" data-t-attr="data-intro:f.intro">
+        <div class="bossa-logo" role="img" aria-label="Canut"></div>
+        <h2 id="res-titol" data-t="res.titol">Reserva por WhatsApp</h2>
+        <p data-t="res.text">Rellénalo y se abrirá WhatsApp con el mensaje ya escrito. Te la confirmamos nosotros.</p>
+        <div class="camps">
+          <label class="camp ample"><span data-t="f.nom">Nombre</span><input name="n" required autocomplete="name" data-etiqueta="Nombre" data-t-attr="data-etiqueta:f.nom"></label>
+          <label class="camp"><span data-t="f.persones">Personas</span><input name="p" type="number" min="1" max="20" inputmode="numeric" required data-etiqueta="Personas" data-t-attr="data-etiqueta:f.persones"></label>
+          <label class="camp"><span data-t="f.dia">Día</span><input name="d" type="date" required data-etiqueta="Día" data-t-attr="data-etiqueta:f.dia"></label>
+          <label class="camp"><span data-t="f.servei">Servicio</span>
+            <select name="s" required data-etiqueta="Servicio" data-t-attr="data-etiqueta:f.servei">
+              <option value="" data-t="f.tria">Elige</option>
+              <option data-t="f.migdia">Mediodía (menú)</option>
+              <option data-t="f.nit">Noche (jueves a sábado)</option>
+            </select></label>
+          <label class="camp"><span data-t="f.hora">Hora aproximada</span><input name="h" type="time" required data-etiqueta="Hora" data-t-attr="data-etiqueta:f.hora"></label>
+          <label class="camp ample"><span data-t="f.coment">Alergias o comentarios</span><textarea name="x" rows="2" data-etiqueta="Comentarios" data-t-attr="data-etiqueta:f.coment"></textarea></label>
+        </div>
+        <button class="porta" type="submit" data-t="f.enviar">Enviar por WhatsApp</button>
+        <p class="bossa-tel" data-t="res.grups">Grupos de más de 8 personas: llama al 604 92 68 73.</p>
+      </form>
+      <figure class="foto-penjada reserva-foto">
+        <img src="img/p/036v.jpg" alt="La fachada de Canut en la calle Sant Miquel, con el rótulo pintado sobre la puerta" loading="lazy" width="900" height="1200">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Horario y dónde estamos -->
+  <section class="paret" id="info" aria-labelledby="info-titol">
+    <div class="paret-in info">
+      <div class="marc">
+        <div class="feltre ll horari">
+          <h2 id="info-titol" data-t="info.horari">Horario</h2>
+          <dl>
+            <div class="tancat" data-dia="1"><dt data-t="d.1">Lunes</dt><dd data-t="tancat">Cerrado</dd></div>
+            <div class="tancat" data-dia="2"><dt data-t="d.2">Martes</dt><dd data-t="tancat">Cerrado</dd></div>
+            <div data-dia="3"><dt data-t="d.3">Miércoles</dt><dd>12:30–16:00</dd></div>
+            <div data-dia="4"><dt data-t="d.4">Jueves</dt><dd>12:30–16:00 · 20:00–22:30</dd></div>
+            <div data-dia="5"><dt data-t="d.5">Viernes</dt><dd>12:30–16:00 · 20:00–22:30</dd></div>
+            <div data-dia="6"><dt data-t="d.6">Sábado</dt><dd>12:00–16:00 · 20:00–22:30</dd></div>
+            <div data-dia="0"><dt data-t="d.0">Domingo</dt><dd>12:00–16:00</dd></div>
+          </dl>
+          <p class="horari-estat" data-estat></p>
+        </div>
+      </div>
+      <div class="on">
+        <h2 data-t="info.on">Dónde estamos</h2>
+        <p class="adreca">Carrer de Sant Miquel, 2<br>08330 Premià de Mar</p>
+        <div class="accions">
+          <a class="porta" href="tel:+34604926873"><span data-t="info.trucar">Llamar</span> · 604 92 68 73</a>
+          <a class="porta porta-buida" data-wa-link href="https://wa.me/34604926873" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="porta porta-buida" href="https://www.google.com/maps/search/?api=1&amp;query=Canut+Carrer+de+Sant+Miquel+2+Premi%C3%A0+de+Mar" target="_blank" rel="noopener" data-t="info.com">Cómo llegar</a>
+        </div>
+        <iframe class="mapa" title="Mapa: Canut en Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Canut+Carrer+de+Sant+Miquel+2+Premi%C3%A0+de+Mar&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="peu">
+  <div class="feltre ll peu-tira"><p data-lletra>Canut · Carrer de Sant Miquel, 2 · Premià de Mar · 604 92 68 73</p></div>
+  <p class="paret-in peu-nota" data-t="peu.nota">Propuesta de web. El menú es un ejemplo copiado de un menú real de Canut; platos, precios y textos pendientes de confirmar con el restaurante.</p>
+</footer>
+
+<nav class="barra-mobil" aria-label="Contacto rápido">
+  <a href="tel:+34604926873" data-t="mob.trucar">Llamar</a>
+  <a class="wa" data-wa-link href="https://wa.me/34604926873" target="_blank" rel="noopener" data-t="mob.wa">WhatsApp</a>
+</nav>
+
+<script src="setmana.js"></script>
+<script src="tauler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

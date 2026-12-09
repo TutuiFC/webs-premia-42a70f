@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Maissapan · Forn de pa y cafetería en Premià de Mar</title>
+<meta name="description" content="Forn de pa y cafetería en el Carrer del Doctor Fleming de Premià de Mar. Abierto todos los días de 6:30 a 21:30: pan, desayunos, salados, dulces y té con hierbabuena.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yesteryear&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Todo sale de la fachada y de la sala:
+   fachada negra con letras caligráficas blancas, el cartel lateral de
+   «Desayunos.» en letra estrecha, el té con hierbabuena (ámbar y menta),
+   la plata de las teteras y la luz azul de las vitrinas. */
+:root{
+  --negro:#121212;        /* fachada */
+  --negro-2:#1C1C1C;
+  --blanco:#F4F2EE;
+  --gris:#B9B6B0;         /* texto secundario sobre negro */
+  --te:#D9962E;           /* el vaso de té */
+  --menta:#5FA474;        /* hierbabuena */
+  --plata:#C9CBCF;
+  --led:#4655FF;          /* la luz de las vitrinas */
+  --tinta:#1A1A1A;
+  --tinta-suave:#5B5852;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:#444 var(--negro)}
+body{margin:0;background:var(--negro);color:var(--blanco);font:400 18px/1.6 "Barlow",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--te);color:var(--negro)}
+:focus-visible{outline:3px solid var(--te);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;margin:0;line-height:1;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,72px)}
+.guion{font-family:"Yesteryear",cursive;font-weight:400;letter-spacing:0}
+p{text-wrap:pretty}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font:600 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none;border:2px solid currentColor;white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.te{background:var(--te);border-color:var(--te);color:var(--negro)}
+.boton.te:hover{background:var(--blanco);border-color:var(--blanco)}
+.boton.linea:hover{background:var(--blanco);color:var(--negro);border-color:var(--blanco)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--negro);position:sticky;top:0;z-index:20;border-bottom:1px solid #2c2c2c}
+.cap .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.marca{text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.marca .guion{font-size:32px;line-height:1;color:var(--blanco)}
+.marca small{font:600 13px "Barlow Condensed";letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.cap nav{margin-left:auto;display:flex;gap:24px;font:600 17px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase}
+.cap nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.cap nav a:hover{color:var(--te);border-color:var(--te)}
+.cap .boton{padding:9px 16px;font-size:16px}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--blanco);color:var(--blanco);padding:8px 14px;font:600 15px "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+@media (max-width:900px){
+  .cap .boton,.marca small{display:none}.menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--negro);flex-direction:column;gap:0;border-bottom:1px solid #2c2c2c}
+  .cap nav.abierto{display:flex}.cap nav a{padding:16px 24px;border:0;border-top:1px solid #2c2c2c}
+}
+
+/* ---------- Portada: la fachada ---------- */
+.portada{padding:64px 0 0;overflow:hidden}
+.portada .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:end}
+.portada .texto>p.rotulo{font-size:clamp(46px,6.6vw,100px);line-height:1.05;color:var(--blanco);margin:0 0 22px;max-width:none}
+.portada h1{font-size:clamp(34px,4.2vw,58px);text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.portada h1 span{color:var(--te)}
+.portada .texto{padding-bottom:72px}
+.portada .texto>p{font-size:20px;line-height:1.5;color:var(--gris);max-width:44ch;margin:22px 0 30px}
+.portada .texto>p.estado{display:flex;margin:26px 0 0;font-size:16px;color:var(--blanco);max-width:none}
+[data-abierto]::before{border-radius:0}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.escaparate{position:relative;border:10px solid #2a2a2a;border-bottom:0}
+.escaparate img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.escaparate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--led)}
+@media (max-width:860px){
+  .portada .wrap{grid-template-columns:1fr;gap:0}
+  .portada .texto{padding-bottom:48px}
+}
+
+/* ---------- Un día en Maissapan ---------- */
+.dia{background:var(--negro);color:var(--blanco);padding:104px 0 96px;border-top:1px solid #2c2c2c}
+.dia .intro{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.dia .intro p{margin:0;max-width:44ch;color:var(--gris)}
+.reloj{position:relative;margin-top:72px}
+.reloj .linea{position:absolute;left:0;right:0;top:22px;height:4px;background:var(--blanco)}
+.reloj .ahora{position:absolute;top:0;width:2px;height:48px;background:var(--te);transform:translateX(-1px);transition:left .8s var(--ease)}
+.reloj .ahora b{position:absolute;top:-30px;left:0;font:700 15px "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:var(--negro);background:var(--te);padding:3px 8px;white-space:nowrap}
+.reloj ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.reloj li{padding-top:62px;position:relative}
+.reloj li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;background:var(--negro);border:4px solid var(--blanco)}
+.reloj li.te-franja::before{border-color:var(--menta)}
+.reloj li.activa::before{background:var(--te);border-color:var(--te)}
+.reloj li.activa.te-franja::before{background:var(--menta);border-color:var(--menta)}
+.reloj time{font:700 34px/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.reloj h3{font-size:22px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 8px}
+.reloj p{margin:0;font-size:16px;line-height:1.45;color:var(--gris)}
+@media (max-width:860px){
+  .reloj{margin-top:48px}
+  .reloj .linea{left:8px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .reloj .ahora{display:none}
+  .reloj li.activa time::after{content:"Ahora";display:inline-block;vertical-align:middle;margin-left:12px;background:var(--te);color:var(--negro);font:700 14px/1 "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;padding:5px 8px}
+  .reloj ol{grid-template-columns:1fr;gap:28px}
+  .reloj li{padding:0 0 0 48px}
+  .reloj li::before{left:0;top:4px}
+}
+
+/* ---------- Desayunos: el cartel lateral ---------- */
+.desayunos{padding:104px 0}
+.desayunos .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.tablero{background:var(--negro);border:2px solid var(--blanco);padding:34px 34px 30px}
+.tablero .pie{margin:18px 0 0;font-size:15px;color:var(--gris)}
+.tablero .sello{display:block;background:var(--blanco);color:var(--negro);text-align:center;padding:8px 22px 4px;font-size:38px;line-height:1.1;margin:-34px -34px 26px}
+.tablero h2{font-size:clamp(40px,4.4vw,56px);margin-bottom:14px}
+.tablero ul{list-style:none;margin:0;padding:0;font:600 clamp(20px,2vw,24px)/1.35 "Barlow Condensed";letter-spacing:.01em}
+.tablero li{padding:7px 0;border-bottom:1px solid #2f2f2f}
+.tablero li::before{content:"- ";color:var(--blanco)}
+.tablero li.especial{color:var(--te);border-bottom:0}
+.desayunos .foto{position:relative}
+.desayunos .foto img{width:100%;aspect-ratio:1;object-fit:cover}
+.desayunos .foto p{margin:18px 0 0;color:var(--gris);max-width:52ch}
+@media (max-width:860px){.desayunos .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- Té ---------- */
+.te{background:var(--te);color:var(--negro);padding:0;overflow:hidden}
+.te .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+.te .texto{padding:96px 56px 96px 0;display:flex;flex-direction:column;justify-content:center}
+.te h2 .guion{display:block;font-size:.8em;line-height:1.2;color:#2b1a05}
+.te p{font-size:20px;max-width:40ch;color:#2b1a05}
+.te .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-right:calc(50% - 50vw)}
+.te .fotos img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.te .wrap{grid-template-columns:1fr}.te .texto{padding:64px 0 40px}.te .fotos{margin:0 -24px;height:420px}}
+
+/* ---------- Vitrina ---------- */
+.vitrina{padding:104px 0}
+.vitrina .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.vitrina .cab p{margin:0;max-width:46ch;color:var(--gris)}
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}
+.mosaico figure{margin:0;position:relative;overflow:hidden;border-bottom:6px solid var(--led)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaico figure:hover img{transform:scale(1.04)}
+.mosaico figcaption{position:absolute;left:0;bottom:0;background:var(--negro);padding:6px 12px 4px;font:600 17px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase}
+.mosaico .a{grid-column:span 2;grid-row:span 2}
+.mosaico .b{grid-row:span 2}
+.mosaico .c{grid-column:span 2}
+@media (max-width:760px){.mosaico{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.mosaico .b{grid-row:span 1}.mosaico .c{grid-column:span 1}}
+
+/* ---------- Encargos ---------- */
+.encargos{background:var(--blanco);color:var(--tinta);padding:104px 0}
+.encargos .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.encargos .lead{font-size:20px;color:var(--tinta-suave);max-width:44ch}
+.aviso{margin-top:30px;background:var(--negro);color:var(--blanco);padding:22px 24px}
+.aviso .guion{font-size:32px;line-height:1;color:var(--te);display:block;margin-bottom:6px}
+.aviso p{margin:0}
+form.pedido{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;border-top:6px solid var(--negro);padding-top:28px}
+.pedido label{display:grid;gap:8px;font:600 15px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-suave)}
+.pedido .ancho{grid-column:1/-1}
+.pedido input,.pedido select,.pedido textarea{font:400 18px "Barlow";color:var(--tinta);background:#fff;border:2px solid #CFCBC3;border-radius:0;padding:11px 12px;width:100%;caret-color:var(--te);transition:border-color .25s var(--ease)}
+.pedido input:focus,.pedido select:focus,.pedido textarea:focus{outline:none;border-color:var(--negro)}
+.pedido input:user-invalid,.pedido select:user-invalid{border-color:#B3402A}
+.pedido textarea{min-height:92px;resize:vertical}
+.pedido ::placeholder{color:#77736B}
+.pedido .boton{justify-self:start;background:var(--negro);border-color:var(--negro);color:var(--blanco)}
+.pedido .boton:hover{background:var(--te);border-color:var(--te);color:var(--negro)}
+.pedido .nota{grid-column:1/-1;margin:0;font-size:15px;color:var(--tinta-suave)}
+@media (max-width:860px){.encargos .wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:520px){form.pedido{grid-template-columns:1fr}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{padding:104px 0 96px}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 72px}
+.opiniones .grande{margin:0;font:600 clamp(32px,4vw,52px)/1.08 "Barlow Condensed";text-transform:uppercase;letter-spacing:.01em}
+.opiniones .grande em{font-style:normal;color:var(--te)}
+.opiniones .resto blockquote{margin:0 0 24px;font-size:20px;line-height:1.45;font-style:italic;color:var(--blanco);padding-bottom:22px;border-bottom:1px solid #333}
+.opiniones .temas{margin:0;color:var(--gris);font-size:18px}
+.opiniones cite{display:block;margin-top:10px;font:600 14px "Barlow Condensed";font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Visita ---------- */
+.visita{border-top:1px solid #2c2c2c;padding:96px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.visita .horas{font:700 clamp(64px,9vw,120px)/.95 "Barlow Condensed";letter-spacing:-.01em;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.visita .horas span{color:var(--te)}
+.visita .sub{font:600 24px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--te);margin:14px 0 22px}
+.visita .fachada{margin:0 0 24px;border-bottom:6px solid var(--led)}
+.visita .fachada img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.visita .estado{display:flex;margin:0 0 22px}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:26px}
+.visita address small{display:block;color:var(--gris);font-size:15px}
+.mapa{width:100%;height:100%;min-height:380px;aspect-ratio:auto;background:#1c1c1c;filter:grayscale(.6) contrast(1.05)}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
+
+footer{border-top:1px solid #2c2c2c;color:var(--gris);font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer .guion{font-size:26px;color:var(--blanco);line-height:1}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+[data-abierto].esta-abierto::before{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.mosaico figure:hover img{transform:none}.reloj .ahora{transition:none}}
+</style>
+</head>
+<body data-horario='{"0":[["6:30","21:30"]],"1":[["6:30","21:30"]],"2":[["6:30","21:30"]],"3":[["6:30","21:30"]],"4":[["6:30","21:30"]],"5":[["6:30","21:30"]],"6":[["6:30","21:30"]]}'>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#"><span class="guion">Maissapan</span><small>Forn de pa · Cafetería</small></a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#dia">El día</a><a href="#desayunos">Desayunos</a><a href="#vitrina">Vitrina</a><a href="#encargos">Encargos</a><a href="#visita">Dónde</a>
+    </nav>
+    <a class="boton te" href="https://wa.me/34631484318"><svg><use href="#wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="portada" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="texto">
+      <p class="rotulo guion" aria-hidden="true">Forn de pa – Cafeteria</p>
+      <h1 id="titulo">De 6:30 a 21:30. <span>Los siete días.</span></h1>
+      <p>Pan recién hecho al abrir, desayunos, salados para resolver una comida, dulces y té con hierbabuena. En el Carrer del Doctor Fleming de Premià.</p>
+      <div class="acciones">
+        <a class="boton te" href="#dia">Qué hay a cada hora</a>
+        <a class="boton linea" href="tel:+34631484318">631 48 43 18</a>
+      </div>
+      <p class="estado" data-abierto>Abierto todos los días</p>
+    </div>
+    <figure class="escaparate" style="margin:0">
+      <img src="img/7.jpg" alt="Vitrina iluminada en azul con bandejas de pastas y dulces, y pan en las estanterías de detrás" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<section class="dia" id="dia" aria-labelledby="t-dia">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="t-dia">Un día en Maissapan</h2>
+      <p>Abrimos antes de que salga el sol y cerramos de noche. Lo que encontrarás según la hora (franjas orientativas).</p>
+    </div>
+    <div class="reloj">
+      <div class="linea" aria-hidden="true"></div>
+      <div class="ahora" aria-hidden="true" hidden><b>Ahora</b></div>
+      <ol>
+        <li data-desde="6:30" data-hasta="12:30"><time>6:30</time><h3>Pan y desayunos</h3><p>Pan del día, bollería y los combos del cartel: café con leche y croissant, tostada o bocata mini.</p></li>
+        <li data-desde="12:30" data-hasta="16:30"><time>12:30</time><h3>Para comer</h3><p>Bocatas, pizza y salados para llevar, con bebida.</p></li>
+        <li data-desde="16:30" data-hasta="20:00" class="te-franja"><time>16:30</time><h3>Merienda</h3><p>Té con hierbabuena y un dulce de la vitrina.</p></li>
+        <li data-desde="20:00" data-hasta="21:30"><time>20:00</time><h3>Hasta las 21:30</h3><p>Todavía a tiempo de llevarte el pan.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="desayunos" id="desayunos" aria-labelledby="t-desayunos">
+  <div class="wrap">
+    <div class="tablero">
+      <span class="sello guion" aria-hidden="true">Maissapan</span>
+      <h2 id="t-desayunos">Desayunos.</h2>
+      <ul>
+        <li>Café con leche + Croissant</li>
+        <li>Café con leche + Tostada</li>
+        <li>Café con leche + Magdalena</li>
+        <li>Café con leche + Bocata mini</li>
+        <li>Té Verde + Creps</li>
+        <li>Bocata + Bebida</li>
+        <li>Bocata vegetal + Bebida</li>
+        <li>Pizza + Bebida</li>
+        <li>Croissant Vegetal + Bebida</li>
+        <li>Vegetal + Bebida + Café</li>
+        <li class="especial">Combos especiales MAISSAPAN</li>
+      </ul>
+      <p class="pie">Copiado del cartel que hay junto a la puerta. Pregunta los precios en la barra.</p>
+    </div>
+    <div class="foto">
+      <img src="img/9.jpg" alt="Mesa de madera con café con leche en taza azul, un croissant y msemen cortado en cuadrados" loading="lazy">
+      <p>Café, croissant y msemen en una de las mesas de la sala.</p>
+    </div>
+  </div>
+</section>
+
+<section class="te" aria-labelledby="t-te">
+  <div class="wrap">
+    <div class="texto">
+      <h2 id="t-te">Té con hierbabuena</h2>
+      <p>Servido en tetera de plata, con su vaso y un dulce al lado. Tenemos mesas dentro para quedarte.</p>
+    </div>
+    <div class="fotos">
+      <img src="img/3.jpg" alt="Té servido desde una tetera de plata, con un vaso de hierbabuena fresca y dulces" loading="lazy">
+      <img src="img/6.jpg" alt="Tetera de plata y vaso de té junto a un dulce de sémola con almendras" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="vitrina" id="vitrina" aria-labelledby="t-vitrina">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-vitrina">La vitrina</h2>
+      <p>Pastas, dulces de la casa, bollería y tartas. Pulsa una foto para verla grande.</p>
+    </div>
+    <div class="mosaico" data-galeria>
+      <figure class="a"><img src="img/1.jpg" alt="Vitrina con bandejas de pastas, dulces y frutas de mazapán" loading="lazy"><figcaption>Pastas y dulces</figcaption></figure>
+      <figure class="b"><img src="img/4.jpg" alt="Bandeja de pastelitos de colores con gelatina de frutas" loading="lazy"><figcaption>Pastelitos</figcaption></figure>
+      <figure><img src="img/5.jpg" alt="Croissants, magdalenas y bollería en caja de madera" loading="lazy"><figcaption>Bollería</figcaption></figure>
+      <figure><img src="img/8.jpg" alt="Roscón decorado con fruta confitada" loading="lazy"><figcaption>Roscón</figcaption></figure>
+      <figure><img src="img/g7.jpg" alt="Tarta de chocolate con corazón rojo" loading="lazy"><figcaption>Tartas</figcaption></figure>
+      <figure class="c"><img src="img/g2.jpg" alt="El interior de la panadería con las vitrinas encendidas" loading="lazy"><figcaption>La tienda</figcaption></figure>
+      <figure><img src="img/g4.jpg" alt="Mesas de madera con té servido en bandejas de plata" loading="lazy"><figcaption>La sala</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="encargos" id="encargos" aria-labelledby="t-encargos">
+  <div class="wrap">
+    <div>
+      <h2 id="t-encargos">Encargos</h2>
+      <p class="lead">Bandejas de dulces para una celebración, tartas, roscón o pan para mucha gente. Escríbenos y te lo preparamos.</p>
+      <div class="aviso">
+        <p><b>Roscón de Reyes:</b> mejor encargado. Dinos el día y el tamaño.</p>
+      </div>
+    </div>
+    <form class="pedido" data-wa="34631484318" data-intro="Hola Maissapan, quería hacer un encargo:">
+      <label>Qué necesitas
+        <select name="que" data-etiqueta="Encargo" required>
+          <option value="">Elige…</option>
+          <option>Roscón</option>
+          <option>Bandeja de dulces</option>
+          <option>Tarta</option>
+          <option>Pan para un evento</option>
+          <option>Otra cosa</option>
+        </select>
+      </label>
+      <label>Para cuántos
+        <input name="personas" data-etiqueta="Personas" type="number" min="1" max="300" inputmode="numeric" placeholder="Ej. 12">
+      </label>
+      <label>Día
+        <input type="date" name="dia" data-etiqueta="Día" required>
+      </label>
+      <label>Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="given-name" required placeholder="Para apuntarlo">
+      </label>
+      <label class="ancho">Detalles
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Tamaño, sabores, texto en la tarta…"></textarea>
+      </label>
+      <button class="boton" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p class="nota">Se abrirá WhatsApp con tu encargo escrito. Te respondemos para confirmarlo.</p>
+    </form>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <blockquote class="grande" id="t-opiniones">«El mejor pan <em>de Premià.</em>»<cite>Opinión en Google · 4,6 sobre 5 con 75 reseñas</cite></blockquote>
+    <div class="resto">
+      <blockquote>«Lo mejor de lo mejor. Atención, dulces, pan… Exquisito de verdad.»<cite>Opinión en Google</cite></blockquote>
+      <p class="temas">En las reseñas se repite: dulces muy variados, salados que resuelven una comida y el té.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+    <div>
+      <h2 id="t-visita">Dónde estamos</h2>
+      <p class="sub">Todos los días, de 6:30 a 21:30</p>
+      <figure class="fachada"><img src="img/fachada.jpg" alt="La fachada negra con «Forn de pa – Cafeteria» en letras blancas y el cartel de desayunos al lado" loading="lazy"></figure>
+      <p class="estado" data-abierto></p>
+      <address>Carrer del Doctor Fleming, 12 · 08330 Premià de Mar<small>La fachada negra con «Forn de pa – Cafeteria» en letras blancas.</small></address>
+      <div class="acciones">
+        <a class="boton te" href="https://www.google.com/maps/search/?api=1&query=Maissapan+Carrer+del+Doctor+Fleming+Premi%C3%A0+de+Mar">Cómo llegar</a>
+        <a class="boton linea" href="tel:+34631484318">Llamar</a>
+      </div>
+    </div>
+    <iframe class="mapa" title="Mapa: Maissapan en el Carrer del Doctor Fleming, Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Forn+de+Pa+Maissapan+Fleca+Premi%C3%A0+de+Mar&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="guion">Maissapan</span>
+    <span>Forn de pa · Cafetería · Carrer del Doctor Fleming · Premià de Mar</span>
+    <span>Propuesta de web: contenidos pendientes de confirmar con el local.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  /* Línea del día: marca la franja actual y coloca «Ahora» */
+  function m(t){var p=t.split(':');return +p[0]*60+ +p[1];}
+  var ini=m('6:30'),fin=m('21:30'),d=new Date(),ahora=d.getHours()*60+d.getMinutes();
+  document.querySelectorAll('.reloj li').forEach(function(li){
+    if(ahora>=m(li.dataset.desde)&&ahora<m(li.dataset.hasta))li.classList.add('activa');
+  });
+  var marca=document.querySelector('.reloj .ahora');
+  if(marca){
+    var lis=[].slice.call(document.querySelectorAll('.reloj li')),pos=0,abierto=ahora>=ini&&ahora<fin;
+    if(abierto){
+      /* las paradas ocupan columnas iguales: interpolamos dentro de la franja activa */
+      lis.forEach(function(li,i){var a=m(li.dataset.desde),b=m(li.dataset.hasta);if(ahora>=a&&ahora<b)pos=(i+(ahora-a)/(b-a))/lis.length;});
+    } else { marca.querySelector('b').textContent='Ahora · cerrado, abrimos a las 6:30'; }
+    function colocar(){
+      var movil=matchMedia('(max-width:860px)').matches;
+      if(movil){var li=lis[Math.min(lis.length-1,Math.floor(pos*lis.length))];marca.style.left='';marca.style.top=abierto?(li.offsetTop+(pos*lis.length%1)*li.offsetHeight)+'px':'-40px';}
+      else{marca.style.top='';marca.style.left=(pos*100)+'%';}
+    }
+    colocar();addEventListener('resize',colocar);marca.hidden=false;
+  }
+  /* Fecha mínima del encargo */
+  var f=document.querySelector('input[name="dia"]'),h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());f.min=h.toISOString().slice(0,10);
+  /* Visor: iconos dibujados */
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

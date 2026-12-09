@@ -1,0 +1,159 @@
+﻿/* Cala Marquesa · banderes de senyals del port.
+   El nom escrit amb banderes del codi internacional, el logo de línia blau marí,
+   la paret blanca i els estovalles blau intens. Tot pla. */
+:root{
+  --blanc:#f6f8fa;
+  --mari:#1f3557;
+  --estovalles:#2b44a8;
+  --estovalles-fosc:#22378a;
+  --gris:#4f5b6e;
+  --linia:#c9d1dc;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;scrollbar-color:var(--mari) var(--blanc)}
+body{margin:0;background:var(--blanc);color:var(--mari);font:400 18px/1.55 "Public Sans",system-ui,sans-serif;caret-color:var(--estovalles)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--estovalles);color:#fff}
+:focus-visible{outline:3px solid var(--estovalles);outline-offset:3px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+.logo-mask{display:block;aspect-ratio:730/700;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+
+/* ——— Barra i banderes ——— */
+.barra{position:sticky;top:0;z-index:20;background:var(--blanc);border-bottom:2px solid var(--mari)}
+.barra-in{display:flex;align-items:center;gap:26px;height:58px;max-width:1240px;margin:0 auto;padding:0 28px}
+.barra-nom{font:700 21px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.12em;text-decoration:none}
+.barra-nav{display:flex;gap:22px;margin-left:auto;font:600 17px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.barra-nav a{text-decoration:none;padding:8px 0}
+.barra-nav a:hover{color:var(--estovalles)}
+.idiomes{display:flex}
+.idiomes button{font:600 14px/1 "JetBrains Mono",monospace;color:var(--mari);background:none;border:2px solid transparent;padding:7px 9px;cursor:pointer}
+.idiomes button[aria-pressed="true"]{border-color:var(--mari)}
+.barra-tel{font:700 16px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;background:var(--estovalles);color:#fff;padding:11px 14px;white-space:nowrap}
+.barra-tel:hover{background:var(--mari)}
+/* la driça amb les banderes */
+.banderes{display:flex;justify-content:center;align-items:flex-start;gap:8px;padding:0 20px 12px;position:relative;overflow:hidden}
+.banderes::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--mari)}
+.flag{position:relative;width:54px;flex:none;padding-top:2px}
+.flag svg{display:block;width:100%;height:auto}
+.flag .letra{position:absolute;left:0;right:0;top:100%;text-align:center;font:600 10px/1.4 "JetBrains Mono",monospace;opacity:0;transition:opacity .15s}
+.flag:hover .letra{opacity:1}
+.hueco{width:34px;flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .flag{animation:hissa .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 60ms + 150ms)}
+  @keyframes hissa{from{transform:translateY(-120%)}to{transform:none}}
+}
+
+/* ——— Inici ——— */
+.inici-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;max-width:1240px;margin:0 auto;padding:46px 28px 70px;align-items:center}
+.logo-col{display:flex;flex-direction:column;gap:22px}
+.logo-col .logo-mask{width:min(100%,460px);color:var(--mari)}
+.linea{font-size:21px;line-height:1.45;max-width:32ch}
+.estado{font:600 15px/1.3 "JetBrains Mono",monospace;color:var(--gris)}
+.estado.abierto{color:#1f6b3a}
+.combos{background:var(--estovalles);color:#fff;padding:40px 42px 38px;display:flex;flex-direction:column;gap:20px}
+.combos h2{font:700 clamp(36px,3.6vw,52px)/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.combos-llista{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 30px}
+.combos-llista li{border-top:2px solid rgba(255,255,255,.55);padding-top:12px}
+.combo-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.combo-n{font:700 26px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.combo-p{font:600 20px/1 "JetBrains Mono",monospace}
+.combo-d{font-size:15px;line-height:1.45;margin-top:8px;color:#e8ecfb}
+.combos-nota{font-size:14px;color:#dfe5fb}
+.combos .boto{background:#fff;color:var(--estovalles);border-color:#fff;align-self:flex-start}
+.combos .boto:hover{background:transparent;color:#fff}
+
+/* Botó pla. Prémer inverteix. */
+.boto{display:inline-block;padding:15px 22px;border:2px solid var(--estovalles);background:var(--estovalles);color:#fff;font:700 18px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.07em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.boto:hover,.boto:active{background:transparent;color:var(--estovalles)}
+.boto-buit{background:transparent;color:var(--mari);border-color:var(--mari)}
+.boto-buit:hover,.boto-buit:active{background:var(--mari);color:#fff}
+
+/* ——— Carta: taulers apilats, cadascun amb la seva bandera ——— */
+.carta-sec{background:var(--mari);color:#fff}
+.carta-in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:48px;max-width:1240px;margin:0 auto;padding:84px 28px}
+.carta-cap{position:sticky;top:130px;align-self:start}
+.titol{font:700 clamp(42px,4.6vw,68px)/.95 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.carta-sec .nota{color:#c7d2e4}
+.nota{font-size:15px;margin-top:10px;color:var(--gris)}
+.tauler-cont{display:flex;flex-direction:column;gap:34px}
+.tauler h3{display:flex;align-items:center;gap:14px;font:700 26px/1.1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding-bottom:12px;border-bottom:2px solid #fff;margin-bottom:6px}
+.flag-s{width:46px;flex:none}
+.flag-s svg{display:block;width:100%;height:auto}
+.flag-l{font:600 14px/1 "JetBrains Mono",monospace;color:#c7d2e4}
+.tauler ul{list-style:none;padding:0;columns:2;column-gap:40px}
+.tauler li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.pl-n{font-size:16px;line-height:1.35}
+.pl-p{font:600 15px/1 "JetBrains Mono",monospace;white-space:nowrap;color:#ffd77a}
+
+/* ——— Plats ——— */
+.plats-in{max-width:1240px;margin:0 auto;padding:84px 28px}
+.graella{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.graella li{position:relative}
+.graella img{width:100%;aspect-ratio:1;object-fit:cover}
+.graella span{position:absolute;left:0;bottom:0;background:var(--blanc);color:var(--mari);padding:7px 12px;font:700 15px/1.2 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.g-gran{grid-column:span 2;grid-row:span 2}
+.g-gran span{font-size:20px}
+
+/* ——— Port ——— */
+.port{border-top:2px solid var(--mari)}
+.port-foto{height:clamp(220px,32vw,440px);background:url(img/p/port.jpg) center 40%/cover no-repeat}
+.port-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;max-width:1240px;margin:0 auto;padding:70px 28px 90px;align-items:start}
+.port-text{display:flex;flex-direction:column;gap:14px}
+.port-text>p:first-of-type{font-size:20px;max-width:38ch}
+.sub{font:700 24px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin-top:12px}
+.fila{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--linia);font-variant-numeric:tabular-nums}
+.fila dt{font-weight:600;white-space:nowrap}
+.fila dd{font:400 15px/1.5 "JetBrains Mono",monospace;text-align:right}
+.fila.tancat{color:var(--gris)}
+.fila.hoy{color:var(--estovalles)}
+.fila.hoy dt::after{content:"";display:inline-block;width:10px;height:10px;margin-left:10px;vertical-align:.05em;background:var(--estovalles)}
+.accions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.port-dreta{display:flex;flex-direction:column;gap:18px}
+.sala img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mapa{display:block;width:100%;aspect-ratio:16/9;border:2px solid var(--mari)}
+
+/* ——— Peu ——— */
+.peu{background:var(--mari);color:#fff}
+.peu-in{display:flex;gap:24px;align-items:center;max-width:1240px;margin:0 auto;padding:30px 28px 40px}
+.peu-logo{width:110px;flex:none;color:#fff}
+.peu-nota{font-size:14px;color:#c7d2e4;max-width:70ch}
+.barra-mobil{display:none}
+.visor::backdrop{background:rgba(31,53,87,.96)}
+.visor img{border-radius:0;border:8px solid #fff}
+.visor figcaption{color:#fff}
+.visor button{border-radius:0;background:#fff;color:var(--mari);display:grid;place-items:center}
+
+@media (max-width:1060px){
+  .barra-nav{display:none}
+  .idiomes{margin-left:auto}
+  .inici-in,.carta-in,.port-in{grid-template-columns:1fr}
+  .carta-cap{position:static}
+  .graella{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  body{padding-bottom:58px}
+  .barra-in{padding:0 14px;gap:12px}
+  .barra-nom{font-size:17px}
+  .barra-tel{display:none}
+  .banderes{gap:3px;padding:0 6px 6px}
+  .flag{width:23px}
+  .hueco{width:10px}
+  .inici-in{padding:30px 16px 50px;gap:34px}
+  .logo-col .logo-mask{width:min(100%,300px)}
+  .combos{padding:30px 22px}
+  .combos-llista{grid-template-columns:1fr}
+  .carta-in,.plats-in{padding:56px 16px}
+  .tauler ul{columns:1}
+  .graella{gap:10px}
+  .graella span{font-size:13px;padding:5px 8px}
+  .port-in{padding:50px 16px 60px}
+  .boto{white-space:normal;text-align:center}
+  .peu-in{padding:26px 16px 34px}
+  .barra-mobil{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30}
+  .barra-mobil a{display:block;padding:18px;text-align:center;text-decoration:none;background:var(--estovalles);color:#fff;font:700 18px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.07em}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

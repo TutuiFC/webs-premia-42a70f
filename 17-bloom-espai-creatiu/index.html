@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bloom · Botiga, espai creatiu i taller a Premià de Mar</title>
+<meta name="description" content="Bloom, en el Carrer de Sant Antoni de Premià de Mar: tienda con piezas de artesanas, espacio creativo y talleres de dibujo y artes plásticas para peques.">
+<meta name="theme-color" content="#FFEBAC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Sacado de Bloom: el amarillo y el lila de su logo (con la «m» que se vuelve
+   onda), los peces de papel colgados con hilo en el escaparate, los paneles
+   perforados de pino donde cuelgan los bolsos y el horario escrito en la puerta
+   con rotulador, cada letra de un color. */
+:root{
+  --amarillo:#FFEBAC;
+  --lila:#8E6EF0;
+  --lila-hondo:#5B3FC4;
+  --lila-fondo:#6447D6;   /* el lila del logo, un punto más hondo para leer en blanco */
+  --menta:#7FD3BC;
+  --salmon:#F4A08A;
+  --cielo:#86C3EC;
+  --rosa:#F2A7C8;
+  --amarillo-pez:#F5C74E;
+  --pino:#E2C291;
+  --pino-hondo:#B88A50;
+  --papel:#FCFCFB;
+  --tinta:#26232E;
+  --tinta-suave:#5C5866;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-color:var(--lila) var(--papel)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.6 "Nunito",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--lila);color:#fff}
+:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Quicksand",sans-serif;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,62px);letter-spacing:-.01em}
+p{text-wrap:pretty}
+.lead{font-size:20px;max-width:48ch}
+/* letras de rotulador de colores, como el «HORARI» de la puerta */
+.colores span:nth-child(5n+1){color:var(--rosa)}.colores span:nth-child(5n+2){color:#E0A13A}
+.colores span:nth-child(5n+3){color:var(--cielo)}.colores span:nth-child(5n+4){color:var(--lila)}.colores span:nth-child(5n){color:var(--menta)}
+
+.boton{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font:700 17px/1 "Quicksand",sans-serif;text-decoration:none;border:2px solid var(--tinta);white-space:nowrap;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.lila{background:var(--lila-fondo);border-color:var(--lila-fondo);color:#fff}
+.boton.lila:hover{background:var(--lila-hondo);border-color:var(--lila-hondo)}
+.boton.claro{background:var(--papel)}
+.boton.claro:hover{background:var(--tinta);color:var(--papel)}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--papel);position:sticky;top:0;z-index:20;border-bottom:2px solid var(--tinta)}
+.cap .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.marca{display:block;width:104px;color:var(--lila)}
+.cap nav{margin-left:auto;display:flex;gap:22px;font:700 16px "Quicksand"}
+.cap nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease)}
+.cap nav a:hover{border-color:var(--lila)}
+.cap .boton{padding:9px 16px;font-size:15px}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--tinta);padding:7px 16px;font:700 14px "Quicksand";cursor:pointer;color:var(--tinta)}
+@media (max-width:900px){
+  .cap .boton{display:none}.menu-btn{display:block}
+  .cap nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--papel);flex-direction:column;gap:0;border-bottom:2px solid var(--tinta)}
+  .cap nav.abierto{display:flex}.cap nav a{padding:16px 24px;border:0;border-top:1px solid #EEE7DA}
+}
+
+/* ---------- Portada: el escaparate ---------- */
+.portada{background:var(--amarillo);position:relative;overflow:hidden;border-bottom:2px solid var(--tinta)}
+.hilos{position:absolute;inset:0;pointer-events:none}
+.hilo{position:absolute;top:0;width:1px;background:rgba(38,35,46,.35)}
+.pez{position:absolute;width:64px;height:auto;transform-origin:50% -60px;animation:mece 6s ease-in-out infinite alternate}
+@keyframes mece{from{rotate:-4deg}to{rotate:4deg}}
+.portada .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.logo-grande{width:min(560px,100%);color:var(--lila);margin:0 0 18px}
+.pegatina{display:inline-flex;gap:14px;background:#fff;border:0;color:var(--tinta-suave);padding:6px 16px;font:600 clamp(16px,1.6vw,20px) "Quicksand";margin:0 0 30px}
+.pegatina i{font-style:normal;color:#A8A4AE}
+.portada h1{font-size:clamp(28px,3vw,40px);max-width:20ch;margin-bottom:16px}
+.portada .texto>p{font-size:19px;max-width:42ch;margin:0 0 28px;background:var(--amarillo)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.cristal{position:relative;background:#fff;padding:12px;border:0}
+.cristal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:860px){.portada .wrap{grid-template-columns:1fr;padding-top:48px}.hilos{display:none}}
+
+/* ---------- Tienda: el panel perforado ---------- */
+.tienda{padding:112px 0 96px}
+.tienda .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+.tienda .cab p{margin:0;max-width:44ch;color:var(--tinta-suave)}
+.panel{background-color:var(--pino);padding:40px;border:2px solid var(--tinta)}
+.colgados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.colgado{position:relative;background:var(--papel);border:2px solid var(--tinta);padding:12px 12px 16px;transition:rotate .5s var(--ease)}
+.colgado::before{content:"";position:absolute;top:-22px;left:50%;width:14px;height:24px;border:3px solid var(--tinta);border-bottom:0;border-radius:8px 8px 0 0;translate:-50% 0}
+.colgado:nth-child(odd){rotate:-1.5deg}.colgado:nth-child(even){rotate:1.2deg}
+.colgado:hover{rotate:0deg}
+.colgado img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.colgado.grande{grid-row:span 2}.colgado.grande img{aspect-ratio:auto;height:calc(100% - 78px)}
+.colgado.baja{margin-top:36px}
+.colgado.ancha{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 22px;align-items:center}.colgado.ancha img{aspect-ratio:21/9;grid-row:span 2}.colgado.ancha h3{align-self:end}.colgado.ancha p{align-self:start}
+@media (max-width:560px){.colgado.ancha{display:block}.colgado.ancha img{aspect-ratio:4/3}}
+.colgado h3{font-size:24px;margin:14px 4px 4px}
+.colgado p{margin:0 4px;color:var(--tinta-suave);font-size:16px}
+.tambien{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
+.tambien b{font-family:"Quicksand";font-size:20px}
+@media (max-width:900px){.colgados{grid-template-columns:1fr 1fr}.panel{padding:30px 18px}}
+@media (max-width:560px){.colgado.grande{grid-row:auto}.colgado.grande img{height:auto;aspect-ratio:4/3}.colgado.baja{margin-top:0}.colgados{gap:30px 14px}.colgado{padding:8px 8px 12px}.colgado h3{font-size:19px;margin:10px 2px 2px}.colgado p{font-size:15px;margin:0 2px}}
+
+/* ---------- Talleres ---------- */
+.talleres{background:var(--lila-fondo);color:#fff;padding:88px 0 96px;border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
+.talleres .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.talleres .lead{color:#fff}
+.talleres ul.tipos{list-style:none;margin:28px 0 30px;padding:0}
+.talleres ul.tipos li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px 0;border-top:2px solid rgba(255,255,255,.35)}
+.talleres ul.tipos svg{width:52px;height:auto}
+.talleres ul.tipos b{display:block;font:700 22px "Quicksand"}
+.talleres .fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.talleres .fotos img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid var(--tinta)}
+form.plaza{background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);padding:clamp(22px,3.5vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.plaza h3{grid-column:1/-1;font-size:30px}
+.plaza .sub{grid-column:1/-1;margin:-6px 0 4px;color:var(--tinta-suave);font-size:16px}
+.plaza label{display:grid;gap:6px;font:700 15px "Quicksand";color:var(--tinta)}
+.plaza .ancho{grid-column:1/-1}
+.plaza input,.plaza select,.plaza textarea{font:400 17px "Nunito";color:var(--tinta);background:#fff;border:2px solid #D8D0C2;border-radius:0;padding:10px 12px;width:100%;caret-color:var(--lila);transition:border-color .25s var(--ease)}
+.plaza input:focus,.plaza select:focus,.plaza textarea:focus{outline:none;border-color:var(--lila)}
+.plaza input:user-invalid,.plaza select:user-invalid{border-color:#D65A4F}
+.plaza textarea{min-height:84px;resize:vertical}
+.plaza ::placeholder{color:#6B6676}
+.plaza .boton{justify-self:start}
+.plaza .nota{grid-column:1/-1;margin:0;font-size:15px;color:var(--tinta-suave)}
+@media (max-width:860px){.talleres .wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:520px){form.plaza{grid-template-columns:1fr}}
+
+/* ---------- Artesanas ---------- */
+.artesanas{display:grid;margin-top:72px;padding-top:56px;border-top:2px solid var(--tinta);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.artesanas .fotos{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.artesanas .fotos img{width:100%;height:100%;object-fit:cover;border:2px solid var(--tinta)}
+.artesanas .fotos img:first-child{grid-row:span 2;aspect-ratio:3/4}
+.artesanas .fotos img:not(:first-child){aspect-ratio:1}
+.artesanas .cita{margin:30px 0;padding:22px 24px;background:var(--amarillo);border:2px solid var(--tinta)}
+.artesanas .cita p{margin:0}
+@media (max-width:860px){.artesanas{grid-template-columns:1fr;gap:40px}}
+.h2{font-size:clamp(32px,4vw,48px)}
+.familias{margin:6px 0 30px;background:var(--papel);color:var(--tinta);padding:22px 24px;border:2px solid var(--tinta)}
+.familias h3{font-size:22px;margin-bottom:8px}.familias h3 span{display:block;font:600 15px 'Nunito';color:var(--tinta-suave);margin-top:4px}
+.familias ul{list-style:none;margin:0;padding:0}.familias li{padding:9px 0;border-top:1px solid #E4DED2;font-size:17px}
+
+/* ---------- Opiniones ---------- */
+.opiniones{background:var(--menta);padding:96px 0;border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.opiniones .nota-g{font:700 clamp(30px,3.4vw,44px)/1.1 "Quicksand";margin:14px 0 0}
+.opiniones ul{list-style:none;margin:0;padding:0}
+.opiniones li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:2px solid var(--tinta);font-size:20px;line-height:1.4}
+.opiniones li svg{width:44px;height:auto}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Visita ---------- */
+.visita{padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.puerta{background:var(--tinta);color:#fff;padding:32px 30px;border-radius:0}
+.puerta h2{font-size:clamp(40px,5vw,60px);letter-spacing:.06em;margin-bottom:14px}
+.horari{width:100%;border-collapse:collapse;font:600 18px "Quicksand";font-variant-numeric:tabular-nums}
+.horari th{text-align:left;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--amarillo);padding:16px 0 4px}
+.horari td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.horari td+td{text-align:right;white-space:nowrap;padding-left:12px}
+.puerta .aviso{margin:18px 0 0;font-size:15px;color:#D9D4E6}
+.puerta .redes{margin:20px 0 0;font:700 18px "Quicksand"}
+.puerta .redes a{color:var(--rosa)}
+.visita address{font-style:normal;font-size:19px;line-height:1.6;margin:22px 0 24px}
+.mapa{width:100%;height:100%;min-height:380px;aspect-ratio:auto;background:#EEE7DA;border:2px solid var(--tinta);filter:saturate(.8)}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
+
+footer{background:var(--amarillo);border-top:2px solid var(--tinta);font-size:14px;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+footer svg{width:86px;color:var(--lila)}
+
+.visor img{border-radius:0}.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+@media (prefers-reduced-motion:reduce){.pez{animation:none}.colgado:hover{rotate:inherit}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- logotipo: «bloo» redondo y la «m» que se convierte en onda -->
+  <symbol id="logo" viewBox="0 0 470 120"><g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 12v86"/><circle cx="44" cy="70" r="28"/><path d="M106 12v86"/><circle cx="160" cy="70" r="28"/><circle cx="240" cy="70" r="28"/>
+    <path d="M290 98c4-28 14-42 26-42 16 0 12 34 24 34 14 0 14-36 32-36 18 0 14 34 28 34 14 0 22-14 40-22"/></g></symbol>
+  <!-- peces de papel: un cuerpo y dos dibujos, como los del escaparate -->
+  <symbol id="pez" viewBox="0 0 80 40"><path d="M6 20C14 6 38 4 56 14l16-10-4 16 4 16-16-10C38 36 14 34 6 20z" fill="currentColor"/></symbol>
+  <symbol id="pez-puntos" viewBox="0 0 80 40"><path d="M6 20C14 6 38 4 56 14l16-10-4 16 4 16-16-10C38 36 14 34 6 20z" fill="currentColor"/><g fill="#fff"><circle cx="20" cy="18" r="2"/><circle cx="30" cy="14" r="2"/><circle cx="30" cy="24" r="2"/><circle cx="40" cy="18" r="2"/><circle cx="48" cy="24" r="2"/><circle cx="22" cy="26" r="2"/></g></symbol>
+  <symbol id="pez-rayas" viewBox="0 0 80 40"><path d="M6 20C14 6 38 4 56 14l16-10-4 16 4 16-16-10C38 36 14 34 6 20z" fill="currentColor"/><g stroke="#fff" stroke-width="2" fill="none"><path d="M24 10v20M34 8v24M44 10v20"/></g></symbol>
+  <symbol id="pez-escamas" viewBox="0 0 80 40"><path d="M6 20C14 6 38 4 56 14l16-10-4 16 4 16-16-10C38 36 14 34 6 20z" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="1.6"><path d="M22 14a5 5 0 0 1 0 10M30 12a5 5 0 0 1 0 10M30 20a5 5 0 0 1 0 10M38 14a5 5 0 0 1 0 10M46 16a5 5 0 0 1 0 9"/></g></symbol>
+  <symbol id="pez-luna" viewBox="0 0 80 40"><path d="M6 20C14 6 38 4 56 14l16-10-4 16 4 16-16-10C38 36 14 34 6 20z" fill="currentColor"/><path d="M34 12a8 8 0 1 0 0 16 6 6 0 1 1 0-16z" fill="#fff"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Bloom, inicio"><svg viewBox="0 0 470 120" aria-hidden="true"><use href="#logo"/></svg></a>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Secciones">
+      <a href="#botiga">La tienda</a><a href="#talleres">Talleres</a><a href="#artesanas">Artesanas</a><a href="#visita">Horario</a>
+    </nav>
+    <a class="boton lila" href="#talleres">Pedir plaza</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="portada" aria-labelledby="titulo">
+  <div class="hilos" aria-hidden="true">
+    <span class="hilo" style="left:4%;height:62%"></span>
+    <svg class="pez" style="left:calc(4% - 30px);top:18%;color:var(--menta);animation-delay:-1s"><use href="#pez-rayas"/></svg>
+    <svg class="pez" style="left:calc(4% - 30px);top:44%;color:var(--rosa);animation-delay:-3s"><use href="#pez-puntos"/></svg>
+    <span class="hilo" style="left:53%;height:70%"></span>
+    <svg class="pez" style="left:calc(53% - 30px);top:16%;color:var(--cielo);animation-delay:-2s"><use href="#pez-escamas"/></svg>
+    <svg class="pez" style="left:calc(53% - 30px);top:46%;color:var(--amarillo-pez);animation-delay:-5s"><use href="#pez-luna"/></svg>
+    <span class="hilo" style="left:57%;height:40%"></span>
+    <svg class="pez" style="left:calc(57% - 30px);top:28%;color:var(--rosa);animation-delay:-1.5s"><use href="#pez"/></svg>
+    <span class="hilo" style="left:96%;height:78%"></span>
+    <svg class="pez" style="left:calc(96% - 34px);top:26%;color:var(--salmon)"><use href="#pez-puntos"/></svg>
+    <svg class="pez" style="left:calc(96% - 34px);top:58%;color:var(--lila);animation-delay:-4s"><use href="#pez-rayas"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="texto">
+      <svg class="logo-grande" viewBox="0 0 470 120" role="img" aria-label="bloom"><use href="#logo"/></svg>
+      <p class="pegatina" aria-label="Botiga, espai creatiu, taller">Botiga <i>•</i> Espai creatiu <i>•</i> Taller</p>
+      <h1 id="titulo">Piezas hechas a mano y talleres para crear en el centro de Premià</h1>
+      <p>Una tienda con el trabajo de artesanas e ilustradoras, y una sala grande donde los peques dibujan y pintan.</p>
+      <div class="acciones">
+        <a class="boton lila" href="#talleres">Ver los talleres</a>
+        <a class="boton claro" href="#botiga">Pasear por la tienda</a>
+      </div>
+    </div>
+    <figure class="cristal" style="margin:0">
+      <img src="img/8.jpg" alt="El escaparate de Bloom lleno de peces de papel de colores colgados con hilo, con el logo en el cristal" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<section class="tienda" id="botiga" aria-labelledby="t-botiga">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-botiga">La botiga</h2>
+      <p>Cosas para regalar o regalarte, sabiendo quién las ha hecho. Colgadas como en la tienda: pulsa una foto para verla grande.</p>
+    </div>
+    <div class="panel">
+      <ul class="colgados" data-galeria>
+        <li class="colgado grande"><img src="img/4.jpg" alt="Bolsos y riñoneras de piel colgados en una estantería de pino" loading="lazy"><h3>Piel</h3><p>Bolsos, riñoneras, carteras y monederos.</p></li>
+        <li class="colgado"><img src="img/5.jpg" alt="Pendientes y collares sobre cajitas negras en una mesa de madera" loading="lazy"><h3>Joyería</h3><p>Pendientes y collares de autoras.</p></li>
+        <li class="colgado baja"><img src="img/6.jpg" alt="Lámina ilustrada de una mujer rodeada de flores" loading="lazy"><h3>Ilustración</h3><p>Láminas de ilustradoras.</p></li>
+        <li class="colgado"><img src="img/3.jpg" alt="Mesa de pino con libretas, tarjetas y un espejo" loading="lazy"><h3>Papelería</h3><p>Libretas, postales y detalles.</p></li>
+        <li class="colgado"><img src="img/g2.jpg" alt="Perchero con ropa infantil estampada y el cartel de Loika" loading="lazy"><h3>Para peques</h3><p>Ropa infantil estampada.</p></li>
+        <li class="colgado ancha"><img src="img/osito.jpg" alt="Osito de punto con jersey naranja sentado en un columpio del escaparate" loading="lazy"><h3>Hecho a mano</h3><p>Muñecos, decoración y piezas únicas.</p></li>
+      </ul>
+    </div>
+<div class="artesanas" id="artesanas">
+    <div class="fotos" data-galeria>
+      <img src="img/g8.jpg" alt="Panel perforado de pino con bolsos de tela colgados y una mesa con piezas artesanas" loading="lazy">
+      <img src="img/9.jpg" alt="Láminas ilustradas en una repisa sobre una mesa de joyería" loading="lazy">
+      <img src="img/costura.jpg" alt="Máquina de coser en una mesa blanca del taller" loading="lazy">
+    </div>
+    <div>
+      <h3 class="h2" id="t-artesanas">Hecho por artesanas</h3>
+      <p class="lead">Lo que hay en la tienda lo hacen artesanas e ilustradoras, muchas de la comarca. Comprar aquí es apoyar su trabajo.</p>
+      <div class="cita"><p><b>¿Eres artesana o ilustradora?</b> Escríbenos y cuéntanos qué haces: nos encanta conocer trabajo nuevo.</p></div>
+      <a class="boton claro" href="https://www.instagram.com/bloomespaicreatiu/">Escribir por Instagram</a>
+    </div>
+</div>
+    <p class="tambien"><b>Dentro de Bloom también:</b> <span>Loika (<a href="https://www.instagram.com/loika.es/">@loika.es</a>), que comparte espacio con nosotras, y la cosmética Ringana.</span></p>
+  </div>
+</section>
+
+<section class="talleres" id="talleres" aria-labelledby="t-talleres">
+  <div class="wrap">
+    <div>
+      <h2 id="t-talleres">Talleres</h2>
+      <p class="lead">Dibujo y artes plásticas para peques, con Carolina y su equipo, en una sala grande y con mucha luz.</p>
+      <ul class="tipos">
+        <li><svg viewBox="0 0 80 40" style="color:var(--amarillo)" aria-hidden="true"><use href="#pez-rayas"/></svg><div><b>Extraescolar de dibujo</b>Técnica de dibujo paso a paso. Pregúntanos el día.</div></li>
+        <li><svg viewBox="0 0 80 40" style="color:var(--menta)" aria-hidden="true"><use href="#pez-puntos"/></svg><div><b>Artes plásticas para peques</b>Pintura, collage, modelado y mucho color.</div></li>
+        <li><svg viewBox="0 0 80 40" style="color:var(--salmon)" aria-hidden="true"><use href="#pez"/></svg><div><b>Otros cursos</b>Hay cursos variados durante el año: pregúntanos cuáles hay ahora.</div></li>
+      </ul>
+      <div class="familias">
+        <h3 id="t-opiniones">Lo que dicen las familias <span>5,0 en Google, 29 reseñas</span></h3>
+        <ul>
+          <li>Que los peques mejoran mucho su técnica de dibujo en la extraescolar.</li>
+          <li>Que dan las gracias a Carolina y a su equipo del taller de artes plásticas.</li>
+          <li>Que es el sitio para un regalo auténtico y original, apoyando a artesanas de aquí.</li>
+        </ul>
+      </div>
+      <div class="fotos" data-galeria>
+        <img src="img/taller.jpg" alt="La sala de taller de Bloom, amplia y luminosa, con mesas de trabajo" loading="lazy">
+        <img src="img/7.jpg" alt="Mesa redonda de madera con sillas para los talleres" loading="lazy">
+      </div>
+    </div>
+    <form class="plaza" data-wa="34641780816" data-intro="Hola Bloom, quería información o una plaza en un taller:">
+      <h3>Pide plaza</h3>
+      <p class="sub">Se abre WhatsApp con tus datos escritos y te contestamos con días y plazas libres.</p>
+      <label>Taller
+        <select name="taller" data-etiqueta="Taller" required>
+          <option value="">Elige…</option>
+          <option>Extraescolar de dibujo</option>
+          <option>Artes plásticas para peques</option>
+          <option>Otros cursos</option>
+          <option>Aún no lo sé, quiero información</option>
+        </select>
+      </label>
+      <label>Edad del peque
+        <input type="number" name="edad" data-etiqueta="Edad" min="2" max="99" inputmode="numeric" placeholder="Ej. 7">
+      </label>
+      <label>Tu nombre
+        <input name="nombre" data-etiqueta="Nombre" autocomplete="name" required placeholder="Madre, padre o tutor">
+      </label>
+      <label>Nombre del peque
+        <input name="peque" data-etiqueta="Peque" placeholder="Opcional">
+      </label>
+      <label class="ancho">Algo más
+        <textarea name="detalles" data-etiqueta="Detalles" placeholder="Días que os van bien, si ya dibuja, alergias a materiales…"></textarea>
+      </label>
+      <button class="boton lila" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p class="nota">También puedes llamar al <a href="tel:+34641780816">641 78 08 16</a>.</p>
+    </form>
+  </div>
+</section>
+
+
+
+<section class="visita" id="visita" aria-labelledby="t-horari">
+  <div class="wrap">
+    <div>
+      <div class="puerta">
+        <h2 id="t-horari" class="colores" aria-label="Horari"><span>H</span><span>O</span><span>R</span><span>A</span><span>R</span><span>I</span></h2>
+        <table class="horari">
+          <tr><th colspan="2">Mañanas</th></tr>
+          <tr><td>Lunes, miércoles y jueves</td><td>10:30 – 13:30</td></tr>
+          <tr><td>Martes y viernes</td><td>11:00 – 14:00</td></tr>
+          <tr><th colspan="2">Tardes</th></tr>
+          <tr><td>Lunes a viernes</td><td>17:45 – 20:00</td></tr>
+          <tr><th colspan="2">Sábados</th></tr>
+          <tr><td>En diciembre</td><td>Abierto</td></tr>
+        </table>
+        <p class="aviso">Copiado de la puerta de la tienda. Google Maps muestra otro horario: confírmalo por WhatsApp si vienes a hacer algo concreto.</p>
+        <p class="redes"><a href="https://www.instagram.com/bloomespaicreatiu/">@bloomespaicreatiu</a></p>
+      </div>
+      <address>Carrer de Sant Antoni, 32 · 08330 Premià de Mar<br>Tel. y WhatsApp <a href="tel:+34641780816">641 78 08 16</a></address>
+      <div class="acciones">
+        <a class="boton lila" href="https://wa.me/34641780816"><svg><use href="#wa"/></svg>WhatsApp</a>
+        <a class="boton claro" href="https://www.google.com/maps/search/?api=1&query=Bloom+espai+creatiu+Carrer+de+Sant+Antoni+32+Premi%C3%A0+de+Mar">Cómo llegar</a>
+      </div>
+    </div>
+    <iframe class="mapa" title="Mapa: Bloom en el Carrer de Sant Antoni 32, Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=Carrer+de+Sant+Antoni+32+Premi%C3%A0+de+Mar&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg viewBox="0 0 470 120" aria-hidden="true"><use href="#logo"/></svg>
+    <span>Botiga · Espai creatiu · Taller · Carrer de Sant Antoni, 32 · Premià de Mar</span>
+    <span>Propuesta de web: talleres y horario pendientes de confirmar.</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
+  Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
+})();
+</script>
+</body>
+</html>

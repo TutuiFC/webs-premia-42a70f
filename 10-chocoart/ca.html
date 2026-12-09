@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ChocoArt · Pastisseria i bomboneria a Premià de Mar</title>
+<meta name="description" content="Pastisseria d'inspiració francesa i bomboneria artesana a Premià de Mar. Tot d'elaboració pròpia: pastissos de fruita, pastís de poma, coca de Llavaneres i capses de bombons.">
+<meta name="theme-color" content="#8A665D">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="ca" href="ca.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Colores tomados de la fachada de Joan Prim, 67:
+   pared estucada rosa-marrón, rótulo blanco, letras frambuesa,
+   letras pequeñas gris chocolate, bandejas-estrella doradas de la vitrina
+   y el marco fucsia del cartel de horario. */
+:root{
+  --pared:#8A665D;        /* estuco de la fachada, a la sombra del toldo */
+  --pared-clara:#B39189;
+  --pared-honda:#6B4D46;
+  --rotulo:#FBFAF8;       /* el blanco del letrero */
+  --frambuesa:#C2306A;    /* las letras CHOCOART */
+  --fucsia:#D9407A;       /* el marco del cartel */
+  --letra:#4A3B39;        /* PASTELERÍA · BOMBONERÍA */
+  --letra-suave:#6E5F5C;
+  --oro:#C99A3B;          /* bandejas-estrella */
+  --cristal:#E7E3E1;      /* baldas de la vitrina */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--rotulo);color:var(--letra);font:400 18px/1.6 "Jost",system-ui,sans-serif;font-feature-settings:"tnum" 0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+::selection{background:var(--frambuesa);color:#fff}
+:focus-visible{outline:3px solid var(--frambuesa);outline-offset:3px}
+html{scrollbar-color:var(--pared-clara) var(--rotulo)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px);letter-spacing:.06em;text-transform:uppercase;color:var(--frambuesa)}
+h3{font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+p{text-wrap:pretty}
+.lead{font-size:20px;max-width:52ch}
+
+/* Estrella de las bandejas de la vitrina */
+.estrella{width:1em;height:1em;fill:var(--oro);flex:none}
+
+/* ---------- Cabecera ---------- */
+.cap{background:var(--rotulo);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--cristal)}
+.cap .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.marca{text-decoration:none;font:700 24px/1 "Jost";letter-spacing:.06em;color:var(--frambuesa)}
+.cap nav{margin-left:auto;display:flex;gap:26px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.cap nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.cap nav a:hover{color:var(--frambuesa);border-color:var(--frambuesa)}
+.boton{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:500 15px/1 "Jost";letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:2px solid currentColor;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.boton svg{width:18px;height:18px;fill:currentColor;flex:none}
+.boton.lleno{background:var(--frambuesa);border-color:var(--frambuesa);color:#fff}
+.boton.lleno:hover{background:var(--letra);border-color:var(--letra)}
+.boton.linea:hover{background:var(--rotulo);color:var(--letra);border-color:var(--rotulo)}
+.cap .boton{padding:10px 16px;font-size:13px}
+.idioma{order:4;display:flex;font-size:13px;font-weight:600;letter-spacing:.14em;border:2px solid var(--letra)}
+.idioma a,.idioma span{padding:7px 9px;text-decoration:none;line-height:1}
+.idioma span{background:var(--letra);color:var(--rotulo)}
+.idioma a:hover{color:var(--frambuesa)}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--letra);color:var(--letra);padding:8px 14px;font:500 13px "Jost";letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+@media (max-width:900px){
+  .cap .boton{display:none}
+  .menu-btn{display:block;margin-left:0;order:5}
+  .idioma{margin-left:auto}
+  .cap nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--rotulo);flex-direction:column;gap:0;border-bottom:1px solid var(--cristal)}
+  .cap nav.abierto{display:flex}
+  .cap nav a{padding:16px 24px;border:0;border-top:1px solid var(--cristal)}
+}
+
+/* ---------- Fachada (portada) ---------- */
+.fachada{background:var(--pared);color:#fff;padding:56px 0 0;overflow:hidden}
+.letrero{background:var(--rotulo);padding:clamp(26px,4vw,48px) clamp(20px,4vw,56px) clamp(22px,3vw,36px);text-align:center}
+.letrero h1{color:var(--frambuesa);font-weight:700;font-size:clamp(36px,11vw,132px);letter-spacing:.03em;line-height:1;margin-right:-.03em}
+.letrero h1 span{display:inline-block;animation:letra .9s var(--ease) both}
+.letrero .sub{display:flex;justify-content:space-between;align-items:flex-start;max-width:760px;margin:clamp(12px,2vw,20px) auto 0;color:var(--letra);font-weight:500;font-size:clamp(14px,2vw,24px);letter-spacing:.32em;text-transform:uppercase}
+.letrero .sub span:first-child{margin-top:.85em}
+@media (max-width:520px){.letrero h1{font-size:12.4vw;letter-spacing:.02em;margin-right:-.02em}.letrero .sub{letter-spacing:.2em}}
+@keyframes letra{from{transform:translateY(.12em);opacity:.25}to{transform:none;opacity:1}}
+.escaparate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;padding:56px 0 0;align-items:center}
+.escaparate .texto{padding-bottom:40px}
+.escaparate .texto p{font-size:clamp(21px,2.1vw,27px);line-height:1.42;margin:0 0 32px;max-width:30ch}
+.escaparate .texto p.estado{display:flex;font-size:16px;margin-bottom:18px;letter-spacing:.04em;max-width:none}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.cristales{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;background:#d9d6d4;padding:10px 10px 0}
+.cristales img{width:100%;height:100%;object-fit:cover}
+.cristales .alta{aspect-ratio:3/4;max-height:600px}
+.cristales .lado{display:grid;grid-template-rows:1fr 1fr;gap:10px}
+@media (max-width:860px){
+  .escaparate{grid-template-columns:1fr;gap:36px}
+  .escaparate .texto{padding-bottom:0}
+}
+
+/* ---------- Vitrina ---------- */
+.vitrina{padding:104px 0 96px}
+.vitrina .intro{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.vitrina .intro p{margin:0;max-width:44ch;color:var(--letra-suave)}
+.balda{margin-top:48px}
+.balda h3{margin-bottom:20px}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;padding-bottom:26px;border-bottom:8px solid var(--cristal);position:relative;isolation:isolate}
+.fila>.bandeja{position:absolute;z-index:-1;left:-46px;bottom:-14px;width:118px;height:118px;fill:var(--oro);transform:rotate(-10deg)}
+.pieza{margin:0;display:flex;flex-direction:column}
+.pieza img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cristal);transition:transform .6s var(--ease)}
+.pieza:hover img{transform:translateY(-6px)}
+.pieza figcaption{position:relative;align-self:center;width:calc(100% - 36px);margin-top:-26px;background:var(--rotulo);border:1px solid var(--letra);padding:10px 12px 11px;text-align:center;font-size:16px;line-height:1.3;transition:transform .6s var(--ease)}
+.pieza:hover figcaption{transform:translateY(-6px)}
+.pieza figcaption b{display:block;font-weight:500;font-size:17px}
+.pieza figcaption span{color:var(--letra-suave);font-size:15px}
+@media (max-width:760px){
+  .fila{grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 22px;scrollbar-width:thin}
+  .fila>.bandeja{left:-30px}
+  .pieza{scroll-snap-align:start}
+}
+
+/* ---------- La de manzana ---------- */
+.manzana{background:var(--rotulo);padding:0 0 110px}
+.manzana .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.manzana .fotos{position:relative}
+.manzana .fotos .grande{width:86%;aspect-ratio:4/5;object-fit:cover}
+.manzana .fotos .peque{position:absolute;right:0;bottom:-48px;width:44%;aspect-ratio:3/4;object-fit:cover;border:10px solid var(--rotulo)}
+.manzana blockquote{margin:36px 0 0;padding:0;font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-style:italic;color:var(--letra)}
+.manzana cite{display:block;margin-top:12px;font-style:normal;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--letra-suave)}
+.manzana .tambien{margin-top:36px;padding-top:22px;border-top:1px solid var(--cristal);color:var(--letra-suave)}
+@media (max-width:860px){.manzana .wrap{grid-template-columns:1fr;gap:80px}}
+
+/* ---------- Cartel (como el de la puerta) ---------- */
+.cartel{border:clamp(14px,2vw,22px) solid var(--fucsia);background:var(--rotulo);color:var(--letra);text-align:center;padding:clamp(28px,4vw,48px) clamp(20px,3vw,40px)}
+.cartel .pre{font-style:italic;font-size:20px;margin:0 0 8px;color:var(--letra-suave)}
+.cartel .nombre{color:var(--frambuesa);font-weight:700;font-size:clamp(30px,3.4vw,42px);letter-spacing:.06em;margin:0 0 22px}
+
+/* ---------- Navidad ---------- */
+.navidad{background:var(--pared);color:#fff;padding:104px 0}
+.navidad .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.navidad .cajas{width:100%;aspect-ratio:4/5;object-fit:cover}
+.navidad .cartel h2{font-size:clamp(34px,4vw,52px);margin-bottom:20px}
+.navidad .cartel h2 .pre{display:block;font-size:20px;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;color:var(--letra-suave);margin-bottom:10px}
+.navidad .cartel p{margin:0 auto 14px;max-width:34ch}
+.navidad .cartel .boton{margin-top:12px}
+@media (max-width:860px){.navidad .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- Encargos ---------- */
+.encargos{padding:104px 0}
+.encargos .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}
+.encargos ol{list-style:none;counter-reset:paso;padding:0;margin:28px 0 0}
+.encargos ol li{counter-increment:paso;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--cristal)}
+.encargos ol li::before{content:counter(paso);color:var(--frambuesa);font-weight:500;font-size:22px;line-height:1.2}
+form.pedido{background:var(--pared);color:#fff;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;align-content:start}
+.pedido label{display:grid;gap:8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.pedido .ancho{grid-column:1/-1}
+.pedido input,.pedido select,.pedido textarea{font:400 18px "Jost";color:var(--letra);background:var(--rotulo);border:0;border-bottom:3px solid transparent;padding:12px 14px;border-radius:0;width:100%;caret-color:var(--frambuesa);transition:border-color .25s var(--ease)}
+.pedido input:focus,.pedido select:focus,.pedido textarea:focus{outline:none;border-bottom-color:var(--frambuesa)}
+.pedido input:user-invalid{border-bottom-color:#ffb3cb}
+.pedido textarea{min-height:96px;resize:vertical}
+.pedido ::placeholder{color:#786866}
+.pedido .boton{justify-self:start;background:var(--rotulo);color:var(--frambuesa);border-color:var(--rotulo);cursor:pointer}
+.pedido .boton:hover{background:var(--frambuesa);color:#fff;border-color:var(--frambuesa)}
+.pedido .nota{grid-column:1/-1;margin:0;font-size:15px;text-transform:none;letter-spacing:0;font-weight:400;color:#fff}
+@media (max-width:860px){.encargos .wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:520px){form.pedido{grid-template-columns:1fr}}
+
+/* ---------- Opiniones ---------- */
+.opiniones{padding:0 0 104px}
+.opiniones .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 72px;align-items:start}
+.opiniones .wrap{border-top:1px solid var(--cristal);padding-top:56px}
+.opiniones .destacada cite b{color:var(--frambuesa);font-weight:600}
+.opiniones blockquote{margin:0}
+.opiniones .destacada{font-size:clamp(28px,3.2vw,42px);line-height:1.2;font-style:italic}
+.opiniones .resto blockquote{font-size:20px;line-height:1.4;font-style:italic;padding:18px 0;border-bottom:1px solid var(--cristal)}
+.opiniones .resto blockquote:first-child{padding-top:6px}
+.opiniones cite{display:block;margin-top:8px;font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--letra-suave)}
+@media (max-width:860px){.opiniones .wrap{grid-template-columns:1fr}}
+
+/* ---------- Visita: horario + mapa ---------- */
+.visita{background:var(--pared);color:#fff;padding:104px 0}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.horario-cartel table{margin:0 auto;border-collapse:collapse;font-size:17px}
+.horario-cartel td{padding:3px 0;display:block}
+.horario-cartel tr{display:block;margin-bottom:14px}
+.horario-cartel td:first-child{font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.horario-cartel tr.hoy td:first-child{color:var(--frambuesa)}
+.horario-cartel tr.hoy td:first-child::after{content:"  · avui";text-transform:none;letter-spacing:0;font-weight:400;opacity:1}
+.horario-cartel .contacto{margin:26px 0 0;font-size:15px;line-height:1.7}
+.horario-cartel .contacto a{color:var(--letra)}
+.horario-cartel p[data-abierto]{margin:0 0 20px;font-size:15px}
+.donde{display:grid;gap:24px}
+.donde .pareja{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:10px}
+.donde .pareja img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.donde .mapa{aspect-ratio:auto;height:100%;min-height:280px;background:var(--pared-honda);filter:saturate(.7) sepia(.15)}
+.donde h2{color:#fff}
+.donde p{margin:0;font-size:19px}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr}.donde .pareja{grid-template-columns:1fr}.donde .mapa{min-height:300px}}
+
+footer{background:var(--pared-honda);color:#eadcd8;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .marca{color:#fff;font-size:18px}
+
+.visor img{border-radius:0}
+.visor button{border-radius:0;display:grid;place-items:center}
+.visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:square}
+[data-abierto].esta-abierto::before{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.letrero h1 span{animation:none}.pieza:hover img,.pieza:hover figcaption{transform:none}}
+</style>
+</head>
+<body data-horario='{"0":[["10:00","15:00"]],"3":[["10:30","14:30"],["17:00","20:30"]],"4":[["10:30","14:30"],["17:00","20:30"]],"5":[["10:30","14:30"],["17:00","20:30"]],"6":[["10:30","14:30"],["17:00","20:30"]]}'>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrella" viewBox="0 0 24 24"><path d="M12 1.8l2.95 6.6 7.2.75-5.4 4.85 1.53 7.08L12 17.45l-6.28 3.63 1.53-7.08-5.4-4.85 7.2-.75z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+</svg>
+<a class="salta" href="#contenido">Salta al contingut</a>
+
+<header class="cap">
+  <div class="wrap">
+    <a class="marca" href="#">CHOCOART</a>
+    <div class="idioma" aria-label="Idioma"><a href="index.html" hreflang="es" lang="es" title="Castellano">ES</a><span aria-current="true">CA</span></div>
+    <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" data-menu aria-label="Seccions">
+      <a href="#vitrina">Vitrina</a><a href="#navidad">Nadal</a><a href="#encargos">Encàrrecs</a><a href="#visita">Horari</a>
+    </nav>
+    <a class="boton lleno" href="https://wa.me/34676775201"><svg><use href="#wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="fachada" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="letrero">
+      <h1 id="titulo" aria-label="Chocoart"><span>C</span><span style="animation-delay:.05s">H</span><span style="animation-delay:.1s">O</span><span style="animation-delay:.15s">C</span><span style="animation-delay:.2s">O</span><span style="animation-delay:.25s">A</span><span style="animation-delay:.3s">R</span><span style="animation-delay:.35s">T</span></h1>
+      <p class="sub"><span>Pastisseria</span><span>Bomboneria</span></p>
+    </div>
+    <div class="escaparate">
+      <div class="texto">
+        <p class="estado" data-abierto>Carrer de Joan Prim, 67 · Premià de Mar</p>
+        <p>Pastisseria d'inspiració francesa, tot d'elaboració pròpia. Pastissos de fruita, bombons artesans i un pastís de poma que la gent torna a demanar.</p>
+        <div class="acciones">
+          <a class="boton lleno" href="#encargos">Encarregar un pastís</a>
+          <a class="boton linea" href="#vitrina">Veure la vitrina</a>
+        </div>
+      </div>
+      <div class="cristales">
+        <img class="alta" src="img/g9.jpg" alt="La vitrina de ChocoArt: pastissos de fruits vermells, de xocolata i una filera de pastissets amb gerds" fetchpriority="high">
+        <div class="lado">
+          <img src="img/8.jpg" alt="Pastissos sencers a la vitrina i safates daurades en forma d'estrella">
+          <img src="img/6.jpg" alt="Tres prestatges de vitrina amb pastissos, tartaletes i safates-estrella">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vitrina" id="vitrina" aria-labelledby="t-vitrina">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="t-vitrina">A la vitrina</h2>
+      <p>Canvia amb la temporada i amb el que surt cada dia de l'obrador. Toca una foto per veure-la gran.</p>
+    </div>
+    <div data-galeria>
+      <div class="balda">
+        <h3>Pastissos sencers</h3>
+        <div class="fila"><svg class="bandeja" aria-hidden="true"><use href="#estrella"/></svg>
+          <figure class="pieza"><img src="img/2.jpg" alt="Pastís de fruits vermells amb gerds i móres" loading="lazy"><figcaption><b>Fruits vermells</b><span>Gerd, móra i nabiu</span></figcaption></figure>
+          <figure class="pieza"><img src="img/5.jpg" alt="Pastís de xocolata amb maduixes i fruita al centre" loading="lazy"><figcaption><b>Xocolata i fruita</b><span>Per als de xocolata</span></figcaption></figure>
+          <figure class="pieza"><img src="img/g6.jpg" alt="Pastís de fruita glacejada amb physalis i romaní" loading="lazy"><figcaption><b>Fruita glacejada</b><span>Segons la temporada</span></figcaption></figure>
+          <figure class="pieza"><img src="img/9.jpg" alt="Pastís de temporada glacejat amb fruits daurats" loading="lazy"><figcaption><b>De temporada</b><span>Pregunta quin toca</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="balda">
+        <h3>Pastissets i tartaletes</h3>
+        <div class="fila"><svg class="bandeja" aria-hidden="true"><use href="#estrella"/></svg>
+          <figure class="pieza"><img src="img/3.jpg" alt="Tartaleta de gerds i tartaleta de nabius" loading="lazy"><figcaption><b>Tartaletes</b><span>Gerd i nabiu</span></figcaption></figure>
+          <figure class="pieza"><img src="img/g3.jpg" alt="Milfulls de gerds en filera sobre la vitrina" loading="lazy"><figcaption><b>Milfulls de gerds</b><span>Full, crema i fruita</span></figcaption></figure>
+          <figure class="pieza"><img src="img/g2.jpg" alt="Tartaleta de gerds i pastís de xocolata" loading="lazy"><figcaption><b>Gerd i xocolata</b><span>De dos en dos</span></figcaption></figure>
+          <figure class="pieza"><img src="img/g5.jpg" alt="Dos pastissets al costat d'una tassa de cafè" loading="lazy"><figcaption><b>Per al cafè</b><span>Petits i per al moment</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="balda">
+        <h3>Bombons i coques</h3>
+        <div class="fila"><svg class="bandeja" aria-hidden="true"><use href="#estrella"/></svg>
+          <figure class="pieza"><img src="img/7.jpg" alt="Bombons artesans en càpsules de paper" loading="lazy"><figcaption><b>Bombons</b><span>Fets aquí, un a un</span></figcaption></figure>
+          <figure class="pieza"><img src="img/g7.jpg" alt="Coca de Llavaneres amb pinyons i crema" loading="lazy"><figcaption><b>Coca de Llavaneres</b><span>Crema i pinyons</span></figcaption></figure>
+          <figure class="pieza"><img src="img/g4.jpg" alt="Capsa amb quatre tartaletes variades" loading="lazy"><figcaption><b>Capsa variada</b><span>Per endur-se a casa</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manzana" aria-labelledby="t-manzana">
+  <div class="wrap">
+    <div class="fotos">
+      <img class="grande" src="img/g11.jpg" alt="Pastís de poma individual amb gerd i pètals, a la mà" loading="lazy">
+      <img class="peque" src="img/g1.jpg" alt="Capsa amb tres pastissos individuals de poma" loading="lazy">
+    </div>
+    <div>
+      <h2 id="t-manzana">El de poma</h2>
+      <p class="lead">El que els clients anomenen «únic» i el que més surt a les seves opinions. Hi ha qui ve només a buscar-lo.</p>
+      <blockquote lang="es">«Increíble tarta de manzana, repetiremos una y mil veces.»<cite>Opinió a Google</cite></blockquote>
+      <p class="tambien">I si véns per primera vegada, demana també la coca de Llavaneres i la tartaleta de gerds.</p>
+    </div>
+  </div>
+</section>
+
+<section class="navidad" id="navidad" aria-labelledby="t-navidad">
+  <div class="wrap">
+    <img class="cajas" src="img/4.jpg" alt="Cinc capses daurades de bombons artesans amb llaços" loading="lazy">
+    <div class="cartel">
+      <h2 id="t-navidad"><span class="pre">Per a aquestes festes</span>Capses de bombons</h2>
+      <p>Bombons d'elaboració pròpia en capsa daurada, per regalar o per a la sobretaula de Nadal.</p>
+      <p>Encarrega-les per WhatsApp i te les tindrem a punt.</p>
+      <a class="boton lleno" href="#encargos">Encarregar una capsa</a>
+    </div>
+  </div>
+</section>
+
+<section class="encargos" id="encargos" aria-labelledby="t-encargos">
+  <div class="wrap">
+    <div>
+      <h2 id="t-encargos">Encàrrecs</h2>
+      <p class="lead">Pastissos d'aniversari, dinars familiars o una capsa per regalar. Omple això i s'obrirà WhatsApp amb el missatge escrit.</p>
+      <ol>
+        <li>Explica'ns què vols i per a quantes persones.</li>
+        <li>T'ho confirmem per WhatsApp.</li>
+        <li>Passes a recollir-ho el dia que diguis, de dimecres a diumenge.</li>
+      </ol>
+      <p>Prefereixes trucar? <a href="tel:+34934974532">934 97 45 32</a></p>
+    </div>
+    <form class="pedido" data-wa="34676775201" data-intro="Hola ChocoArt, voldria fer un encàrrec:">
+      <label>Què vols
+        <select name="que" data-etiqueta="Encàrrec" required>
+          <option value="">Tria…</option>
+          <option>Pastís d'aniversari</option>
+          <option>Pastís de poma</option>
+          <option>Pastís de fruits vermells</option>
+          <option>Capsa de bombons</option>
+          <option>Capsa de pastissets</option>
+          <option>Una altra cosa (ho explico a sota)</option>
+        </select>
+      </label>
+      <label>Persones
+        <input name="personas" data-etiqueta="Per a" type="number" min="1" max="200" inputmode="numeric" placeholder="Ex. 8">
+      </label>
+      <label>Dia de recollida
+        <input name="dia" data-etiqueta="Recollida" type="date" required>
+      </label>
+      <label>El teu nom
+        <input name="nombre" data-etiqueta="Nom" autocomplete="given-name" required placeholder="Per apuntar-ho">
+      </label>
+      <label class="ancho">Detalls
+        <textarea name="detalles" data-etiqueta="Detalls" placeholder="Text al pastís, espelmes, sense fruits secs…"></textarea>
+      </label>
+      <button class="boton" type="submit"><svg><use href="#wa"/></svg>Envia per WhatsApp</button>
+      <p class="nota">Dilluns i dimarts tanquem: si el dia de recollida cau en dilluns o dimarts, te'n proposarem un altre.</p>
+    </form>
+  </div>
+</section>
+
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <blockquote class="destacada" lang="es">«Creo que es la mejor pastelería que he probado. La imagen habla por sí sola.»<cite id="t-opiniones">Opinió a Google · <b>4,9 sobre 5</b> amb 39 ressenyes</cite></blockquote>
+    <div class="resto">
+      <blockquote lang="es">«La coca de Llavaneres súper buena y la tartaleta de frambuesa buenísima.»<cite>Opinió a Google</cite></blockquote>
+      <blockquote lang="es">«El pastel increíble de sabor y la presentación, un 10.»<cite>Opinió a Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-horario">
+  <div class="wrap">
+    <div class="cartel horario-cartel">
+      <p class="pre" id="t-horario">Horari</p>
+      <p class="nombre">CHOCOART</p>
+      <p data-abierto></p>
+      <table>
+        <tr data-dia="1,2"><td>Dilluns, dimarts</td><td>Tancat</td></tr>
+        <tr data-dia="3,4,5,6"><td>Dimecres a dissabte</td><td>10:30 – 14:30 · 17:00 – 20:30</td></tr>
+        <tr data-dia="0"><td>Diumenge</td><td>10:00 – 15:00</td></tr>
+      </table>
+      <p class="contacto">
+        Tel. <a href="tel:+34934974532">934 97 45 32</a><br>
+        Tel. <a href="https://wa.me/34676775201">676 77 52 01</a> WhatsApp<br>
+        <a href="https://www.instagram.com/lary_choco_art_tienda/">@lary_choco_art_tienda</a><br>
+        <a href="mailto:chocoart.tienda@gmail.com">chocoart.tienda@gmail.com</a>
+      </p>
+    </div>
+    <div class="donde">
+      <h2>Carrer de Joan Prim, 67</h2>
+      <p>Al centre de Premià de Mar. Busca el rètol blanc amb les lletres roses.</p>
+      <div class="pareja">
+        <img src="img/1.jpg" alt="Façana de ChocoArt amb la pastissera a la porta, al costat de la vitrina" loading="lazy">
+        <iframe class="mapa" title="Mapa: ChocoArt al carrer de Joan Prim 67, Premià de Mar" loading="lazy" src="https://www.google.com/maps?q=ChocoArt+Carrer+de+Joan+Prim+67+Premi%C3%A0+de+Mar&hl=ca&output=embed"></iframe>
+      </div>
+      <div class="acciones">
+        <a class="boton linea" href="https://www.google.com/maps/search/?api=1&query=ChocoArt+Carrer+de+Joan+Prim+67+Premi%C3%A0+de+Mar">Com arribar-hi</a>
+        <a class="boton linea" href="tel:+34934974532"><svg><use href="#tel"/></svg>Truca</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="marca">CHOCOART</span>
+    <span>Pastisseria · Bomboneria · Carrer de Joan Prim, 67 · 08330 Premià de Mar</span>
+    <span>Proposta de web: continguts pendents de confirmar amb la pastisseria.</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+/* Visor: icones dibuixades en lloc de glifs */
+(function(){var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});})();
+/* El dia de recollida no pot ser anterior a avui */
+(function(){var d=document.querySelector('input[name="dia"]');if(!d)return;var h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);})();
+</script>
+</body>
+</html>

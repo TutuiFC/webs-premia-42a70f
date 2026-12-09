@@ -1,0 +1,304 @@
+/* La Perle · la fachada de la esquina.
+   Revoque ocre como fondo, rótulos negros de arco rebajado con letras doradas,
+   el verde de las persianas para actuar y la vidriera de cuadros como único color vivo. Todo plano. */
+:root{
+  --revoque:#e3bf88;
+  --revoque-claro:#ecd0a4;
+  --negro:#17130f;
+  --oro:#d6aa50;
+  --oro-apagado:rgba(214,170,80,.09);
+  --persiana:#2a5640;
+  --persiana-osc:#22473a;
+  --piedra:#a9a296;
+  --piedra-claro:#cdc6ba;
+  --texto:#1f1913;
+  --suave:#4d3f2f;
+  --v-verde:#86a956;--v-mel:#e2b54c;--v-ambar:#cf913a;--v-rosa:#a8706a;--v-granate:#7f4a42;
+  --ancho:1280px;
+  --borde:32px;
+  --g:40px;
+  --expo:cubic-bezier(.16,1,.3,1);
+  --alto-cab:64px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--negro) var(--revoque)}
+body{margin:0;background:var(--revoque);color:var(--texto);font:400 18px/1.55 "Hanken Grotesk",system-ui,sans-serif;caret-color:var(--persiana);accent-color:var(--persiana);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+::selection{background:var(--negro);color:var(--oro)}
+:focus-visible{outline:2.5px solid var(--negro);outline-offset:3px}
+h1,h2,h3,p,ul,figure,table{margin:0}
+ul{padding:0;list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.salta{font-weight:700}
+.ancho{max-width:var(--ancho);margin:0 auto;padding:0 var(--borde)}
+
+/* ——— El rótulo: tablero negro con arco rebajado, letras de pan de oro ——— */
+.rotulo{display:inline-block;background:var(--negro);color:var(--oro);font:700 clamp(28px,3.2vw,44px)/1 "Rokkitt",serif;letter-spacing:.14em;text-transform:uppercase;padding:30px 42px 16px;border-radius:50% 50% 0 0 / 26px 26px 0 0}
+
+.rotulo.rotulo-xl{max-width:100%;font-size:clamp(40px,4.3vw,62px);padding:36px 44px 18px;border-radius:50% 50% 0 0 / 34px 34px 0 0}
+
+/* ——— Botones ——— */
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;background:var(--persiana);color:var(--revoque);border:2px solid var(--persiana);font:700 18px/1.1 "Rokkitt",serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.boton:hover{background:var(--negro);border-color:var(--negro);color:var(--oro)}
+.boton:active{background:var(--negro);border-color:var(--negro);color:var(--oro)}
+a,button{-webkit-tap-highlight-color:rgba(23,19,15,.12)}
+.enlace{font:700 18px/1.1 "Rokkitt",serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;padding:14px 0;display:inline-block}
+.enlace:hover{text-decoration-thickness:4px}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+
+/* ——— Franja superior ——— */
+.franja{position:sticky;top:0;z-index:30;background:var(--negro);color:var(--oro)}
+.franja :focus-visible{outline-color:var(--oro)}
+.franja-in{display:flex;align-items:center;gap:32px;height:var(--alto-cab);max-width:var(--ancho);margin:0 auto;padding:0 var(--borde)}
+.franja-logo img{height:44px;width:auto}
+.franja-nav{display:flex;gap:28px;margin-left:auto}
+.franja-nav a{font:700 15px/1 "Rokkitt",serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.franja-nav a:hover{border-bottom-color:var(--oro)}
+.idiomas{display:flex;gap:2px}
+.idiomas button{font:700 14px/1 "Rokkitt",serif;letter-spacing:.1em;color:var(--oro);background:none;border:1.5px solid transparent;padding:10px 9px 8px;min-height:38px;cursor:pointer;transition:border-color .2s}
+.idiomas button:hover{border-color:rgba(214,170,80,.6)}
+.idiomas button[aria-pressed="true"]{background:var(--oro);color:var(--negro);border-color:var(--oro)}
+:lang(ca) .horas tr.hoy th::after{content:" · avui"}
+.franja-tel{display:inline-block;padding:10px 0;color:var(--revoque);font-weight:700;font-size:16px;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.franja-tel:hover{text-decoration:underline}
+
+/* ——— La fachada ——— */
+.fachada{padding:56px 0 104px}
+.fachada-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--g);align-items:center;max-width:var(--ancho);margin:0 auto;padding:0 var(--borde)}
+.puerta{grid-column:1/8}
+.rotulo-grande{display:block;background:var(--negro);padding:46px 12% 30px;border-radius:50% 50% 0 0 / 74px 74px 0 0}
+.rotulo-grande img{width:min(76%,500px);margin:0 auto}
+.rotulo-sub{display:block;margin-top:14px;text-align:center;font:600 clamp(13px,1.25vw,17px)/1.2 "Rokkitt",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.marco{margin:22px 7% 0;padding:0 24px;background:var(--piedra)}
+.vidriera{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;background:#2b2a2d;padding:3px}
+.vidriera i{display:block;aspect-ratio:1/1.3;background:var(--v-verde);animation:panel .7s var(--expo) both;animation-delay:calc(var(--n,0) * 55ms)}
+.vidriera i[data-c="mel"]{background:var(--v-mel)}
+.vidriera i[data-c="ambar"]{background:var(--v-ambar)}
+.vidriera i[data-c="rosa"]{background:var(--v-rosa)}
+.vidriera i[data-c="granate"]{background:var(--v-granate)}
+@keyframes panel{from{opacity:.3}to{opacity:1}}
+.hueco{padding-top:10px;background:#2b2a2d}
+.hueco img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 62%}
+.fachada-texto{grid-column:8/13}
+.titular{font:700 clamp(38px,4.3vw,64px)/1.02 "Rokkitt",serif;letter-spacing:-.005em;color:var(--negro);text-wrap:balance}
+.entrada{font-size:20px;line-height:1.5;max-width:36ch;margin-top:22px;color:var(--texto)}
+.fachada-texto .cartel-abierto{margin:34px 0 30px}
+
+/* ——— El cartel de abierto: encendido o apagado ——— */
+.cartel-abierto{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:var(--negro);padding:20px 30px 14px;border-radius:50% 50% 0 0 / 18px 18px 0 0;min-width:260px}
+.cartel-palabra{font:800 34px/1 "Rokkitt",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-apagado);transition:color .8s var(--expo)}
+.cartel-abierto.encendido .cartel-palabra{color:var(--oro)}
+.cartel-abierto [data-abierto]{color:var(--revoque);font-size:14.5px;font-weight:600;text-align:center}
+.cartel-abierto [data-abierto]::before{display:none}
+
+/* ——— El obrador: la banda verde de las persianas ——— */
+.obrador{background:var(--persiana);color:var(--revoque);padding:104px 0 120px}
+.obrador :focus-visible{outline-color:var(--revoque)}
+.cabecera{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 40px}
+.cabecera-texto{max-width:36ch;font-size:18px;padding-bottom:6px}
+.enlace-claro{display:inline-block;margin-top:2px;padding:12px 0;font:700 16px/1.1 "Rokkitt",serif;letter-spacing:.08em;text-transform:uppercase;color:var(--revoque);text-decoration-thickness:2px;text-underline-offset:6px}
+.enlace-claro:hover{text-decoration-thickness:4px}
+.mostrador{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 24px;align-items:start;margin-top:56px}
+.mostrador figure{margin:0}
+.mostrador img{width:100%;object-fit:cover}
+.mostrador figcaption{margin-top:10px;font:700 17px/1.2 "Rokkitt",serif;letter-spacing:.1em;text-transform:uppercase}
+.m-a{grid-column:1/5;grid-row:span 2}.m-a img{aspect-ratio:1/1.9}
+.m-b{grid-column:5/10}.m-b img{aspect-ratio:4/3}
+.m-c{grid-column:10/13}.m-c img{aspect-ratio:3/4.1}
+.m-d{grid-column:5/8}.m-d img{aspect-ratio:1}
+.m-e{grid-column:8/10}.m-e img{aspect-ratio:2/3}
+.m-f{grid-column:10/13}.m-f img{aspect-ratio:1}
+.m-g{grid-column:1/4}.m-g img{aspect-ratio:1}
+.m-h{grid-column:4/9}.m-h img{aspect-ratio:4/3}
+.m-i{grid-column:9/11}.m-i img{aspect-ratio:2/3.2}
+.m-j{grid-column:11/13}.m-j img{aspect-ratio:2/3.2}
+
+/* ——— Desayunos ——— */
+.desayunos{padding:112px 0 120px}
+.desayunos-in{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:start}
+.des-texto{grid-column:8/13;grid-row:1}
+.des-texto .rotulo{display:table;margin-left:auto}
+.carta{margin-top:34px;border-top:2px solid var(--negro)}
+.carta li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px;padding:15px 0;border-bottom:2px solid var(--negro)}
+.carta li span:first-child{font:700 21px/1.2 "Rokkitt",serif;letter-spacing:.06em;text-transform:uppercase}
+.carta li span:last-child{color:var(--suave);font-size:17px}
+.opiniones{margin-top:40px;max-width:40ch}
+.nota-google{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.nota-google b{font:800 68px/1 "Rokkitt",serif;color:var(--negro)}
+.nota-google span{font-weight:600;color:var(--suave)}
+.des-1{grid-column:1/4;grid-row:1;margin-top:120px}
+.des-2{grid-column:4/8;grid-row:1}
+.des-1 img{width:100%;aspect-ratio:2/3.4;object-fit:cover}
+.des-2 img{width:100%;aspect-ratio:3/4.3;object-fit:cover}
+
+/* ——— La esquina: la piedra de la puerta ——— */
+.esquina{background:var(--piedra-claro);padding:112px 0 120px}
+.esquina-in{display:grid;grid-template-columns:repeat(12,1fr);gap:40px var(--g);align-items:start}
+.es-casa{grid-column:8/13;grid-row:1/3}
+.es-casa img{width:100%;aspect-ratio:1245/1400;object-fit:cover}
+.es-texto{grid-column:1/7;grid-row:1}
+.es-texto p:last-child{margin-top:16px;max-width:52ch}
+.es-puerta{grid-column:1/3;grid-row:2;align-self:end}
+.es-puerta img{width:100%;aspect-ratio:2/3.2;object-fit:cover;object-position:50% 30%}
+.es-mural{grid-column:3/7;grid-row:2;align-self:end}
+.es-mural img{width:100%}
+
+/* ——— Encargos ——— */
+.encargos{padding:112px 0 120px}
+.encargos-in{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:start}
+.enc-texto{grid-column:8/13;grid-row:1}
+.enc-foto{margin-top:36px;max-width:360px}
+.enc-foto img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 45%}
+.pedido{grid-column:1/7;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;padding-top:24px;border-top:2px solid var(--negro);margin-top:30px}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo span{font:700 15px/1.2 "Rokkitt",serif;letter-spacing:.1em;text-transform:uppercase;color:var(--negro)}
+.ancho-total{grid-column:1/-1}
+.campo input,.campo textarea{font:500 18px/1.4 "Hanken Grotesk",sans-serif;color:var(--texto);background:transparent;border:0;border-bottom:2px solid var(--negro);border-radius:0;padding:10px 0;min-height:48px;width:100%;outline:none;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.campo textarea{min-height:96px}
+.campo input::placeholder,.campo textarea::placeholder{color:#5f4e39;opacity:1}
+.campo input:focus,.campo textarea:focus{border-bottom-color:var(--persiana);box-shadow:0 2px 0 var(--persiana)}
+.campo input:focus-visible,.campo textarea:focus-visible{outline:2.5px solid var(--negro);outline-offset:4px}
+.campo input:user-invalid,.campo textarea:user-invalid{border-bottom-style:dashed;border-bottom-color:#8c2a1f}
+.campo input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:1;width:20px;height:20px;padding:0;background:center/20px no-repeat}
+.campo input[type="date"]::-webkit-calendar-picker-indicator{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2317130f' stroke-width='1.7'%3E%3Cpath d='M3 4.5h14v12H3zM3 8.5h14M7 2.5v4M13 2.5v4'/%3E%3C/svg%3E")}
+.campo input[type="time"]::-webkit-calendar-picker-indicator{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2317130f' stroke-width='1.7'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M10 5.5V10l3 2'/%3E%3C/svg%3E")}
+.pedido .boton{grid-column:1/-1;justify-self:start}
+.pedido-nota{grid-column:1/-1;font-size:16px;color:var(--suave)}
+.pedido-nota a{display:inline-block;padding:9px 0;font-weight:700;color:var(--negro)}
+
+/* ——— Horario: la placa negra con letras doradas ——— */
+.horario{padding:24px 0 120px}
+.horario-in{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:start}
+.placa{grid-column:1/8;background:var(--negro);color:var(--revoque);padding:64px 56px 48px;border-radius:50% 50% 0 0 / 56px 56px 0 0;font-variant-numeric:tabular-nums}
+.placa :focus-visible{outline-color:var(--oro)}
+.placa-titulo{text-align:center;font:700 clamp(44px,5.6vw,80px)/1 "Rokkitt",serif;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.placa-abierto{display:flex;margin:26px auto 0;padding:0;min-width:0;background:none;border-radius:0}
+.horas{width:100%;border-collapse:collapse;margin:30px 0 18px}
+.horas th,.horas td{padding:16px 0;border-bottom:1.5px solid rgba(214,170,80,.45);text-align:left;vertical-align:baseline}
+.horas tr:first-child th,.horas tr:first-child td{border-top:1.5px solid rgba(214,170,80,.45)}
+.horas th{font:700 21px/1.2 "Rokkitt",serif;letter-spacing:.08em;text-transform:uppercase;color:var(--oro);padding-right:16px}
+.horas td{text-align:right;font-size:18px;color:var(--revoque)}
+.horas tr.hoy th::after{content:" · hoy";font:600 15px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:var(--revoque)}
+.horas tr.hoy td{font-weight:700}
+.placa-nota{font-size:14px;color:#cdb38a;text-align:center}
+.hor-lado{grid-column:8/13;padding-top:56px}
+.horario .mapa{width:100%;aspect-ratio:1/1;border:2px solid var(--negro);background:var(--revoque-claro);display:block}
+.direccion{font-size:20px;font-weight:600;line-height:1.45;margin:22px 0 14px}
+
+/* ——— Pie: el rótulo de despedida, colgado sobre el revoque ——— */
+.pie{padding:24px 0 72px}
+.pie-in{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 40px;padding-top:56px}
+.pie-in::before{content:"";position:absolute;top:0;left:var(--borde);right:var(--borde);border-top:2px solid var(--negro)}
+.pie-rotulo{background:var(--negro);color:var(--revoque);text-align:center;padding:34px 48px 24px;border-radius:50% 50% 0 0 / 30px 30px 0 0;min-width:300px}
+.pie-rotulo :focus-visible{outline-color:var(--oro)}
+.pie-logo{width:150px;margin:0 auto 12px}
+.pie-rotulo p{font-size:16px}
+.pie-rotulo a{display:inline-block;padding:9px 0;text-decoration:none;font-weight:700;color:var(--oro)}
+.pie-nota{font-size:14px;color:var(--suave);max-width:40ch;padding-bottom:6px}
+
+/* ——— Visor de fotos (comun.css): recto, en la tinta del rótulo ——— */
+.visor::backdrop{background:rgba(23,19,15,.94)}
+.visor img{border-radius:0}
+.visor figcaption{color:var(--revoque);font-family:"Hanken Grotesk",sans-serif}
+.visor button{border-radius:0;background:var(--negro);color:var(--oro);border:2px solid var(--oro)}
+.visor button:hover{background:var(--oro);color:var(--negro)}
+.mostrador img{cursor:zoom-in}
+
+.barra-movil{display:none}
+
+@media (max-width:1100px){
+  .franja-nav{gap:20px}
+  .franja-tel{display:none}
+  .puerta{grid-column:1/8}
+  .fachada-texto{grid-column:8/13}
+}
+@media (max-width:900px){
+  :root{--g:24px;--borde:20px}
+  html{scroll-padding-top:calc(var(--alto-cab) + 60px)}
+  .franja-in{flex-wrap:wrap;height:auto;gap:0 20px}
+  .franja-logo,.franja-tel{display:flex;align-items:center;height:var(--alto-cab)}
+  .idiomas{margin-left:auto;align-items:center;height:var(--alto-cab)}
+  .franja-nav{order:3;flex:0 0 calc(100% + 2 * var(--borde));margin:0 calc(var(--borde) * -1);padding:0 var(--borde);gap:24px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;border-top:1px solid rgba(214,170,80,.28);scroll-snap-type:x proximity;scroll-padding-inline:var(--borde)}
+  .franja-nav::-webkit-scrollbar{display:none}
+  .franja-nav a{flex:none;font-size:14px;padding:14px 0 12px;scroll-snap-align:start}
+  .fachada{padding:28px 0 80px}
+  .puerta,.fachada-texto{grid-column:1/-1}
+  .fachada-texto{margin-top:40px}
+  .mostrador{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .mostrador figure{grid-column:auto;grid-row:auto}
+  .mostrador figure img{aspect-ratio:3/4}
+  .m-b,.m-h{grid-column:1/-1!important}
+  .m-a{order:1}.m-c{order:2}.m-b{order:3}.m-d{order:4}.m-e{order:5}.m-f{order:6}.m-g{order:7}.m-h{order:8}.m-i{order:9}.m-j{order:10}
+  .m-b img,.m-h img{aspect-ratio:4/3!important}
+  .des-texto,.enc-texto,.es-texto{grid-column:1/-1;grid-row:auto}
+  .pedido{grid-row:auto}
+  .placa,.hor-lado{grid-column:1/-1}
+  .hor-lado{padding-top:0}
+  .horario .mapa{aspect-ratio:4/3}
+  .des-1{grid-column:1/7;grid-row:auto;margin-top:0}
+  .des-2{grid-column:7/13;grid-row:auto;margin-top:48px}
+  .des-texto{order:-1}
+  .es-casa{grid-column:1/-1;grid-row:auto}
+  .es-texto{grid-row:auto}
+  .es-puerta{grid-column:1/5;grid-row:auto}
+  .es-mural{grid-column:5/13;grid-row:auto}
+  .pedido{grid-column:1/-1}
+  .enc-texto{order:-1}
+}
+@media (max-width:640px){
+  :root{--borde:16px;--alto-cab:58px}
+  body{font-size:17px;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .franja-logo img{height:42px}
+  /* La fachada en el móvil: rótulo, mensaje, la puerta, y el cartel con las acciones */
+  .fachada{padding:20px 0 64px}
+  .fachada-in{grid-template-columns:1fr}
+  .puerta,.fachada-texto{display:contents}
+  .rotulo-grande{order:1}
+  .titular{order:2;margin-top:28px;font-size:clamp(32px,9.2vw,40px)}
+  .fachada-texto .entrada{order:3;margin-top:14px;font-size:17.5px}
+  .marco{order:4;margin:28px 4% 0}
+  .fachada-texto .cartel-abierto{order:5;margin:28px 0 22px}
+  .fachada-texto .acciones{order:6}
+  .rotulo-grande img{width:min(64%,300px)}
+  .rotulo-sub{font-size:11.5px;letter-spacing:.16em;margin-top:10px}
+  .rotulo{padding:24px 28px 12px;border-radius:50% 50% 0 0 / 20px 20px 0 0}
+  .rotulo-grande{padding:26px 8% 18px;border-radius:50% 50% 0 0 / 38px 38px 0 0}
+  .marco{padding:0 14px}
+  .hueco img{aspect-ratio:4/3.4}
+  .entrada{font-size:18px}
+  .cartel-abierto{min-width:0;width:100%}
+  .acciones .boton{flex:1 1 100%}
+  .obrador,.desayunos,.esquina,.encargos{padding:76px 0 84px}
+  .horario{padding-bottom:48px}
+  .pie{padding-top:0}
+  .horario-in{padding-top:72px}
+  .mostrador figcaption{font-size:15px}
+  .nota-google b{font-size:54px}
+  .esquina-in{gap:20px 14px}
+  .es-puerta{grid-column:1/6;align-self:center}
+  .es-mural{grid-column:6/13;align-self:center}
+  .es-puerta img{aspect-ratio:3/4.2}
+  .enc-foto{max-width:none;margin-top:24px}
+  .enc-foto img{aspect-ratio:16/10;object-position:50% 52%}
+  .pedido{grid-template-columns:1fr}
+  .pedido .boton{width:100%}
+  .placa{padding:46px 22px 34px;border-radius:50% 50% 0 0 / 34px 34px 0 0}
+  .horas th,.horas td{display:block;text-align:left;border:0!important;padding:0}
+  .horas tr{display:block;padding:12px 0;border-bottom:1.5px solid rgba(214,170,80,.45)}
+  .rotulo.rotulo-xl{font-size:clamp(28px,9vw,40px);letter-spacing:.1em;padding:28px 26px 14px;border-radius:50% 50% 0 0 / 22px 22px 0 0}
+  .horas td{margin-top:4px}
+  .pie-rotulo{min-width:0;width:100%}
+  .barra-movil{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(58px + env(safe-area-inset-bottom));background:var(--negro)}
+  .barra-movil a{display:flex;align-items:center;justify-content:center;padding-bottom:env(safe-area-inset-bottom);font:700 18px/1 "Rokkitt",serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--negro);color:var(--oro)}
+  .barra-movil .enc{background:var(--persiana);color:var(--revoque)}
+  .barra-movil :focus-visible{outline-offset:-5px;outline-color:var(--oro)}
+  .barra-movil a:active{background:#2c241c}
+  .barra-movil .enc:active{background:var(--persiana-osc)}
+}
+/* Móvil apaisado: la cabecera deja de ser fija para no comerse media pantalla */
+@media (max-height:500px) and (orientation:landscape){
+  .franja{position:relative}
+  html{scroll-padding-top:16px}
+}
