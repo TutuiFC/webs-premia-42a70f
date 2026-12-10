@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Panel · {{NOMBRE}}</title>
-<script src="config.js"></script>
-<script src="google.js"></script>
+<script src="config.js?v=1796872146"></script>
+<script src="google.js?v=1796872146"></script>
 <style>
 :root{--ac:{{ACENTO}};--so:{{SOBRE}};--fondo:#F3F2EE;--papel:#fff;--tinta:#1C1B19;--suave:#5E5A54;--linea:#D9D6CF;--verde:#2B7A4B;--rojo:#A3302B}
 *{box-sizing:border-box}
@@ -320,6 +320,7 @@ dl.datos dd{margin:0;overflow-wrap:anywhere}
   if (ESTATICO) {
     if (!LOCAL) { document.body.textContent = 'Falta el local en la dirección: panel/?local=01-canut'; return; }
     try { token = localStorage.getItem(KT); } catch (e) {}
+    if (window.PANEL_SIN_PIN) token = 'demo';            // demostración: entra sin PIN (no depende del almacenamiento)
     document.documentElement.style.setProperty('--ac', '#1C1B19'); document.documentElement.style.setProperty('--so', '#FFFFFF');
     document.title = 'Panel de peticiones'; Array.prototype.forEach.call(document.querySelectorAll('[data-nombre]'), function (e) { e.textContent = 'Panel'; });
     api('/ping').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); }).then(function (d) { tema(d); iniciar(); })

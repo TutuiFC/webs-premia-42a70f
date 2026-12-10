@@ -197,7 +197,7 @@ footer{border-top:2px solid var(--tinta);padding:20px 0 40px;color:var(--suave);
     var bots = el('div', 'botones');
     var bw = el('a', 'bot pri', 'Web'); bw.href = url; bw.target = '_blank'; bw.rel = 'noopener'; bw.setAttribute('aria-label', 'Web de ' + w.nombre);
     // Panel = el del trabajador (encargos y reservas que llegan de la web). Porta di Mare usa su propio libro de reservas.
-    var bp = el('a', 'bot', 'Panel'); bp.href = w.panel ? url + w.panel : 'trabajador/?local=' + encodeURIComponent(w.id); bp.setAttribute('aria-label', 'Panel de encargos de ' + w.nombre);
+    var bp = el('a', 'bot', 'Panel'); bp.href = w.panel ? url + w.panel : 'trabajador/?local=' + encodeURIComponent(w.id) + '&v=' + Math.floor(Date.now() / 600000); bp.setAttribute('aria-label', 'Panel de encargos de ' + w.nombre);
     bots.appendChild(bw); bots.appendChild(bp); dv.appendChild(bots);
     if ((w.extra || []).length) {
       var en = el('div', 'enlaces');

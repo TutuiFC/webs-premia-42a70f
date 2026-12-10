@@ -23,8 +23,12 @@
   "nombre": "Porta di Mare",
   "tipo": "Ristorante · terrazza",
   "cat": "comer",
-  "extra": [],
-  "panel": "panel.html"
+  "extra": [
+   [
+    "panel.html",
+    "Su libro de reservas"
+   ]
+  ]
  },
  {
   "id": "06-pasteleria-lametlla",

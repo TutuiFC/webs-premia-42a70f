@@ -9,7 +9,16 @@
   var DEMO = !U;
 
   function resp(o) { return new Response(JSON.stringify(o), { status: (o && o.codigo) || 200, headers: { 'Content-Type': 'application/json' } }); }
-  function datosLocal(local) { return fetch('../' + local + '/datos.json', { cache: 'no-store' }).then(function (r) { return r.json(); }); }
+  function datosLocal(local) {
+    return fetch('../' + local + '/datos.json', { cache: 'no-store' }).then(function (r) {
+      if (r.ok) return r.json();
+      // web sin datos.json (Porta di Mare): nombre desde webs.json y reservas de mesa
+      return fetch('../webs.json', { cache: 'no-store' }).then(function (x) { return x.json(); }).then(function (l) {
+        var w = l.filter(function (v) { return v.id === local; })[0] || { nombre: local };
+        return { nombre: w.nombre, peticion: { tipo: 'reserva' }, tema: null, paginas: [] };
+      });
+    });
+  }
 
   /* ───────── pedidos inventados ───────── */
   var NOMBRES = ['Marta Puig', 'Jordi Soler', 'Laura Gómez', 'Pau Vidal', 'Núria Ferrer', 'Carlos Ruiz', 'Anna Roca', 'David Martín', 'Sílvia Pons', 'Iván Torres'];
@@ -69,6 +78,7 @@
 
   /* ───────── demostración: entra sin PIN ───────── */
   if (DEMO) {
+    window.PANEL_SIN_PIN = true;
     var localUrl = new URLSearchParams(location.search).get('local') || '';
     try { if (localUrl) localStorage.setItem('panel-token-' + localUrl, 'demo'); } catch (e) {}
   }
