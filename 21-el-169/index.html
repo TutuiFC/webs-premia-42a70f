@@ -281,7 +281,6 @@ iframe.mapa{filter:grayscale(.5) contrast(1.05)}
 @media (max-width:520px){.horari td+td .turno{display:block}}
 
 
-/* ---------- Asistente: burbuja flotante ---------- */
 .barra-movil{display:none}
 @media (max-width:760px){
   .barra-movil{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--negro);border-top:1px solid #2B2825;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
@@ -289,51 +288,8 @@ iframe.mapa{filter:grayscale(.5) contrast(1.05)}
   .barra-movil a:first-child{background:var(--naranja);color:var(--negro);margin-right:8px}
   .barra-movil a:last-child{border:2px solid #fff;color:#fff}
   body{padding-bottom:74px}
-  .asistente{bottom:86px!important}
-  .panel-ia{bottom:160px!important;height:calc(100svh - 190px)!important}
 }
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.asistente{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.burbuja{position:relative;width:64px;height:64px;border-radius:50%;border:3px solid var(--negro);background:var(--naranja);color:var(--negro);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .35s var(--ease),background-color .3s var(--ease)}
-.burbuja:hover{transform:translateY(-3px);background:var(--amarillo)}
-.burbuja svg{width:28px;height:28px}
-.burbuja .ico-chat{fill:var(--negro)}
-.burbuja .ico-cerrar{display:none;fill:none;stroke:var(--negro);stroke-width:2.6;stroke-linecap:round}
-.burbuja[aria-expanded="true"] .ico-chat{display:none}
-.burbuja[aria-expanded="true"] .ico-cerrar{display:block}
-.globo{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;white-space:nowrap;background:var(--papel);color:var(--tinta);font:400 19px/1 "Bebas Neue";letter-spacing:.06em;padding:10px 14px 8px;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:asoma 6s var(--ease) 1.5s both}
-.burbuja[aria-expanded="true"] .globo,.asistente.visto .globo{display:none}
-@keyframes asoma{0%{opacity:0;translate:10px -50%}8%,85%{opacity:1;translate:0 -50%}100%{opacity:0;translate:0 -50%}}
-.panel-ia{width:min(390px,calc(100vw - 40px));height:min(600px,calc(100svh - 120px));display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);border:3px solid var(--rojo);box-shadow:0 18px 50px rgba(0,0,0,.55);transform-origin:bottom right;animation:abre .35s var(--ease)}
-.panel-ia[hidden]{display:none}
-@keyframes abre{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
-.comanda-cab{display:flex;justify-content:space-between;align-items:center;background:var(--rojo);color:#fff;padding:10px 10px 8px 18px;font:400 26px/1 "Bebas Neue";letter-spacing:.08em}
-.cerrar-ia{background:none;border:0;color:#fff;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
-.cerrar-ia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
-.conversa{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-color:var(--rojo) var(--papel)}
-.msg{margin:0;max-width:88%;padding:11px 14px;font-size:16px;line-height:1.5;white-space:pre-wrap}
-.msg.ia{align-self:flex-start;background:#fff;border:1px solid #D6D0C7}
-.msg.yo{align-self:flex-end;background:var(--negro);color:#fff}
-.msg.error{align-self:flex-start;background:#F6E3E0;border:1px solid #DDB0A8}
-.msg a{color:var(--rojo);font-weight:600}
-.msg.escribiendo{color:var(--tinta-suave);font-style:italic}
-.sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.sugerencias button{font:500 14px "Barlow";color:var(--tinta);background:transparent;border:1px solid #BDB9B1;padding:7px 11px;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease)}
-.sugerencias button:hover{border-color:var(--rojo);color:var(--rojo)}
-.sugerencias button:disabled{opacity:.45;cursor:wait}
-.escribir{display:flex;border-top:2px dashed #CFCDC6;padding:12px}
-.escribir input{flex:1;min-width:0;font:400 16px "Barlow";color:var(--tinta);background:#fff;border:2px solid #CFCDC6;border-right:0;border-radius:0;padding:10px 11px;caret-color:var(--rojo)}
-.escribir input:focus{outline:none;border-color:var(--tinta)}
-.escribir input::placeholder{color:#6E6963}
-.escribir .boton{padding:11px 16px 9px;font-size:20px}
-.escribir .boton:disabled{opacity:.5;cursor:wait}
-.aviso-ia{margin:0;padding:0 12px 12px;font-size:13px;color:var(--tinta-suave)}
-@media (max-width:560px){
-  .asistente{right:14px;bottom:14px}
-  .panel-ia{position:fixed;left:10px;right:10px;bottom:88px;width:auto;height:calc(100svh - 110px)}
-  .globo{display:none}
-}
-@media (prefers-reduced-motion:reduce){.panel-ia,.globo{animation:none}}
 footer.pie-web{border-top:1px solid #2B2825;padding:28px 0;font-size:14px;color:#A9A198}
 footer.pie-web .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
 footer.pie-web .logo-pie{height:60px;width:auto}
@@ -360,7 +316,7 @@ footer.pie-web .legales a:hover{color:var(--naranja)}
     <a class="marca" href="#" aria-label="El 169, inicio"><img src="img/logo-180.png" alt="El 169 · Gran Via 169" width="45" height="46"></a>
     <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
     <nav id="nav" data-menu aria-label="Secciones">
-      <a href="#carta">La carta</a><a href="#armar">Arma tu bocata</a><a href="#menu">Menú diario</a><a href="#historia">Historia</a><a href="#visita">Horario</a><a href="#asistente" data-abrir-ia>Pregúntanos</a>
+      <a href="#carta">La carta</a><a href="#armar">Arma tu bocata</a><a href="#menu">Menú diario</a><a href="#historia">Historia</a><a href="#visita">Horario</a>
     </nav>
     <a class="boton naranja" href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Pedir online</a>
     <div class="idioma" aria-label="Idioma"><span aria-current="true">ES</span><a href="ca.html" hreflang="ca" lang="ca" title="Català">CA</a></div>
@@ -666,36 +622,6 @@ footer.pie-web .legales a:hover{color:var(--naranja)}
   </div>
 </footer>
 
-<!-- Asistente: burbuja abajo a la derecha -->
-<div class="asistente" id="asistente">
-  <div class="panel-ia" id="panel-ia" role="dialog" aria-modal="false" aria-labelledby="t-ia" hidden>
-    <div class="comanda-cab"><span id="t-ia">Pregúntanos</span>
-      <button type="button" class="cerrar-ia" id="cerrar-ia" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="conversa" id="conversa" aria-live="polite">
-      <p class="msg ia">Hola, soy el asistente del 169. Pregúntame por la carta, los precios, el horario o los grupos.</p>
-      <div class="sugerencias" aria-label="Preguntas de ejemplo">
-        <button type="button">¿Abrís hoy?</button>
-        <button type="button">¿Qué bocadillos de pollo tenéis?</button>
-        <button type="button">¿Cuánto cuesta la Burguer 169?</button>
-        <button type="button">¿Hacéis reservas para grupos?</button>
-      </div>
-    </div>
-    <form class="escribir" id="escribir" data-endpoint="http://localhost:8787/chat">
-      <label class="vh" for="pregunta-texto">Tu pregunta</label>
-      <input id="pregunta-texto" name="pregunta" autocomplete="off" maxlength="500" placeholder="Escribe tu pregunta…" required>
-      <button class="boton rojo" type="submit">Enviar</button>
-    </form>
-    <p class="aviso-ia">Respuestas automáticas con nuestra carta y horario. Alergias o urgencias: <a href="tel:+34693101189">693 10 11 89</a>.</p>
-  </div>
-  <button type="button" class="burbuja" id="burbuja" aria-expanded="false" aria-controls="panel-ia">
-    <span class="globo" aria-hidden="true">¿Dudas? Pregúntanos</span>
-    <svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-    <svg class="ico-cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    <span class="vh">Abrir el asistente</span>
-  </button>
-</div>
-
 <nav class="barra-movil" aria-label="Acciones rápidas">
   <a href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Pedir online</a>
   <a href="tel:+34693101189">Llamar</a>
@@ -743,40 +669,6 @@ footer.pie-web .legales a:hover{color:var(--naranja)}
   var d=document.querySelector('input[name="dia"]'),h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);
   var I={'visor-ant':'M15 5l-7 7 7 7','visor-sig':'M9 5l7 7-7 7','visor-cerrar':'M6 6l12 12M18 6L6 18'};
   Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
-})();
-</script>
-<script>
-/* Asistente: habla con el servidor intermedio (asistente/servidor.py), que guarda la clave */
-(function(){
-  var form=document.getElementById('escribir'),input=document.getElementById('pregunta-texto'),
-      caja=document.getElementById('conversa'),boton=form.querySelector('button'),endpoint=form.dataset.endpoint,historial=[],ocupado=false,
-      sugs=[].slice.call(document.querySelectorAll('.sugerencias button'));
-  function bloquear(v){ocupado=v;boton.disabled=v;sugs.forEach(function(b){b.disabled=v;});}
-  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-  function enlaces(t){return esc(t).replace(/https?:\/\/[^\s)]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\//,'')+'</a>';})
-    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(693 ?10 ?11 ?89)/g,'<a href="tel:+34693101189">$1</a>');}
-  function msg(clase,html){var p=document.createElement('p');p.className='msg '+clase;p.innerHTML=html;caja.appendChild(p);
-    /* las respuestas se ven desde su primera línea; lo demás, al final */
-    caja.scrollTop=(clase==='ia'||clase==='error')?Math.max(0,p.offsetTop-caja.offsetTop-8):caja.scrollHeight;return p;}
-  function enviar(texto){
-    texto=texto.trim(); if(!texto||ocupado)return;
-    var sg=document.querySelector('.sugerencias'); if(sg)sg.remove();
-    msg('yo',esc(texto)); historial.push({role:'user',content:texto}); input.value='';
-    var espera=msg('ia escribiendo','Escribiendo…'); bloquear(true);
-    fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:historial.slice(-10)})})
-      .then(function(r){return r.json().then(function(d){if(!r.ok||!d.respuesta)throw new Error(d.error||r.status);return d.respuesta;});})
-      .then(function(r){espera.remove();msg('ia',enlaces(r));historial.push({role:'assistant',content:r});})
-      .catch(function(){espera.remove();historial.pop();msg('error','Ahora mismo no puedo responder. Llámanos al <a href="tel:+34693101189">693 10 11 89</a> o mira la carta más arriba.');})
-      .finally(function(){bloquear(false);input.focus();});
-  }
-  var panel=document.getElementById('panel-ia'),burbuja=document.getElementById('burbuja'),cont=document.getElementById('asistente');
-  function abrir(v){panel.hidden=!v;burbuja.setAttribute('aria-expanded',String(v));cont.classList.add('visto');if(v)setTimeout(function(){input.focus();},60);else burbuja.focus();}
-  burbuja.addEventListener('click',function(){abrir(panel.hidden);});
-  document.getElementById('cerrar-ia').addEventListener('click',function(){abrir(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)abrir(false);});
-  document.querySelectorAll('[data-abrir-ia]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abrir(true);});});
-  form.addEventListener('submit',function(e){e.preventDefault();enviar(input.value);});
-  document.querySelectorAll('.sugerencias button').forEach(function(b){b.addEventListener('click',function(){enviar(b.textContent);});});
 })();
 </script>
 </body>

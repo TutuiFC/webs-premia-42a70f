@@ -184,9 +184,10 @@ form.ramo{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;border-top:10
 /* ---------- Visita ---------- */
 .visita{padding:104px 0}
 .visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
-.pendiente{background:var(--rotulo);color:#fff;padding:22px 24px;margin:22px 0}
-.pendiente b{color:var(--agua)}
-.pendiente p{margin:0}
+.horari{width:100%;max-width:440px;border-collapse:collapse;margin:16px 0 20px;font-size:18px}
+.horari td{padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);vertical-align:top}
+.horari td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.visita [data-abierto]{margin:6px 0 0}
 .visita address{font-style:normal;font-size:19px;line-height:1.6;margin-bottom:24px}
 .mapa{width:100%;height:100%;min-height:380px;aspect-ratio:auto;background:#E7E3DA;filter:saturate(.8)}
 @media (max-width:860px){.visita .wrap{grid-template-columns:1fr;gap:40px}.mapa{min-height:320px}}
@@ -199,7 +200,7 @@ footer b{font-family:"Arvo";color:var(--agua)}
 .visor button svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 </style>
 </head>
-<body>
+<body data-horario='{"1":[["9:30","14:00"],["17:30","20:30"]],"2":[["9:30","14:00"],["17:30","20:30"]],"3":[["9:30","14:00"],["17:30","20:30"]],"4":[["9:30","14:00"],["17:30","20:30"]],"5":[["9:30","14:00"],["17:30","20:30"]],"6":[["9:30","14:00"]],"0":[["10:00","14:00"]]}'>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></symbol>
 </svg>
@@ -397,7 +398,13 @@ footer b{font-family:"Arvo";color:var(--agua)}
   <div class="wrap">
     <div>
       <h2 id="t-visita">Dónde estamos</h2>
-      <div class="pendiente"><p><b>Horario pendiente de confirmar.</b> Google Maps no lo muestra; llámanos o escríbenos por WhatsApp antes de venir a buscar un encargo.</p></div>
+      <p class="estado" data-abierto></p>
+      <table class="horari">
+        <tr data-dia="1,2,3,4,5"><td>Lunes a viernes</td><td>9:30 – 14:00 · 17:30 – 20:30</td></tr>
+        <tr data-dia="6"><td>Sábado</td><td>9:30 – 14:00</td></tr>
+        <tr data-dia="0"><td>Domingo</td><td>10:00 – 14:00</td></tr>
+      </table>
+      <p>Para un encargo, llámanos o escríbenos por WhatsApp.</p>
       <address>Gran Via de Lluís Companys, 182 · 08330 Premià de Mar<br>Tel. y WhatsApp <a href="tel:+34692628178">692 62 81 78</a><br>TikTok <a href="https://www.tiktok.com/@premiatambflors">@premiatambflors</a></address>
       <div class="acciones">
         <a class="boton azul" href="https://wa.me/34692628178"><svg><use href="#wa"/></svg>WhatsApp</a>
@@ -413,7 +420,7 @@ footer b{font-family:"Arvo";color:var(--agua)}
   <div class="wrap">
     <b>PREMIA’T AMB FLORS</b>
     <span>Floristeria · Gran Via de Lluís Companys, 182 · Premià de Mar</span>
-    <span>Propuesta de web: contenidos y horario pendientes de confirmar.</span>
+    <span>Propuesta de web: contenidos pendientes de confirmar. Horario tomado de Google Maps.</span>
   </div>
 </footer>
 
