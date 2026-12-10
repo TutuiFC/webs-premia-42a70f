@@ -1,1 +1,1 @@
-window.ASISTENTE = {"nombre": "Pastisseria L'Ametlla", "tipo": "encargo", "telefono": "93 752 36 62", "acento": "#3B2418", "sobre": "#FFFFFF", "fondo": "#FFFFFF", "texto": "#2B1C15", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "06-pasteleria-lametlla"};
+window.ASISTENTE = {"nombre": "Pastisseria L'Ametlla", "tipo": "encargo", "telefono": "93 752 36 62", "acento": "#3B2418", "sobre": "#FFFFFF", "fondo": "#FFFFFF", "texto": "#2B1C15", "api": "", "local": "06-pasteleria-lametlla", "datos": "datos.json", "whatsapp": ""};

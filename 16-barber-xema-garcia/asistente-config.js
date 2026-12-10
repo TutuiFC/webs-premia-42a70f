@@ -1,1 +1,1 @@
-window.ASISTENTE = {"nombre": "Barber Xema García", "tipo": "cita", "telefono": "661 35 49 29", "acento": "#9E1B2E", "sobre": "#F3E7CF", "fondo": "#F4EEE3", "texto": "#1D1A18", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "16-barber-xema-garcia"};
+window.ASISTENTE = {"nombre": "Barber Xema García", "tipo": "cita", "telefono": "661 35 49 29", "acento": "#9E1B2E", "sobre": "#F3E7CF", "fondo": "#F4EEE3", "texto": "#1D1A18", "api": "", "local": "16-barber-xema-garcia", "datos": "datos.json", "whatsapp": "34661354929"};

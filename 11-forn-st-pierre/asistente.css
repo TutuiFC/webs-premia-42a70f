@@ -73,3 +73,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .asist-lanza, .asist-panel { transition: none; animation: none; } .asist-globo { animation: none; display: none; } }
 @media print { .asist { display: none; } }
+
+/* —— botones del resumen (modo directo: se envía por WhatsApp o se llama) —— */
+.asist-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.asist-bot { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px; border: 2px solid #1b1b1b; background: #fff; color: #1b1b1b;
+  font-weight: 700; font-size: 14.5px; text-decoration: none; cursor: pointer; border-radius: 0; }
+.asist-bot:hover { background: #1b1b1b; color: #fff; }
+.asist-bot.pri { background: var(--a-ac); border-color: var(--a-ac); color: var(--a-so); flex: 1 1 100%; font-size: 15.5px; }
+.asist-bot.pri:hover { filter: brightness(.92); background: var(--a-ac); color: var(--a-so); }

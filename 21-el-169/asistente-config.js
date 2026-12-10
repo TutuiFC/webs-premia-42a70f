@@ -1,1 +1,1 @@
-window.ASISTENTE = {"nombre": "El 169", "tipo": "reserva", "telefono": "693 10 11 89", "acento": "#EE9B2F", "sobre": "#121110", "fondo": "#ECECE8", "texto": "#1A1817", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "21-el-169"};
+window.ASISTENTE = {"nombre": "El 169", "tipo": "reserva", "telefono": "693 10 11 89", "acento": "#EE9B2F", "sobre": "#121110", "fondo": "#ECECE8", "texto": "#1A1817", "api": "", "local": "21-el-169", "datos": "datos.json", "whatsapp": "34693101189"};
