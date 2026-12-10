@@ -1,0 +1,157 @@
+[
+ {
+  "id": "01-canut",
+  "nombre": "Canut",
+  "tipo": "Restaurante · menú de la semana",
+  "cat": "comer",
+  "extra": []
+ },
+ {
+  "id": "02-ue-ue-gourmet",
+  "nombre": "Ué Ué Gourmet",
+  "tipo": "Trattoria italiana",
+  "cat": "comer",
+  "extra": [
+   [
+    "propuesta/index.html",
+    "Otra versión"
+   ]
+  ]
+ },
+ {
+  "id": "03-porta-di-mare",
+  "nombre": "Porta di Mare",
+  "tipo": "Ristorante · terrazza",
+  "cat": "comer",
+  "extra": [
+   [
+    "panel.html",
+    "Libro de reservas"
+   ]
+  ]
+ },
+ {
+  "id": "06-pasteleria-lametlla",
+  "nombre": "Pastisseria L’Ametlla",
+  "tipo": "Pastelería",
+  "cat": "horno",
+  "extra": [
+   [
+    "propuesta/index.html",
+    "Otra versión"
+   ]
+  ]
+ },
+ {
+  "id": "08-cala-marquesa",
+  "nombre": "Cala Marquesa",
+  "tipo": "Vermut y tapas en el puerto",
+  "cat": "comer",
+  "extra": [
+   [
+    "propuesta/index.html",
+    "Otra versión"
+   ]
+  ]
+ },
+ {
+  "id": "09-la-perle",
+  "nombre": "La Perle",
+  "tipo": "Pastelería, panadería y café",
+  "cat": "horno",
+  "extra": [
+   [
+    "carta.html",
+    "Carta"
+   ],
+   [
+    "propuesta/index.html",
+    "Otra versión"
+   ]
+  ]
+ },
+ {
+  "id": "10-chocoart",
+  "nombre": "ChocoArt",
+  "tipo": "Pastelería y bombonería",
+  "cat": "horno",
+  "extra": [
+   [
+    "ca.html",
+    "En catalán"
+   ]
+  ]
+ },
+ {
+  "id": "11-forn-st-pierre",
+  "nombre": "Forn St Pierre",
+  "tipo": "Panadería de fermentación larga",
+  "cat": "horno",
+  "extra": []
+ },
+ {
+  "id": "12-forn-maissapan",
+  "nombre": "Maissapan",
+  "tipo": "Horno de pan y cafetería",
+  "cat": "horno",
+  "extra": []
+ },
+ {
+  "id": "15-la-terrazeta-can-manent",
+  "nombre": "La Terrazeta de Can Manent",
+  "tipo": "Terraza en la plaza",
+  "cat": "comer",
+  "extra": []
+ },
+ {
+  "id": "16-barber-xema-garcia",
+  "nombre": "Barber Xema García",
+  "tipo": "Barbería",
+  "cat": "tiendas",
+  "extra": []
+ },
+ {
+  "id": "17-bloom-espai-creatiu",
+  "nombre": "Bloom",
+  "tipo": "Tienda, espacio creativo y taller",
+  "cat": "tiendas",
+  "extra": []
+ },
+ {
+  "id": "18-premiat-amb-flors",
+  "nombre": "Premia’t amb Flors",
+  "tipo": "Floristería",
+  "cat": "tiendas",
+  "extra": []
+ },
+ {
+  "id": "19-carlos-roman",
+  "nombre": "Carlos Román",
+  "tipo": "Moda hombre",
+  "cat": "tiendas",
+  "extra": []
+ },
+ {
+  "id": "20-cotilleria-ester",
+  "nombre": "Cotillería Ester",
+  "tipo": "Corsetería",
+  "cat": "tiendas",
+  "extra": []
+ },
+ {
+  "id": "21-el-169",
+  "nombre": "El 169",
+  "tipo": "Frankfurt y restaurante",
+  "cat": "comer",
+  "extra": [
+   [
+    "ca.html",
+    "En catalán"
+   ],
+   [
+    "aviso-legal.html",
+    "Páginas legales"
+   ]
+  ]
+ }
+]
