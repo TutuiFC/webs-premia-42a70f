@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel del local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#E7EAEC; --tinta:#14171A; --suave:#51575C; --linea:#C6CBCF; --marca:#D8432B; --blanco:#F6F8F9; --papel:#FFFFFF;
+  --verde:#1C7A45; --ambar:#8A5A00; --ac:#14171A; --so:#FFFFFF;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--tinta) var(--fondo)}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.5 "Archivo",system-ui,sans-serif}
+::selection{background:var(--marca);color:#fff}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+.volver{display:inline-block;margin:26px 0 0;font-weight:600;font-size:15px;text-underline-offset:3px}
+header{padding:18px 0 26px;border-bottom:2px solid var(--tinta)}
+.franja{height:8px;background:var(--ac)}
+h1{margin:6px 0 2px;font-weight:900;font-size:clamp(40px,6.4vw,84px);line-height:.92;letter-spacing:-.03em;font-variation-settings:"wdth" 72;text-transform:uppercase}
+.tipo{margin:0;color:var(--suave);font-size:17px}
+.fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:20px}
+.estado{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
+.estado::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--linea)}
+.estado.abierto{color:var(--verde)}.estado.abierto::before{background:var(--verde)}
+.estado.cerrado{color:var(--ambar)}.estado.cerrado::before{background:var(--marca)}
+.estado.texto{color:var(--suave);font-weight:600}
+.acciones{display:flex;flex-wrap:wrap;gap:8px}
+.bot{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border-radius:0}
+.bot:hover{background:var(--tinta);color:#fff}
+.bot.pri{background:var(--tinta);color:#fff}
+.bot.pri:hover{background:var(--marca);border-color:var(--marca)}
+
+main{padding:34px 0 80px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.caja{background:var(--papel);border:1px solid var(--linea);padding:20px 22px}
+.caja+.caja{margin-top:18px}
+h2{margin:0 0 12px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:7px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+td:last-child{text-align:right;padding-left:12px}
+tr.hoy td{font-weight:800}
+tr.hoy td:first-child::after{content:" · hoy";font-weight:500;color:var(--suave)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+dt{color:var(--suave);font-size:14.5px}
+dd{margin:0;overflow-wrap:anywhere}
+dd a{font-weight:600;text-underline-offset:3px}
+.chat-estado{font-weight:700}
+.chat-estado.si{color:var(--verde)}.chat-estado.no{color:var(--ambar)}
+.notas{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--linea);font-size:14.5px;color:var(--suave)}
+.buscar{width:100%;padding:11px 12px;border:2px solid var(--tinta);font:inherit;font-size:16px;background:#fff;border-radius:0;margin-bottom:10px}
+.productos td:first-child small{display:block;color:var(--suave);font-size:13.5px}
+.productos td:last-child{white-space:nowrap;font-weight:700}
+.productos tr.grupo td{padding-top:16px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--marca);text-align:left}
+.vacio{margin:0;color:var(--suave)}
+details{border-top:1px solid var(--linea)}
+details:last-child{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;padding:11px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:800}
+details[open] summary::after{content:"–"}
+details ul{margin:0 0 14px;padding-left:18px;color:var(--suave);font-size:14.5px}
+.pie{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;color:var(--suave);font-size:14.5px;border-top:2px solid var(--tinta);padding-top:16px}
+.cambio{font-weight:700;color:#fff;background:var(--marca);padding:1px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.error{margin:40px 0;font-size:18px}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+@media (max-width:520px){.wrap{padding:0 16px}.caja{padding:16px}}
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<div class="wrap">
+  <a class="volver" href="../">← Todas las webs</a>
+  <header>
+    <h1 id="nombre">Panel</h1>
+    <p class="tipo" id="tipo"></p>
+    <div class="fila">
+      <p class="estado texto" id="estado" role="status">Leyendo datos.json…</p>
+      <div class="acciones" id="acciones"></div>
+    </div>
+  </header>
+</div>
+
+<main class="wrap" id="contenido" hidden>
+  <div>
+    <section class="caja"><h2>Horario</h2><div id="horario"></div></section>
+    <section class="caja"><h2>Contacto</h2><dl id="contacto"></dl></section>
+    <section class="caja"><h2>Chat de la web</h2><dl id="chat"></dl><p class="notas" id="notas"></p></section>
+  </div>
+  <div>
+    <section class="caja"><h2 id="t-prod">Productos con precio</h2>
+      <input class="buscar" id="buscar" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en los productos" autocomplete="off">
+      <table class="productos"><tbody id="productos"></tbody></table>
+      <p class="vacio" id="sin-prod" hidden>Esta web no tiene productos con precio.</p>
+    </section>
+    <section class="caja"><h2>Lo que pone la web (y lee el chat)</h2><div id="secciones"></div></section>
+  </div>
+  <div class="pie"><span id="generado"></span><span id="comprobado"></span><button class="bot" id="comprobar" type="button">Comprobar ahora</button></div>
+</main>
+<div class="wrap"><p class="error" id="error" hidden></p></div>
+
+<script>
+(function () {
+  'use strict';
+  var ID = new URLSearchParams(location.search).get('id') || '';
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var CHAT = { reserva: 'Reservas de mesa', encargo: 'Encargos', cita: 'Citas', plaza: 'Plazas de taller', consulta: 'Consultas de prendas' };
+  var KEY = 'panel-webs-huellas-v1';
+  var datos = null, productos = [];
+
+  function $(i) { return document.getElementById(i); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function fresco(url, o) { return fetch(url + '?v=' + Math.floor(Date.now() / 60000), Object.assign({ cache: 'no-store' }, o || {})); }
+  function huella(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); }
+
+  /* —— hora de Premià, «abierto ahora» y horario en texto (igual que el panel general) —— */
+  function ahora() {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { dow: { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday], min: (+p.hour) * 60 + (+p.minute), texto: p.hour + ':' + p.minute };
+  }
+  function aMin(h) { var q = h.split(':'); return (+q[0]) * 60 + (+q[1]); }
+  function tramosDia(t, d) { return (t[String(d)] || []).map(function (x) { var b = aMin(x[1]); return [aMin(x[0]), b === 0 ? 1440 : b, x[0], x[1] === '00:00' ? '24:00' : x[1]]; }); }
+  function estado(t) {
+    var n = ahora(), hoy = tramosDia(t, n.dow), i;
+    for (i = 0; i < hoy.length; i++) if (n.min >= hoy[i][0] && n.min < hoy[i][1]) return { abierto: true, texto: 'Abierto ahora · cierra a las ' + hoy[i][3] };
+    for (i = 0; i < hoy.length; i++) if (n.min < hoy[i][0]) return { abierto: false, texto: 'Cerrado ahora · abre hoy a las ' + hoy[i][2] };
+    for (var k = 1; k <= 7; k++) { var d = (n.dow + k) % 7, tr = tramosDia(t, d); if (tr.length) return { abierto: false, texto: 'Cerrado ahora · abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[d]) + ' a las ' + tr[0][2] }; }
+    return { abierto: false, texto: 'Cerrado' };
+  }
+  var NOMBRES = { lunes: 1, martes: 2, 'miércoles': 3, miercoles: 3, jueves: 4, viernes: 5, 'sábado': 6, sabado: 6, domingo: 0, dilluns: 1, dimarts: 2, dimecres: 3, dijous: 4, divendres: 5, dissabte: 6, diumenge: 0 };
+  function diasDeLinea(l) {
+    var pref = String(l).split(/\d/)[0].toLowerCase(), h = [];
+    pref.split(/[^a-zà-ÿ]+/).forEach(function (w) { if (w in NOMBRES) h.push(NOMBRES[w]); });
+    if (h.length === 2 && /\b(a|al|fins)\b/.test(pref)) { var r = [], d = h[0]; for (var k = 0; k < 7; k++) { r.push(d); if (d === h[1]) break; d = (d + 1) % 7; } return r; }
+    return h;
+  }
+  function filasHorario(ls) {
+    var o = [];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).trim();
+      if (!l || /\b(ahora|ara)\b|abrimos hoy|obrim avui/i.test(l)) continue;
+      if (!/\d/.test(l) && diasDeLinea(l).length && i + 1 < ls.length && !diasDeLinea(String(ls[i + 1])).length) { o.push(l + ' ' + String(ls[i + 1]).trim()); i++; }
+      else o.push(l);
+    }
+    return o;
+  }
+  function fechaLarga(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? (+p[2]) + ' de ' + MESES[+p[1] - 1] + ' de ' + p[0] : ''; }
+
+  /* —— pintar —— */
+  function pintarHorario(d) {
+    var cont = $('horario'); cont.textContent = '';
+    var hoy = ahora().dow;
+    if (d.horario_tramos) {
+      var tb = el('table'), orden = [1, 2, 3, 4, 5, 6, 0];
+      orden.forEach(function (dia) {
+        var tr = el('tr'); if (dia === hoy) tr.className = 'hoy';
+        var tramos = (d.horario_tramos[String(dia)] || []).map(function (x) { return x[0] + '–' + x[1]; });
+        tr.appendChild(el('td', null, DIAS[dia].charAt(0).toUpperCase() + DIAS[dia].slice(1)));
+        tr.appendChild(el('td', null, tramos.length ? tramos.join(' · ') : 'Cerrado'));
+        tb.appendChild(tr);
+      });
+      cont.appendChild(tb);
+      var e = estado(d.horario_tramos); $('estado').className = 'estado ' + (e.abierto ? 'abierto' : 'cerrado'); $('estado').textContent = e.texto;
+    } else {
+      var f = filasHorario(d.horario || []);
+      if (!f.length) { cont.appendChild(el('p', 'vacio', 'La web no indica el horario.')); $('estado').className = 'estado texto'; $('estado').textContent = 'Horario no indicado'; return; }
+      var t2 = el('table');
+      f.forEach(function (l) { var tr = el('tr'); if (diasDeLinea(l).indexOf(hoy) > -1) tr.className = 'hoy'; var c = el('td', null, l); c.colSpan = 2; c.style.textAlign = 'left'; tr.appendChild(c); t2.appendChild(tr); });
+      cont.appendChild(t2);
+      $('estado').className = 'estado texto'; $('estado').textContent = 'Horario en texto: no se puede calcular si está abierto';
+    }
+  }
+  function fila(dl, k, v, href) { if (!v) return; dl.appendChild(el('dt', null, k)); var dd = el('dd'); if (href) { var a = el('a', null, v); a.href = href; if (/^https/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } dd.appendChild(a); } else dd.textContent = v; dl.appendChild(dd); }
+
+  function pintar(d, crudo) {
+    datos = d;
+    var t = d.tema || {};
+    if (t.acento) { document.documentElement.style.setProperty('--ac', t.acento); }
+    document.title = 'Panel · ' + d.nombre;
+    $('nombre').textContent = d.nombre;
+    var c = d.contacto || {};
+    var acc = $('acciones'); acc.textContent = '';
+    var w = el('a', 'bot pri', 'Ver la web ↗'); w.href = '../' + ID + '/'; w.target = '_blank'; w.rel = 'noopener'; acc.appendChild(w);
+    if (c.whatsapp) { var wa = el('a', 'bot', 'WhatsApp'); wa.href = 'https://wa.me/' + c.whatsapp; wa.target = '_blank'; wa.rel = 'noopener'; acc.appendChild(wa); }
+    if (c.telefono) { var tl = el('a', 'bot', 'Llamar'); tl.href = 'tel:' + String(c.telefono).replace(/\s/g, ''); acc.appendChild(tl); }
+
+    pintarHorario(d);
+
+    var dl = $('contacto'); dl.textContent = '';
+    fila(dl, 'Teléfono', c.telefono, c.telefono && 'tel:' + String(c.telefono).replace(/\s/g, ''));
+    fila(dl, 'WhatsApp', c.whatsapp ? '+' + c.whatsapp : '', c.whatsapp && 'https://wa.me/' + c.whatsapp);
+    fila(dl, 'Dirección', c.direccion);
+    (d.enlaces || []).forEach(function (e) { fila(dl, 'Enlace', e.texto || e.url, e.url); });
+
+    var ch = $('chat'); ch.textContent = '';
+    ch.appendChild(el('dt', null, 'Estado'));
+    var est = el('dd', 'chat-estado', 'Comprobando…'); ch.appendChild(est);
+    fresco('../' + ID + '/asistente-clave.js', { method: 'HEAD' }).then(function (r) {
+      est.className = 'chat-estado ' + (r.ok ? 'si' : 'no'); est.textContent = r.ok ? 'Activo en la web' : 'Sin activar (falta la clave)';
+    }).catch(function () { est.className = 'chat-estado no'; est.textContent = 'No se pudo comprobar'; });
+    fila(ch, 'Recoge', d.peticion && CHAT[d.peticion.tipo]);
+    fila(ch, 'Los pedidos', c.whatsapp ? 'Llegan por WhatsApp' : 'El cliente llama al local');
+    fila(ch, 'Idiomas', (d.idiomas || []).join(', ').toUpperCase());
+    $('notas').textContent = d.peticion && d.peticion.notas_para_la_ia ? 'Notas para la IA: ' + d.peticion.notas_para_la_ia : '';
+
+    productos = [];
+    (d.paginas || []).forEach(function (p) { (p.secciones || []).forEach(function (s) { (s.productos || []).forEach(function (x) { productos.push({ c: x.concepto, p: x.precio, d: x.detalle || '', s: s.titulo || '' }); }); }); });
+    $('t-prod').textContent = 'Productos con precio (' + productos.length + ')';
+    $('buscar').hidden = !productos.length; $('sin-prod').hidden = !!productos.length;
+    pintarProductos();
+
+    var sec = $('secciones'); sec.textContent = '';
+    (d.paginas || []).forEach(function (p) {
+      (p.secciones || []).forEach(function (s) {
+        if (!s.lineas || !s.lineas.length) return;
+        var det = el('details'), sm = el('summary', null, (s.titulo || s.id || 'Sin título') + (d.paginas.length > 1 ? ' · ' + p.archivo : ''));
+        var ul = el('ul'); s.lineas.slice(0, 40).forEach(function (l) { ul.appendChild(el('li', null, l)); });
+        det.appendChild(sm); det.appendChild(ul); sec.appendChild(det);
+      });
+    });
+
+    var hs = {}; try { hs = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    var h = huella(crudo), cambio = hs[ID] && hs[ID] !== h;
+    hs[ID] = h; try { localStorage.setItem(KEY, JSON.stringify(hs)); } catch (e) {}
+    var g = $('generado'); g.textContent = 'Datos del ' + fechaLarga(d.generado);
+    if (cambio) { g.appendChild(document.createTextNode(' ')); g.appendChild(el('span', 'cambio', 'Cambiado desde tu última visita')); }
+    $('comprobado').textContent = 'Comprobado a las ' + ahora().texto;
+    $('contenido').hidden = false;
+  }
+
+  function pintarProductos() {
+    var q = $('buscar').value.trim().toLowerCase(), tb = $('productos'), ultima = null; tb.textContent = '';
+    productos.filter(function (x) { return !q || (x.c + ' ' + x.d + ' ' + x.s).toLowerCase().indexOf(q) > -1; }).forEach(function (x) {
+      if (x.s !== ultima) { ultima = x.s; var th = el('tr', 'grupo'), c = el('td', null, x.s || 'Sin sección'); c.colSpan = 2; th.appendChild(c); tb.appendChild(th); }
+      var tr = el('tr'), a = el('td', null, x.c); if (x.d) a.appendChild(el('small', null, x.d));
+      tr.appendChild(a); tr.appendChild(el('td', null, x.p)); tb.appendChild(tr);
+    });
+  }
+  $('buscar').addEventListener('input', pintarProductos);
+
+  function cargar() {
+    if (!/^\d{2}-[a-z0-9-]+$/.test(ID)) { $('error').hidden = false; $('error').textContent = 'Falta el local en la dirección (panel/?id=01-canut).'; $('estado').textContent = ''; return; }
+    fresco('../webs.json').then(function (r) { return r.json(); }).then(function (l) {
+      var w = l.filter(function (x) { return x.id === ID; })[0]; if (w) $('tipo').textContent = w.tipo;
+    }).catch(function () {});
+    return fresco('../' + ID + '/datos.json').then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
+      .then(function (t) { pintar(JSON.parse(t), t); })
+      .catch(function () { $('error').hidden = false; $('error').textContent = 'Esta web no tiene datos.json todavía.'; $('estado').textContent = ''; });
+  }
+  $('comprobar').addEventListener('click', cargar);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && datos) cargar(); });
+  setInterval(function () { if (!document.hidden && datos) cargar(); }, 300000);
+  cargar();
+})();
+</script>
+</body>
+</html>

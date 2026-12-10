@@ -50,7 +50,7 @@ main{padding:44px 0 90px}
 .vista:hover .pc{transform:translateY(-4px);box-shadow:0 22px 36px -24px rgba(0,0,0,.5)}
 .vista:hover .movil{transform:translateY(-10px)}
 .datos{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-top:16px;align-items:baseline}
-.num{grid-row:span 5;font-weight:800;font-size:15px;color:var(--marca);font-variant-numeric:tabular-nums;padding-top:4px}
+.num{grid-row:span 7;font-weight:800;font-size:15px;color:var(--marca);font-variant-numeric:tabular-nums;padding-top:4px}
 h2{margin:0;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.015em;font-variation-settings:"wdth" 88}
 h2 a{text-decoration:none}
 h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -70,6 +70,11 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underlin
 .enlaces a{text-underline-offset:3px;text-decoration-color:var(--linea)}
 .enlaces a:hover{text-decoration-color:var(--marca)}
 .enlaces a.abrir{color:var(--marca)}
+.botones{grid-column:2;display:flex;gap:8px;margin-top:14px}
+.bot{display:inline-flex;align-items:center;justify-content:center;min-width:104px;min-height:42px;padding:8px 18px;border:2px solid var(--tinta);background:transparent;color:var(--tinta);font-weight:700;font-size:15.5px;text-decoration:none;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.bot:hover{background:#fff}
+.bot.pri{background:var(--tinta);color:var(--fondo)}
+.bot.pri:hover{background:var(--marca);border-color:var(--marca);color:#fff}
 .sin-datos{grid-column:2;margin:2px 0 0;font-size:13.5px;color:var(--suave)}
 
 footer{border-top:2px solid var(--tinta);padding:20px 0 40px;color:var(--suave);font-size:14px}
@@ -189,9 +194,16 @@ footer{border-top:2px solid var(--tinta);padding:20px 0 40px;color:var(--suave);
     var est = el('p', 'estado texto', 'Leyendo datos…'), con = el('p', 'contacto'), meta = el('p', 'meta');
     con.hidden = true; meta.hidden = true;
     dv.appendChild(est); dv.appendChild(con); dv.appendChild(meta);
-    var en = el('div', 'enlaces'), ab = el('a', 'abrir', 'Abrir la web ↗'); ab.href = url; ab.target = '_blank'; ab.rel = 'noopener'; en.appendChild(ab);
-    (w.extra || []).forEach(function (e) { var x = el('a', null, e[1]); x.href = url + e[0]; x.target = '_blank'; x.rel = 'noopener'; en.appendChild(x); });
-    dv.appendChild(en); li.appendChild(dv);
+    var bots = el('div', 'botones');
+    var bw = el('a', 'bot pri', 'Web'); bw.href = url; bw.target = '_blank'; bw.rel = 'noopener'; bw.setAttribute('aria-label', 'Web de ' + w.nombre);
+    var bp = el('a', 'bot', 'Panel'); bp.href = w.panel ? url + w.panel : 'panel/?id=' + encodeURIComponent(w.id); bp.setAttribute('aria-label', 'Panel de ' + w.nombre);
+    bots.appendChild(bw); bots.appendChild(bp); dv.appendChild(bots);
+    if ((w.extra || []).length) {
+      var en = el('div', 'enlaces');
+      w.extra.forEach(function (e) { var x = el('a', null, e[1]); x.href = url + e[0]; x.target = '_blank'; x.rel = 'noopener'; en.appendChild(x); });
+      dv.appendChild(en);
+    }
+    li.appendChild(dv);
     tarjetas[w.id] = { li: li, nombre: ha, est: est, con: con, meta: meta, tramos: null };
     return li;
   }
