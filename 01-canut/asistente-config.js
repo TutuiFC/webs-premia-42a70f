@@ -1,1 +1,1 @@
-window.ASISTENTE = {"nombre": "Canut", "tipo": "reserva", "telefono": "604 92 68 73", "acento": "#1E4A37", "sobre": "#FFFFFF", "fondo": "#EEF0ED", "texto": "#17181A", "api": "", "local": "01-canut", "datos": "datos.json", "whatsapp": "34604926873"};
+window.ASISTENTE = {"nombre": "Canut", "tipo": "reserva", "telefono": "604 92 68 73", "acento": "#1E4A37", "sobre": "#FFFFFF", "fondo": "#EEF0ED", "texto": "#17181A", "api": "", "local": "01-canut", "datos": "datos.json", "pedidos": "", "whatsapp": "34604926873"};

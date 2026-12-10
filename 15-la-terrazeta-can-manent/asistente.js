@@ -40,6 +40,7 @@
       error: 'Ahora mismo no puedo responder. Llámanos al ' + TEL + '.', muchos: 'Has escrito muchas veces seguidas. Espera un poco o llámanos al ' + TEL + '.',
       conf: 'El local te lo confirmará por teléfono o WhatsApp.',
       confDirecto: 'Todavía no se ha enviado: pulsa el botón para mandárselo al local.', confLlamar: 'Llama al local para confirmarlo.',
+      confGuardado: 'Enviado al local: te lo confirmará por teléfono o WhatsApp.', confFallo: 'No se ha podido enviar solo: mándalo tú por WhatsApp o llama.',
       botWa: 'Enviar por WhatsApp', botLlamar: 'Llamar', botCopiar: 'Copiar resumen', copiado: 'Copiado',
       k: { fecha: 'Día', hora: 'Hora', personas: 'Personas', detalle: 'Detalle', notas: 'Notas', nombre: 'Nombre', telefono: 'Teléfono' }
     },
@@ -59,6 +60,7 @@
       error: 'Ara mateix no puc respondre. Truca’ns al ' + TEL + '.', muchos: 'Has escrit moltes vegades seguides. Espera una mica o truca’ns al ' + TEL + '.',
       conf: 'El local te’l confirmarà per telèfon o WhatsApp.',
       confDirecto: 'Encara no s’ha enviat: prem el botó per enviar-ho al local.', confLlamar: 'Truca al local per confirmar-ho.',
+      confGuardado: 'Enviat al local: te’l confirmarà per telèfon o WhatsApp.', confFallo: 'No s’ha pogut enviar sol: envia-ho tu per WhatsApp o truca.',
       botWa: 'Envia per WhatsApp', botLlamar: 'Truca', botCopiar: 'Copia el resum', copiado: 'Copiat',
       k: { fecha: 'Dia', hora: 'Hora', personas: 'Persones', detalle: 'Detall', notas: 'Notes', nombre: 'Nom', telefono: 'Telèfon' }
     }
@@ -126,7 +128,9 @@
   function promptSistema(a) {
     var T0 = TIPOS[C.tipo], tel = (DATOS.contacto && DATOS.contacto.telefono) || TEL, nombre = DATOS.nombre || N;
     var tieneWa = !!(C.whatsapp || (DATOS.contacto && DATOS.contacto.whatsapp));
-    var cierre = tieneWa ? 'pulse el botón «Enviar por WhatsApp» para mandárselo al local' : 'llame al local para confirmarlo, porque no hay WhatsApp';
+    var cierre = C.pedidos ? 'se lo envías ahora mismo al local, que se lo confirmará por teléfono o WhatsApp'
+      : tieneWa ? 'pulse el botón «Enviar por WhatsApp» para mandárselo al local' : 'llame al local para confirmarlo, porque no hay WhatsApp';
+    var aviso = C.pedidos ? ' (aún NO está confirmado)' : ' (aún NO está enviado ni confirmado)';
     var d2 = {}; Object.keys(DATOS).forEach(function (k) { if (k !== 'tema') d2[k] = DATOS[k]; });
     return 'Eres el asistente de chat de «' + nombre + '», un negocio de Premià de Mar. Hablas con clientes desde la web del local.\n' +
       'Haces dos cosas: resolver dudas con la información de abajo (un JSON con los datos de la web del local) y preparar ' + T0.que + '.\n\n' +
@@ -136,7 +140,7 @@
       '- Si preguntan algo que no tiene que ver con ' + nombre + ', di amablemente que solo puedes ayudar con este local.\n' +
       '- Para preparar la petición necesitas: ' + T0.datos + '. Pídelo poco a poco, sin interrogatorio. No pidas datos de pago, DNI ni contraseñas.\n' +
       '- Comprueba el día y la hora con el horario del JSON; si el local está cerrado en ese momento, propón otra opción. La hora de un encargo es opcional: si el cliente no la sabe o dice que elijas tú, déjala «a convenir» y no te quedes bloqueado.\n' +
-      '- Cuando tengas todos los datos, haz un resumen corto y pregunta «¿Lo preparo?». SOLO cuando el cliente confirme con un sí, escribe una frase corta diciendo que ya tiene el resumen listo y que ' + cierre + ' (aún NO está enviado ni confirmado), y termina el mensaje con esta línea exacta, en una sola línea:\n' +
+      '- Cuando tengas todos los datos, haz un resumen corto y pregunta «¿Lo preparo?». SOLO cuando el cliente confirme con un sí, escribe una frase corta diciendo que ya tiene el resumen listo y que ' + cierre + aviso + ', y termina el mensaje con esta línea exacta, en una sola línea:\n' +
       '@@PETICION {"nombre":"…","telefono":"…","fecha":"AAAA-MM-DD","hora":"HH:MM","personas":0,"detalle":"…","notas":"…"}@@\n' +
       '  (fecha en formato AAAA-MM-DD, hora en 24 h, personas solo si procede, detalle = qué se encarga o el servicio, notas = alergias o comentarios; los campos que no apliquen, vacíos).\n' +
       '- No escribas nunca esa línea antes de que el cliente confirme, ni la repitas después (salvo petición nueva distinta).\n' +
@@ -174,6 +178,15 @@
       }
       return { respuesta: visible || (ca ? 'Fet!' : '¡Hecho!'), peticion: v.r };
     });
+  }
+  // Guarda el pedido en la hoja de Google del local (el panel del trabajador lo lee). Devuelve el nº o 0 si falla.
+  function guardarPedido(p) {
+    var ctl = new AbortController(), plazo = setTimeout(function () { ctl.abort(); }, 15000);
+    return fetch(C.pedidos, { method: 'POST', signal: ctl.signal,
+      body: JSON.stringify({ accion: 'nuevo', local: C.local, origen: 'chat', tipo: C.tipo, idioma: lang, datos: p }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { clearTimeout(plazo); return d && d.ok ? d.id : 0; })
+      .catch(function () { clearTimeout(plazo); return 0; });
   }
   function preguntarServidor(cuerpo) {
     var ctl = new AbortController(), plazo = setTimeout(function () { ctl.abort(); }, 50000);
@@ -226,7 +239,7 @@
 
   function pintarTicket(p) {
     var t = el('div', 'asist-ticket');
-    t.appendChild(el('h4', null, DIRECTO ? TT.resumen : TT.ticket + ' · #' + p.id));
+    t.appendChild(el('h4', null, DIRECTO ? (p.guardado ? TT.ticket + ' · #' + p.guardado : TT.resumen) : TT.ticket + ' · #' + p.id));
     var dl = el('dl');
     function fila(k, v) { if (v) { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); } }
     fila(T.k.nombre, p.nombre);
@@ -238,12 +251,12 @@
     fila(T.k.telefono, p.telefono);
     t.appendChild(dl);
     var wa = String(C.whatsapp || (DATOS && DATOS.contacto && DATOS.contacto.whatsapp) || '');
-    t.appendChild(el('p', null, !DIRECTO ? T.conf : wa ? T.confDirecto : T.confLlamar));
+    t.appendChild(el('p', null, !DIRECTO ? T.conf : p.guardado ? T.confGuardado : C.pedidos ? T.confFallo : wa ? T.confDirecto : T.confLlamar));
     if (DIRECTO) {
       var acc = el('div', 'asist-acc');
       var enlace = function (txt, href, cls) { var x = el('a', 'asist-bot ' + (cls || ''), txt); x.href = href; if (/^https/.test(href)) { x.target = '_blank'; x.rel = 'noopener'; } acc.appendChild(x); };
-      if (wa) enlace(T.botWa, 'https://wa.me/' + wa + '?text=' + encodeURIComponent(textoResumen(p)), 'pri');
-      enlace(T.botLlamar, 'tel:' + TEL.replace(/\s/g, ''), wa ? '' : 'pri');
+      if (wa && !p.guardado) enlace(T.botWa, 'https://wa.me/' + wa + '?text=' + encodeURIComponent(textoResumen(p)), 'pri');
+      enlace(T.botLlamar, 'tel:' + TEL.replace(/\s/g, ''), wa || p.guardado ? '' : 'pri');
       var cp = el('button', 'asist-bot', T.botCopiar); cp.type = 'button';
       cp.addEventListener('click', function () {
         var fin = function () { cp.textContent = T.copiado; setTimeout(function () { cp.textContent = T.botCopiar; }, 1600); };
@@ -281,6 +294,10 @@
     ocupar(true);
     var cuerpo = historial.filter(function (m) { return !m.ticket; }).slice(-12).map(function (m) { return { role: m.role, content: m.content }; });
     (DIRECTO ? preguntarDirecto(cuerpo) : preguntarServidor(cuerpo))
+      .then(function (d) {
+        if (d.peticion && DIRECTO && C.pedidos) return guardarPedido(d.peticion).then(function (id) { d.peticion.guardado = id; return d; });
+        return d;
+      })
       .then(function (d) {
         espera.remove();
         var m = pintar('assistant', d.respuesta || T.error);

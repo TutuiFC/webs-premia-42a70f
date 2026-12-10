@@ -1,1 +1,1 @@
-window.ASISTENTE = {"nombre": "Bloom", "tipo": "plaza", "telefono": "641 78 08 16", "acento": "#6447D6", "sobre": "#FFFFFF", "fondo": "#FCFCFB", "texto": "#26232E", "api": "", "local": "17-bloom-espai-creatiu", "datos": "datos.json", "whatsapp": "34641780816"};
+window.ASISTENTE = {"nombre": "Bloom", "tipo": "plaza", "telefono": "641 78 08 16", "acento": "#6447D6", "sobre": "#FFFFFF", "fondo": "#FCFCFB", "texto": "#26232E", "api": "", "local": "17-bloom-espai-creatiu", "datos": "datos.json", "pedidos": "", "whatsapp": "34641780816"};

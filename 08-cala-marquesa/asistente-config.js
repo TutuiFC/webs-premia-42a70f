@@ -1,1 +1,1 @@
-window.ASISTENTE = {"nombre": "Cala Marquesa", "tipo": "reserva", "telefono": "659 35 21 45", "acento": "#2B44A8", "sobre": "#FFFFFF", "fondo": "#F6F8FA", "texto": "#1F3557", "api": "", "local": "08-cala-marquesa", "datos": "datos.json", "whatsapp": "34659352145"};
+window.ASISTENTE = {"nombre": "Cala Marquesa", "tipo": "reserva", "telefono": "659 35 21 45", "acento": "#2B44A8", "sobre": "#FFFFFF", "fondo": "#F6F8FA", "texto": "#1F3557", "api": "", "local": "08-cala-marquesa", "datos": "datos.json", "pedidos": "", "whatsapp": "34659352145"};
