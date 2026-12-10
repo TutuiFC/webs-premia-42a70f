@@ -1,0 +1,1 @@
+window.ASISTENTE_CLAVE = "sk-9b4dcd86a4af475685a6226859c3f741";
