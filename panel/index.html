@@ -305,7 +305,10 @@ dl.datos dd{margin:0;overflow-wrap:anywhere}
   if (ESTATICO) {
     if (!LOCAL) { document.body.textContent = 'Falta el local en la dirección: panel/?local=01-canut'; return; }
     try { token = localStorage.getItem(KT); } catch (e) {}
-    fetch(API_BASE + '/api/' + LOCAL + '/ping').then(function (r) { return r.json(); }).then(function (d) { tema(d); iniciar(); }).catch(function () { iniciar(); });
+    document.documentElement.style.setProperty('--ac', '#1C1B19'); document.documentElement.style.setProperty('--so', '#FFFFFF');
+    document.title = 'Panel de peticiones'; Array.prototype.forEach.call(document.querySelectorAll('[data-nombre]'), function (e) { e.textContent = 'Panel'; });
+    fetch(API_BASE + '/api/' + LOCAL + '/ping').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); }).then(function (d) { tema(d); iniciar(); })
+      .catch(function () { iniciar(); $('pin-error').textContent = 'No hay conexión con el servidor de los pedidos. Inténtalo en un momento.'; });
     return;
   }
   if (token) { desbloquearAudio(); $('entrada').hidden = true; $('app').hidden = false; pintarSonido(); refrescar(0).then(bucle, function (e) { if (!e || e.message !== 'auth') { enRed(false); setTimeout(bucle, 3000); } }); }
