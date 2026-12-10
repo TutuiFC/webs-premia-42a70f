@@ -67,12 +67,19 @@
     });
   }
 
+  /* ───────── demostración: entra sin PIN ───────── */
+  if (DEMO) {
+    var localUrl = new URLSearchParams(location.search).get('local') || '';
+    try { if (localUrl) localStorage.setItem('panel-token-' + localUrl, 'demo'); } catch (e) {}
+  }
+
   /* ───────── letrero de demostración ───────── */
   if (DEMO) {
     var poner = function () {
       if (document.getElementById('aviso-demo')) return;
       var b = document.createElement('div'); b.id = 'aviso-demo';
-      b.textContent = 'Demostración: estos pedidos son inventados para enseñar el panel. PIN 1234.';
+      b.textContent = 'Demostración: estos pedidos son inventados para enseñar el panel.';
+      var salir = document.getElementById('salir'); if (salir) salir.hidden = true;   // en la demo no hay sesión que cerrar
       b.style.cssText = 'position:sticky;top:0;z-index:20;background:#FFE08A;color:#14171A;border-bottom:2px solid #14171A;padding:9px 16px;text-align:center;font:600 15px system-ui,sans-serif';
       document.body.insertBefore(b, document.body.firstChild);
     };
