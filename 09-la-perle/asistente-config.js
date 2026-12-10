@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "La Perle", "tipo": "encargo", "telefono": "687 85 89 83", "acento": "#2A5640", "sobre": "#E3BF88", "fondo": "#F6E9D0", "texto": "#1F1913", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "09-la-perle"};

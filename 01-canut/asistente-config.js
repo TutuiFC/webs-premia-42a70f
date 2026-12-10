@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Canut", "tipo": "reserva", "telefono": "604 92 68 73", "acento": "#1E4A37", "sobre": "#FFFFFF", "fondo": "#EEF0ED", "texto": "#17181A", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "01-canut"};

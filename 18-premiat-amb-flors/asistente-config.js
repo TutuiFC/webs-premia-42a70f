@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Premiat amb Flors", "tipo": "encargo", "telefono": "692 62 81 78", "acento": "#2F3B52", "sobre": "#FFFFFF", "fondo": "#FBFBF9", "texto": "#202631", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "18-premiat-amb-flors"};

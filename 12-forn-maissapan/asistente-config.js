@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Maissapan", "tipo": "encargo", "telefono": "631 48 43 18", "acento": "#D9962E", "sobre": "#121212", "fondo": "#1C1C1C", "texto": "#F4F2EE", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "12-forn-maissapan"};

@@ -421,5 +421,10 @@ footer .marca{color:#fff;font-size:18px}
 /* El día de recogida no puede ser anterior a hoy */
 (function(){var d=document.querySelector('input[name="dia"]');if(!d)return;var h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);})();
 </script>
+<!-- asistente-ia -->
+<link rel="stylesheet" href="asistente.css">
+<script src="asistente-config.js"></script>
+<script src="asistente.js" defer></script>
+<!-- /asistente-ia -->
 </body>
 </html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · {{NOMBRE}}</title>
+<script src="panel-config.js" onerror="void 0"></script>
+<style>
+:root{--ac:{{ACENTO}};--so:{{SOBRE}};--fondo:#F3F2EE;--papel:#fff;--tinta:#1C1B19;--suave:#5E5A54;--linea:#D9D6CF;--verde:#2B7A4B;--rojo:#A3302B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+::selection{background:var(--ac);color:var(--so)}
+
+/* entrada */
+.entrada{min-height:100svh;display:grid;place-items:center;padding:24px}
+.entrada form{width:min(380px,100%);background:var(--papel);border:1px solid var(--linea);padding:32px 28px}
+.entrada h1{margin:0 0 4px;font-size:26px;line-height:1.1}
+.entrada p{margin:0 0 22px;color:var(--suave)}
+.entrada label{display:block;font-weight:600;margin-bottom:6px}
+.entrada input{width:100%;padding:14px;border:2px solid var(--tinta);background:#fff;font-size:26px;letter-spacing:.35em;text-transform:uppercase;text-align:center;border-radius:0}
+.entrada .error{color:var(--rojo);min-height:1.4em;margin:10px 0 0;font-weight:600}
+.btn{border:2px solid var(--tinta);background:var(--papel);padding:10px 16px;font-weight:700;cursor:pointer;border-radius:0;min-height:44px}
+.btn:hover{background:var(--tinta);color:#fff}
+.btn.pri{background:var(--ac);color:var(--so);border-color:var(--ac)}
+.btn.pri:hover{filter:brightness(.92);background:var(--ac);color:var(--so)}
+.btn.mal{border-color:var(--linea);color:var(--rojo)}
+.btn.mal:hover{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.entrada .btn{width:100%;margin-top:16px}
+
+/* cabecera */
+header.cab{background:var(--ac);color:var(--so);position:sticky;top:0;z-index:5}
+.cab .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cab h1{margin:0;font-size:20px;line-height:1.15;flex:1;min-width:160px}
+.cab h1 small{display:block;font-size:13px;font-weight:500;opacity:.85}
+.estado-red{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.estado-red i{width:10px;height:10px;border-radius:50%;background:#7CE0A2;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.estado-red.off i{background:#FF8D80;animation:late 1s infinite}
+@keyframes late{50%{opacity:.35}}
+.cab .btn{background:transparent;color:var(--so);border-color:currentColor;min-height:38px;padding:6px 12px;font-size:14px}
+.cab .btn:hover{background:var(--so);color:var(--ac)}
+
+main{max-width:1180px;margin:0 auto;padding:18px 18px 70px}
+.pestanas{display:flex;gap:0;border:2px solid var(--tinta);width:fit-content;max-width:100%;overflow-x:auto;background:var(--papel)}
+.pestanas button{border:0;background:none;padding:11px 18px;font-weight:700;cursor:pointer;white-space:nowrap;border-radius:0}
+.pestanas button+button{border-left:2px solid var(--tinta)}
+.pestanas button[aria-selected=true]{background:var(--tinta);color:#fff}
+.pestanas .n{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;background:var(--ac);color:var(--so);font-size:13px;text-align:center}
+.pestanas button[aria-selected=true] .n{background:#fff;color:var(--tinta)}
+
+.lista{margin-top:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));align-items:start}
+.vacio{margin-top:40px;max-width:46ch;color:var(--suave)}
+.vacio strong{display:block;color:var(--tinta);font-size:20px;margin-bottom:6px}
+
+.tarjeta{background:var(--papel);border:1px solid var(--linea);padding:16px 16px 14px;display:grid;gap:8px}
+.tarjeta.nueva{border-color:var(--tinta);box-shadow:0 0 0 1px var(--tinta)}
+.tarjeta.recien{animation:recien 2.4s ease-out}
+@keyframes recien{0%,30%{background:color-mix(in srgb,var(--ac) 38%,#fff)}100%{background:var(--papel)}}
+.fila1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--suave)}
+.tipo{background:var(--tinta);color:#fff;font-weight:700;padding:2px 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.hoy{background:var(--ac);color:var(--so);font-weight:700;padding:2px 8px;font-size:12px;text-transform:uppercase}
+.fila1 time{margin-left:auto}
+.cuando{font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.cuando.sin{font-size:17px;font-weight:700;color:var(--suave)}
+.quien{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-weight:700;font-size:18px}
+.quien a{color:var(--tinta);text-underline-offset:.18em}
+.quien .wa{font-size:14px;font-weight:600;color:var(--verde)}
+dl.datos{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+dl.datos dt{color:var(--suave);font-size:14px}
+dl.datos dd{margin:0;overflow-wrap:anywhere}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.acciones .btn{flex:1;min-width:110px;padding:9px 10px}
+.marca{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.marca.confirmada{color:var(--verde)}.marca.anulada{color:var(--rojo)}.marca.hecha{color:var(--suave)}
+
+.aviso-red{background:#FBE9E6;color:#6B1B14;border-bottom:1px solid #E5B4AC;padding:9px 18px;text-align:center;font-weight:600}
+@media(max-width:520px){.cab .in{padding:10px 14px;gap:8px 10px}.cab h1{flex-basis:100%}.estado-red{margin-right:auto}main{padding:14px 12px 60px}.lista{grid-template-columns:1fr}.pestanas{width:100%}.pestanas button{flex:1;padding:11px 6px}}
+@media(prefers-reduced-motion:reduce){.tarjeta.recien,.estado-red.off i{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="entrada" id="entrada">
+  <form id="f-pin" autocomplete="off">
+    <h1 data-nombre>{{NOMBRE}}</h1>
+    <p>Panel de peticiones. Escribe el PIN que te dieron.</p>
+    <label for="pin">PIN</label>
+    <input id="pin" maxlength="12" inputmode="text" autocapitalize="characters" spellcheck="false" required>
+    <p class="error" id="pin-error" role="alert"></p>
+    <button class="btn pri" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="cab"><div class="in">
+    <h1><span data-nombre>{{NOMBRE}}</span><small id="subt">Peticiones en directo</small></h1>
+    <div class="estado-red" id="red" role="status"><i></i><span>En directo</span></div>
+    <button class="btn" id="sonido" type="button" aria-pressed="true">Sonido: sí</button>
+    <button class="btn" id="salir" type="button">Salir</button>
+  </div></header>
+  <div class="aviso-red" id="aviso-red" hidden>Sin conexión con el servidor. Sigo intentándolo…</div>
+  <main>
+    <div class="pestanas" role="tablist" id="pestanas">
+      <button role="tab" data-p="nueva" aria-selected="true">Por atender<span class="n" id="n-nueva">0</span></button>
+      <button role="tab" data-p="confirmada" aria-selected="false">Confirmadas<span class="n" id="n-confirmada">0</span></button>
+      <button role="tab" data-p="cerradas" aria-selected="false">Cerradas<span class="n" id="n-cerradas">0</span></button>
+    </div>
+    <div class="lista" id="lista" aria-live="polite"></div>
+    <div class="vacio" id="vacio" hidden></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // Dos formas de servirse: desde servidor.py (los {{…}} ya vienen rellenos) o como página estática en GitHub Pages
+  // (panel/?local=01-canut + panel-config.js con la dirección de la función de Supabase).
+  var ESTATICO = '{{LOCAL}}'.charAt(0) === '{';
+  var LOCAL = ESTATICO ? (new URLSearchParams(location.search).get('local') || '') : '{{LOCAL}}';
+  var NOMBRE = '{{NOMBRE}}', TIPO = '{{TIPO}}';
+  var API_BASE = (window.PANEL_API_BASE || '').replace(/\/$/, '');
+  var ETQ = { reserva: 'Reserva', encargo: 'Encargo', cita: 'Cita', plaza: 'Plaza', consulta: 'Consulta' };
+  var KT = 'panel-token-' + LOCAL, KS = 'panel-sonido', KV = 'panel-vistas-' + LOCAL;
+  var token = null, datos = [], version = '', pestana = 'nueva', primera = true, vistas = {}, sonido = true, audio = null, parar = false;
+  try { token = localStorage.getItem(KT); sonido = localStorage.getItem(KS) !== 'no'; vistas = JSON.parse(localStorage.getItem(KV) || '{}'); } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function api(ruta, opc) {
+    opc = opc || {}; opc.headers = Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}, opc.headers || {});
+    return fetch(API_BASE + '/api/' + LOCAL + ruta, opc);
+  }
+
+  /* —— entrada —— */
+  $('f-pin').addEventListener('submit', function (e) {
+    e.preventDefault(); desbloquearAudio();
+    $('pin-error').textContent = '';
+    api('/entrar', { method: 'POST', body: JSON.stringify({ pin: $('pin').value }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d, s: r.status }; }); })
+      .then(function (x) {
+        if (!x.ok) { $('pin-error').textContent = x.s === 429 ? 'Demasiados intentos. Espera unos minutos.' : 'PIN incorrecto.'; $('pin').select(); return; }
+        token = x.d.token; try { localStorage.setItem(KT, token); } catch (e) {}
+        arrancar();
+      })
+      .catch(function () { $('pin-error').textContent = 'No hay conexión con el servidor.'; });
+  });
+  $('salir').addEventListener('click', salir);
+  function salir() { parar = true; token = null; try { localStorage.removeItem(KT); } catch (e) {} location.reload(); }
+
+  /* —— sonido y título —— */
+  function desbloquearAudio() {
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) {}
+  }
+  function pitido() {
+    if (!sonido || !audio) return;
+    try {
+      [0, .22, .44].forEach(function (t, i) {
+        var o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + t;
+        o.type = 'sine'; o.frequency.value = i === 2 ? 1175 : 880;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(.35, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .2);
+        o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + .22);
+      });
+    } catch (e) {}
+  }
+  function pintarSonido() { $('sonido').textContent = 'Sonido: ' + (sonido ? 'sí' : 'no'); $('sonido').setAttribute('aria-pressed', sonido); }
+  $('sonido').addEventListener('click', function () {
+    sonido = !sonido; try { localStorage.setItem(KS, sonido ? 'si' : 'no'); } catch (e) {} desbloquearAudio(); pintarSonido(); if (sonido) pitido();
+  });
+  ['click', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, desbloquearAudio, { once: true, passive: true }); });
+
+  /* —— datos —— */
+  function grupo(p) { return p.estado === 'hecha' || p.estado === 'anulada' ? 'cerradas' : p.estado; }
+  function hoyISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function sumarDias(iso, n) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fechaLarga(iso) {
+    var p = iso.split('-'); return new Intl.DateTimeFormat('es', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(+p[0], +p[1] - 1, +p[2]));
+  }
+  function hace(iso) {
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return 'ahora mismo'; if (s < 3600) return 'hace ' + Math.floor(s / 60) + ' min';
+    if (s < 86400) return 'hace ' + Math.floor(s / 3600) + ' h'; return 'hace ' + Math.floor(s / 86400) + ' d';
+  }
+  function telWa(t) { var d = String(t).replace(/\D/g, ''); return /^\d{9}$/.test(d) ? '34' + d : d; }
+  function telBonito(t) { var d = String(t); return /^\d{9}$/.test(d) ? d.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4') : d; }
+
+  function cambiar(id, estado) {
+    api('/peticiones/' + id + '/estado', { method: 'POST', body: JSON.stringify({ estado: estado }) })
+      .then(function (r) { if (r.status === 401) return salir(); return refrescar(0); });
+  }
+
+  function tarjeta(p, recien) {
+    var t = el('article', 'tarjeta ' + p.estado + (recien ? ' recien' : ''));
+    var f1 = el('div', 'fila1');
+    f1.appendChild(el('span', 'tipo', ETQ[p.tipo] || p.tipo));
+    var hoy = hoyISO();
+    if (p.fecha === hoy) f1.appendChild(el('span', 'hoy', 'Hoy'));
+    else if (p.fecha === sumarDias(hoy, 1)) f1.appendChild(el('span', 'hoy', 'Mañana'));
+    if (p.estado !== 'nueva') f1.appendChild(el('span', 'marca ' + p.estado, { confirmada: 'Confirmada', hecha: 'Hecha', anulada: 'Anulada' }[p.estado]));
+    var tm = el('time', null, hace(p.creado) + ' · #' + p.id); tm.dateTime = p.creado; f1.appendChild(tm);
+    t.appendChild(f1);
+
+    var cuando = (p.fecha ? fechaLarga(p.fecha) : '') + (p.hora ? (p.fecha ? ' · ' : '') + p.hora : '');
+    t.appendChild(el('div', 'cuando' + (cuando ? '' : ' sin'), cuando || 'Sin fecha'));
+
+    var q = el('div', 'quien'); q.appendChild(el('span', null, p.nombre));
+    var a = el('a', null, telBonito(p.telefono)); a.href = 'tel:' + p.telefono; q.appendChild(a);
+    var wa = el('a', 'wa', 'WhatsApp'); wa.href = 'https://wa.me/' + telWa(p.telefono); wa.target = '_blank'; wa.rel = 'noopener'; q.appendChild(wa);
+    t.appendChild(q);
+
+    var dl = el('dl', 'datos');
+    function fila(k, v) { if (v) { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, String(v))); } }
+    fila('Personas', p.personas); fila('Detalle', p.detalle); fila('Notas', p.notas);
+    if (dl.children.length) t.appendChild(dl);
+
+    var ac = el('div', 'acciones');
+    function b(txt, cls, estado) { var x = el('button', 'btn ' + (cls || ''), txt); x.type = 'button'; x.addEventListener('click', function () { cambiar(p.id, estado); }); ac.appendChild(x); }
+    if (p.estado === 'nueva') { b('Confirmar', 'pri', 'confirmada'); b('Anular', 'mal', 'anulada'); }
+    else if (p.estado === 'confirmada') { b('Marcar como hecha', 'pri', 'hecha'); b('Anular', 'mal', 'anulada'); }
+    else { b('Volver a abrir', '', 'nueva'); }
+    t.appendChild(ac);
+    return t;
+  }
+
+  function ordenar(lista, g) {
+    var c = lista.slice();
+    if (g === 'confirmada') c.sort(function (a, b) { return ((a.fecha || '9999') + (a.hora || '')).localeCompare((b.fecha || '9999') + (b.hora || '')); });
+    return c;                          // el resto, la más reciente primero (ya viene así)
+  }
+
+  var nuevasIds = {};
+  function pintar() {
+    var cuenta = { nueva: 0, confirmada: 0, cerradas: 0 };
+    datos.forEach(function (p) { cuenta[grupo(p)]++; });
+    $('n-nueva').textContent = cuenta.nueva; $('n-confirmada').textContent = cuenta.confirmada; $('n-cerradas').textContent = cuenta.cerradas;
+    document.title = (cuenta.nueva ? '(' + cuenta.nueva + ') ' : '') + 'Panel · ' + NOMBRE;
+    var lista = $('lista'); lista.textContent = '';
+    var visibles = ordenar(datos.filter(function (p) { return grupo(p) === pestana; }), pestana);
+    visibles.forEach(function (p) { lista.appendChild(tarjeta(p, nuevasIds[p.id])); });
+    var v = $('vacio'); v.hidden = visibles.length > 0; v.textContent = '';
+    if (!visibles.length) {
+      var s = el('strong', null, pestana === 'nueva' ? 'Nada pendiente' : pestana === 'confirmada' ? 'Ninguna confirmada' : 'Todavía no hay nada aquí');
+      v.appendChild(s);
+      v.appendChild(document.createTextNode(pestana === 'nueva'
+        ? 'Cuando un cliente use el chat de la web, su petición aparecerá aquí al instante, con un aviso sonoro.' : ''));
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#pestanas button'), function (b) {
+    b.addEventListener('click', function () {
+      pestana = b.dataset.p;
+      Array.prototype.forEach.call(document.querySelectorAll('#pestanas button'), function (x) { x.setAttribute('aria-selected', x === b); });
+      pintar();
+    });
+  });
+
+  /* —— sincronización en directo (long-polling) —— */
+  function enRed(ok) { $('red').classList.toggle('off', !ok); $('red').lastChild.textContent = ok ? 'En directo' : 'Sin conexión'; $('aviso-red').hidden = ok; }
+
+  function refrescar(espera) {
+    return api('/peticiones?desde=' + encodeURIComponent(espera ? version : '') + '&espera=' + espera)
+      .then(function (r) { if (r.status === 401) { salir(); throw new Error('auth'); } if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (d) {
+        enRed(true);
+        if (d.sinCambios) return;
+        var anteriores = {}; datos.forEach(function (p) { anteriores[p.id] = true; });
+        var nuevas = d.peticiones.filter(function (p) { return !anteriores[p.id] && p.estado === 'nueva'; });
+        nuevasIds = {};
+        if (!primera) nuevas.forEach(function (p) { nuevasIds[p.id] = true; });
+        datos = d.peticiones; version = d.version;
+        if (!primera && nuevas.length) { pitido(); pestana = pestana === 'cerradas' ? 'nueva' : pestana; }
+        primera = false; pintar();
+      });
+  }
+
+  function bucle() {
+    if (parar) return;
+    var t0 = Date.now();
+    refrescar(25).then(function () {
+      // si el servidor no esperó (respuesta casi inmediata), no lo machaco: pausa corta
+      setTimeout(bucle, Date.now() - t0 < 1500 ? 3000 : 0);
+    }, function (e) {
+      if (parar || (e && e.message === 'auth')) return;
+      enRed(false); setTimeout(bucle, 3000);
+    });
+  }
+
+  function arrancar() {
+    $('entrada').hidden = true; $('app').hidden = false; pintarSonido();
+    refrescar(0).then(bucle, function () { enRed(false); setTimeout(arrancar, 3000); });
+    setInterval(pintar, 60000);        // «hace 3 min» al día
+  }
+
+  function tema(d) {
+    if (d.nombre) { NOMBRE = d.nombre; document.title = 'Panel · ' + NOMBRE; Array.prototype.forEach.call(document.querySelectorAll('[data-nombre]'), function (e) { e.textContent = NOMBRE; }); }
+    if (d.tipo) TIPO = d.tipo;
+    if (d.tema) { document.documentElement.style.setProperty('--ac', d.tema.acento); document.documentElement.style.setProperty('--so', d.tema.sobre); }
+  }
+  function iniciar() {
+    if (token) { desbloquearAudio(); $('entrada').hidden = true; $('app').hidden = false; pintarSonido(); refrescar(0).then(bucle, function (e) { if (!e || e.message !== 'auth') { enRed(false); setTimeout(bucle, 3000); } }); }
+    else $('pin').focus();
+  }
+  if (ESTATICO) {
+    if (!LOCAL) { document.body.textContent = 'Falta el local en la dirección: panel/?local=01-canut'; return; }
+    try { token = localStorage.getItem(KT); } catch (e) {}
+    fetch(API_BASE + '/api/' + LOCAL + '/ping').then(function (r) { return r.json(); }).then(function (d) { tema(d); iniciar(); }).catch(function () { iniciar(); });
+    return;
+  }
+  if (token) { desbloquearAudio(); $('entrada').hidden = true; $('app').hidden = false; pintarSonido(); refrescar(0).then(bucle, function (e) { if (!e || e.message !== 'auth') { enRed(false); setTimeout(bucle, 3000); } }); }
+  else $('pin').focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Cotillería Ester", "tipo": "cita", "telefono": "93 752 44 19", "acento": "#161616", "sobre": "#FFFFFF", "fondo": "#FFFFFF", "texto": "#1B1B1B", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "20-cotilleria-ester"};

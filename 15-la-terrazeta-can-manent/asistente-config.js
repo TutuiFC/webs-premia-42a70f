@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "La Terrazeta de Can Manent", "tipo": "reserva", "telefono": "614 07 97 98", "acento": "#E3A53A", "sobre": "#1E1B18", "fondo": "#FBFAF7", "texto": "#1E1B18", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "15-la-terrazeta-can-manent"};

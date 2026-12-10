@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Cala Marquesa", "tipo": "reserva", "telefono": "659 35 21 45", "acento": "#2B44A8", "sobre": "#FFFFFF", "fondo": "#F6F8FA", "texto": "#1F3557", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "08-cala-marquesa"};

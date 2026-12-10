@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Bloom", "tipo": "plaza", "telefono": "641 78 08 16", "acento": "#6447D6", "sobre": "#FFFFFF", "fondo": "#FCFCFB", "texto": "#26232E", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "17-bloom-espai-creatiu"};

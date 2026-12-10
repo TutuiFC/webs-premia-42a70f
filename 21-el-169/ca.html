@@ -316,7 +316,7 @@ footer.pie-web .legales a:hover{color:var(--naranja)}
     <a class="marca" href="#" aria-label="El 169, inici"><img src="img/logo-180.png" alt="El 169 · Gran Via 169" width="45" height="46"></a>
     <button class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="nav">Menú</button>
     <nav id="nav" data-menu aria-label="Seccions">
-      <a href="#carta">La carta</a><a href="#armar">Fes-te l’entrepà</a><a href="#menu">Menú diari</a><a href="#historia">Història</a><a href="#visita">Horario</a>
+      <a href="#carta">La carta</a><a href="#armar">Fes-te l’entrepà</a><a href="#menu">Menú diari</a><a href="#historia">Història</a><a href="#visita">Horario</a><a href="#asistente" data-abrir-ia>Pregunta’ns</a>
     </nav>
     <a class="boton naranja" href="https://r.qamarero.com/el-169" target="_blank" rel="noopener">Demana en línia</a>
     <div class="idioma" aria-label="Idioma"><a href="index.html" hreflang="es" lang="es" title="Castellano">ES</a><span aria-current="true">CA</span></div>
@@ -667,5 +667,10 @@ footer.pie-web .legales a:hover{color:var(--naranja)}
   Object.keys(I).forEach(function(c){var b=document.querySelector('.'+c);if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[c]+'"/></svg>';});
 })();
 </script>
+<!-- asistente-ia -->
+<link rel="stylesheet" href="asistente.css">
+<script src="asistente-config.js"></script>
+<script src="asistente.js" defer></script>
+<!-- /asistente-ia -->
 </body>
 </html>

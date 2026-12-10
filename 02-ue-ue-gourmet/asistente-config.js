@@ -1,0 +1,1 @@
+window.ASISTENTE = {"nombre": "Ué Ué Gourmet", "tipo": "reserva", "telefono": "93 752 28 25", "acento": "#9B2A22", "sobre": "#F2C96B", "fondo": "#F3F1EC", "texto": "#17110E", "api": "https://gpqgzlpsareumgbxqjwn.supabase.co/functions/v1/asistente", "local": "02-ue-ue-gourmet"};
