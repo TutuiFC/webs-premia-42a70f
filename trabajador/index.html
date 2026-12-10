@@ -146,7 +146,13 @@ dl.datos dd{margin:0;overflow-wrap:anywhere}
     api('/entrar', { method: 'POST', body: JSON.stringify({ pin: $('pin').value }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d, s: r.status }; }); })
       .then(function (x) {
-        if (!x.ok) { $('pin-error').textContent = x.s === 429 ? 'Demasiados intentos. Espera unos minutos.' : 'PIN incorrecto.'; $('pin').select(); return; }
+        if (!x.ok) {
+          $('pin-error').textContent = x.s === 429 ? 'Demasiados intentos. Espera unos minutos.'
+            : x.s === 401 ? 'PIN incorrecto.'
+            : x.s === 503 ? 'El panel aún no está conectado a la hoja de Google de los pedidos.'
+            : 'No se ha podido entrar ahora mismo. Inténtalo en un momento.';
+          $('pin').select(); return;
+        }
         token = x.d.token; try { localStorage.setItem(KT, token); } catch (e) {}
         arrancar();
       })
